@@ -1,4 +1,5 @@
 <script>
+  import GameExtras from '$lib/components/GameExtras.svelte'
   import { getDailyIndex, getDailyNumber, getTodayKey } from '$lib/utils/daily.js'
   import { loadGameState, saveGameState, loadStreak, updateStreak } from '$lib/utils/storage.js'
   import { events } from '$lib/data/datele.js'
@@ -213,6 +214,7 @@
     {/if}
 
   </div>
+  <GameExtras id="datele" />
 </main>
 
 {#if showModal}

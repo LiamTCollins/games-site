@@ -1,4 +1,5 @@
 <script>
+  import GameExtras from '$lib/components/GameExtras.svelte'
   import { getDailyNumber, getTodayKey } from '$lib/utils/daily.js'
   import { loadGameState, saveGameState, loadStreak, updateStreak } from '$lib/utils/storage.js'
   import { cities, haversineKm, getDailyPair } from '$lib/data/distantle.js'
@@ -157,6 +158,7 @@
     {/if}
 
   </div>
+  <GameExtras id="distantle" />
 </main>
 
 {#if showModal}

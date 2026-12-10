@@ -96,6 +96,34 @@
       {/each}
     </div>
 
+    <!-- About the collection -->
+    <section class="intro">
+      <h2>What is daily-le?</h2>
+      <p>
+        daily-le is a free collection of eleven short daily puzzles. Every game resets at midnight UTC,
+        and every player in the world gets the same puzzle on the same day, so you can compare results
+        with friends without spoiling anything. Most games take one to three minutes. There are no
+        accounts and nothing to install: your streaks are saved in your own browser.
+      </p>
+      <p>
+        The games cover a deliberately wide range. <a href="/whodunit">Whodunit</a> asks you to name a
+        famous person from first-person clues about their life. <a href="/physicsle">Physicsle</a> describes a
+        physics phenomenon, from the Doppler effect to precession, one clue at a time.
+        <a href="/datele">Datele</a> gives you a historical event and asks for the month and year.
+        <a href="/languagle">Languagle</a> shows a sentence in a mystery language. <a href="/sportle">Sportle</a>
+        describes a sport, often one you have never played. Geography fans get
+        <a href="/capitdle">Capitdle</a>, <a href="/statele">Statele</a>, and <a href="/distantle">Distantle</a>,
+        chemistry gets <a href="/elemently">Elemently</a>, and two pure timing tests,
+        <a href="/reaction">Reactionle</a> and <a href="/blindtap">Blindtap</a>, check how well you can feel five seconds.
+      </p>
+      <p>
+        Every clue-based puzzle is written to teach you something even if you miss it. When a day ends, its
+        answer and full set of clues move to the <a href="/archive">puzzle archive</a>, which keeps the last
+        30 days of every game. New to a game? Each one has a <a href="/how-to-play">how-to-play guide</a> with
+        strategy tips.
+      </p>
+    </section>
+
     <!-- Sister sites -->
     <section class="sisters">
       <p class="section-label">More daily games</p>
@@ -113,8 +141,11 @@
       <div class="foot-links">
         <a href="/about">About</a>
         <a href="/how-to-play">Guides</a>
+        <a href="/archive">Archive</a>
         <a href="/faq">FAQ</a>
+        <a href="/contact">Contact</a>
         <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
       </div>
       <p>Looking for more? Browse a directory of daily games at <a href="https://listdle.com" target="_blank" rel="noopener" class="foot-inline">Listdle</a>.</p>
       <p>Resets daily at midnight UTC · © {new Date().getFullYear()} daily-le</p>
@@ -194,6 +225,18 @@
     gap: 0.4rem;
   }
   .sister-arrow { color: var(--muted); }
+
+  .intro {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-soft);
+    line-height: 1.7;
+    font-size: 0.98rem;
+  }
+  .intro h2 { font-size: 1.5rem; color: var(--ink); margin-bottom: 0.8rem; }
+  .intro p { margin-bottom: 0.9rem; }
+  .intro a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 
   .site-foot {
     margin-top: 2.5rem;

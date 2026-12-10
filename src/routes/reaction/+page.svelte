@@ -1,4 +1,5 @@
 <script>
+  import GameExtras from '$lib/components/GameExtras.svelte'
   import { onDestroy } from 'svelte'
   import { getDailyNumber, getTodayKey } from '$lib/utils/daily.js'
   import { loadGameState, saveGameState } from '$lib/utils/storage.js'
@@ -135,6 +136,7 @@
     {/if}
 
   </div>
+  <GameExtras id="reaction" />
 </main>
 
 {#if showModal}

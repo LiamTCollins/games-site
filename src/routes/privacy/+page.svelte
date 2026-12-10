@@ -1,4 +1,8 @@
-<svelte:head><title>Privacy Policy — daily-le.com</title></svelte:head>
+<svelte:head>
+  <title>Privacy Policy | daily-le.com</title>
+  <meta name="description" content="How daily-le.com handles your data, cookies, and advertising, including Google AdSense and consent choices." />
+  <link rel="canonical" href="https://daily-le.com/privacy" />
+</svelte:head>
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-2xl mx-auto">
@@ -7,31 +11,37 @@
     </div>
 
     <h1 class="text-3xl font-bold text-white mb-2">Privacy Policy</h1>
-    <p class="text-sm text-slate-500 mb-6">Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+    <p class="text-sm text-slate-500 mb-6">Last updated: December 9, 2026</p>
 
     <div class="space-y-4 text-slate-300 leading-relaxed text-sm">
-      <p>This Privacy Policy explains how daily-le.com ("we", "us", or "the site") handles information when you use our games.</p>
+      <p>This Privacy Policy explains how daily-le.com ("we", "us", or "the site") handles information when you visit the site and play its games.</p>
 
       <h2 class="text-lg font-semibold text-white pt-3">Information we collect</h2>
-      <p>We do not require you to create an account, and we do not ask for your name, email address, or any other personal information to play our games.</p>
-      <p>Your game progress, results, and streaks are stored locally in your own web browser using local storage. This data never leaves your device and is not transmitted to us or any third party. You can erase it at any time by clearing your browser's site data.</p>
+      <p>You do not need an account to play, and we never ask for your name, email address, or any other personal details.</p>
+      <p>Your game progress, results, and streaks are stored locally in your own browser using local storage. That data stays on your device and is not sent to us. You can erase it at any time by clearing this site's data in your browser settings.</p>
 
-      <h2 class="text-lg font-semibold text-white pt-3">Cookies and advertising</h2>
-      <p>We may display advertising provided by third-party vendors, including Google. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites.</p>
-      <p>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to our site and/or other sites on the Internet. You may opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener" class="text-indigo-400 hover:underline">Google Ads Settings</a>.</p>
-      <p>You can also opt out of a third-party vendor's use of cookies for personalised advertising by visiting <a href="https://www.aboutads.info" target="_blank" rel="noopener" class="text-indigo-400 hover:underline">www.aboutads.info</a>.</p>
+      <h2 class="text-lg font-semibold text-white pt-3">Advertising and cookies</h2>
+      <p>We use Google AdSense to show ads. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.</p>
+      <p>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet. You can learn more in <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener" class="text-indigo-400 hover:underline">How Google uses information from sites or apps that use its services</a>.</p>
+      <p>You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener" class="text-indigo-400 hover:underline">Google Ads Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener" class="text-indigo-400 hover:underline">www.aboutads.info/choices</a> or, in Europe, <a href="https://www.youronlinechoices.eu" target="_blank" rel="noopener" class="text-indigo-400 hover:underline">www.youronlinechoices.eu</a>.</p>
+
+      <h2 class="text-lg font-semibold text-white pt-3">Consent for visitors in the EEA, UK, and Switzerland</h2>
+      <p>If you visit from the European Economic Area, the United Kingdom, or Switzerland, you will be shown a consent message from Google's certified consent management platform before any personalized ads are shown. You can accept, decline, or choose specific purposes, and you can change your choice at any time using the privacy settings link that the message provides.</p>
 
       <h2 class="text-lg font-semibold text-white pt-3">Analytics</h2>
-      <p>We may use privacy-respecting analytics tools to understand aggregate, anonymised traffic patterns, such as how many people visit each game. This data cannot be used to identify you individually.</p>
+      <p>We use Cloudflare Web Analytics to understand aggregate traffic, such as how many people visit each game. It does not use cookies and does not track you across other websites.</p>
+
+      <h2 class="text-lg font-semibold text-white pt-3">Your rights</h2>
+      <p>Depending on where you live, you may have the right to access, correct, or delete personal data, and to object to or restrict certain processing. Because we do not hold personal data about players ourselves, most requests are best handled through the advertising choices above. You can still contact us with any privacy question.</p>
 
       <h2 class="text-lg font-semibold text-white pt-3">Children's privacy</h2>
-      <p>Our site is intended for a general audience and does not knowingly collect personal information from children.</p>
+      <p>The site is intended for a general audience. It is not directed at children under 13, and we do not knowingly collect personal information from children.</p>
 
       <h2 class="text-lg font-semibold text-white pt-3">Changes to this policy</h2>
-      <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with a revised "last updated" date.</p>
+      <p>We may update this policy from time to time. Changes will be posted on this page with a new "last updated" date.</p>
 
       <h2 class="text-lg font-semibold text-white pt-3">Contact</h2>
-      <p>If you have any questions about this Privacy Policy, please contact us at <a href="mailto:contact@daily-le.com" class="text-indigo-400 hover:underline">contact@daily-le.com</a>.</p>
+      <p>Questions about this policy can be sent to <a href="mailto:contact@daily-le.com" class="text-indigo-400 hover:underline">contact@daily-le.com</a>.</p>
     </div>
   </div>
 </main>
