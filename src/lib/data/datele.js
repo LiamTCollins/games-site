@@ -93,12 +93,12 @@ export const events = [
   {
     event: "Yuri Gagarin became the first human to travel into space and orbit Earth",
     month: 4, year: 1961, day: 12,
-    hint: "His Vostok 1 mission lasted 108 minutes; he said 'The Earth is blue... how wonderful.'"
+    hint: "His Vostok 1 mission lasted 108 minutes and circled the Earth once."
   },
   {
     event: "Apple Inc. unveiled the first iPhone at a keynote presentation",
     month: 1, year: 2007, day: 9,
-    hint: "Steve Jobs described it as 'an iPod, a phone, and an internet communicator' — three devices in one."
+    hint: "Steve Jobs introduced it as three devices in one: 'an iPod, a phone, and an internet communicator.'"
   },
   {
     event: "The Western Roman Empire officially ended",
@@ -111,9 +111,9 @@ export const events = [
     hint: "He landed on an island in the Bahamas, which he named San Salvador, believing he had reached Asia."
   },
   {
-    event: "The Magna Carta was signed, limiting the power of the English king for the first time",
+    event: "Magna Carta was sealed, limiting the power of the English king",
     month: 6, year: 1215, day: 15,
-    hint: "King John signed it under pressure from rebellious barons at Runnymede beside the River Thames."
+    hint: "King John set his seal to it under pressure from rebellious barons at Runnymede beside the River Thames."
   },
   {
     event: "The French Revolution began with the storming of a royal fortress-prison",
@@ -136,7 +136,7 @@ export const events = [
     hint: "Genoese trading ships docked in Messina carrying sailors who were dead or dying of a mysterious illness."
   },
   {
-    event: "William Shakespeare was baptised — the accepted surrogate for his birth date",
+    event: "William Shakespeare was baptised; his exact birth date is not recorded",
     month: 4, year: 1564, day: 26,
     hint: "Tradition holds he was born three days before his baptism, making April 23 the commonly celebrated date."
   },
@@ -148,7 +148,7 @@ export const events = [
   {
     event: "Charles Darwin published On the Origin of Species",
     month: 11, year: 1859, day: 24,
-    hint: "The entire first print run of 1,250 copies sold out on the first day."
+    hint: "Booksellers ordered more copies than the first printing of 1,250 could supply, so the publisher planned a new edition right away."
   },
   {
     event: "The Titanic sank in the North Atlantic after striking an iceberg",
@@ -181,7 +181,7 @@ export const events = [
     hint: "Operation Overlord involved about 160,000 troops landing on five French beaches."
   },
   {
-    event: "Atomic bombs were dropped on Hiroshima",
+    event: "An atomic bomb was dropped on Hiroshima",
     month: 8, year: 1945, day: 6,
     hint: "A second bomb was dropped on Nagasaki three days later."
   },

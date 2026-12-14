@@ -1,5 +1,6 @@
 import { guides } from '$lib/data/guides.js'
 import { archiveGames } from '$lib/data/archive.js'
+import { articles } from '$lib/data/articles.js'
 
 export const prerender = true
 
@@ -10,12 +11,13 @@ const gameRoutes = [
   '/datele', '/languagle', '/statele', '/elemently', '/capitdle', '/distantle'
 ]
 
-const staticRoutes = ['/', '/about', '/privacy', '/terms', '/contact', '/faq', '/how-to-play', '/archive']
+const staticRoutes = ['/', '/about', '/privacy', '/terms', '/contact', '/faq', '/how-to-play', '/archive', '/articles']
 
 export function GET() {
   const guideRoutes = Object.keys(guides).map(slug => `/how-to-play/${slug}`)
   const archiveRoutes = Object.keys(archiveGames).map(slug => `/archive/${slug}`)
-  const urls = [...staticRoutes, ...gameRoutes, ...guideRoutes, ...archiveRoutes]
+  const articleRoutes = Object.keys(articles).map(slug => `/articles/${slug}`)
+  const urls = [...staticRoutes, ...gameRoutes, ...guideRoutes, ...archiveRoutes, ...articleRoutes]
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
