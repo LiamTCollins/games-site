@@ -120,7 +120,7 @@
         Every clue-based puzzle is written to teach you something even if you miss it. When a day ends, its
         answer and full set of clues move to the <a href="/archive">puzzle archive</a>, which keeps the last
         30 days of every game. New to a game? Each one has a <a href="/how-to-play">how-to-play guide</a> with
-        strategy tips.
+        strategy tips, and our <a href="/articles">articles</a> tell the stories behind the puzzles.
       </p>
     </section>
 
@@ -142,6 +142,7 @@
         <a href="/about">About</a>
         <a href="/how-to-play">Guides</a>
         <a href="/archive">Archive</a>
+        <a href="/articles">Articles</a>
         <a href="/faq">FAQ</a>
         <a href="/contact">Contact</a>
         <a href="/privacy">Privacy</a>
