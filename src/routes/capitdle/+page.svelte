@@ -29,7 +29,8 @@
 
   function onGuess(name) {
     if (gameOver) return
-    const correct = name.toLowerCase() === puzzle.answer.toLowerCase()
+    const accepted = [puzzle.answer, ...(puzzle.alsoAccepted || [])].map(a => a.toLowerCase())
+    const correct = accepted.includes(name.toLowerCase())
     guesses = [...guesses, { name, correct }]
 
     if (correct) {
@@ -55,7 +56,7 @@
 </script>
 
 <svelte:head>
-  <title>Guess the Capital City — Daily Geography Game | Capitdle</title>
+  <title>Guess the Capital City: Daily Geography Game | Capitdle</title>
   <meta name="description" content="Capitdle is a free daily geography game. Name the capital city of a country in four guesses. A new country every day." />
   <link rel="canonical" href="https://daily-le.com/capitdle" />
 </svelte:head>

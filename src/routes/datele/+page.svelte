@@ -72,10 +72,10 @@
 
     if (diff === 0) return { label: '✓ Correct!', type: 'correct' }
     const dir = diff > 0 ? 'too late' : 'too early'
-    if (absDiff <= 2) return { label: `Very close — ${dir}`, type: 'close' }
-    if (absDiff <= 12) return { label: `Within a year — ${dir}`, type: 'warm' }
-    if (absDiff <= 60) return { label: `Within 5 years — ${dir}`, type: 'cool' }
-    return { label: `More than 5 years off — ${dir}`, type: 'cold' }
+    if (absDiff <= 2) return { label: `Very close, ${dir}`, type: 'close' }
+    if (absDiff <= 12) return { label: `Within a year, ${dir}`, type: 'warm' }
+    if (absDiff <= 60) return { label: `Within 5 years, ${dir}`, type: 'cool' }
+    return { label: `More than 5 years off, ${dir}`, type: 'cold' }
   }
 
   function submitBonus() {
@@ -109,7 +109,7 @@
 </script>
 
 <svelte:head>
-  <title>Guess the Date in History — Daily History Game | Datele</title>
+  <title>Guess the Date in History: Daily History Game | Datele</title>
   <meta name="description" content="Datele is a free daily history game. Guess the month and year of a famous historical event, then the exact day for a bonus point." />
   <link rel="canonical" href="https://daily-le.com/datele" />
 </svelte:head>

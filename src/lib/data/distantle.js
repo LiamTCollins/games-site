@@ -1,4 +1,4 @@
-// Distantle — two cities are shown, you guess the distance between them in km.
+// Distantle: two cities are shown, you guess the distance between them in km.
 export const cities = [
   { name: 'Tokyo', lat: 35.6762, lon: 139.6503 },
   { name: 'Paris', lat: 48.8566, lon: 2.3522 },

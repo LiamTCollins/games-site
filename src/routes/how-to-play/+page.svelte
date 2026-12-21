@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-  <title>How to Play — Game Guides — daily-le.com</title>
+  <title>How to Play: Game Guides | daily-le.com</title>
   <meta name="description" content="How-to-play guides and strategy tips for every daily game on daily-le.com, including Whodunit, Sportle, Capitdle, Datele, and more." />
   <link rel="canonical" href="https://daily-le.com/how-to-play" />
 </svelte:head>

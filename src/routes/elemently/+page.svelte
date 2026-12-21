@@ -86,14 +86,14 @@
   }
 
   function getShareText() {
-    return `Elemently #${gameNumber} — ${puzzle.name}\n${won ? guesses.length : 'X'}/${MAX_GUESSES} ${getEmojiGrid()}\ndaily-le.com/elemently`
+    return `Elemently #${gameNumber}: ${puzzle.name}\n${won ? guesses.length : 'X'}/${MAX_GUESSES} ${getEmojiGrid()}\ndaily-le.com/elemently`
   }
 
   $: groupLabel = puzzle.group ? `Group ${puzzle.group}` : 'Lanthanide/Actinide series'
 </script>
 
 <svelte:head>
-  <title>Guess the Element — Daily Periodic Table Game | Elemently</title>
+  <title>Guess the Element: Daily Periodic Table Game | Elemently</title>
   <meta name="description" content="Elemently is a free daily periodic table game. Guess a chemical element's atomic number with hot and cold hints. A new element every day." />
   <link rel="canonical" href="https://daily-le.com/elemently" />
 </svelte:head>
@@ -170,7 +170,7 @@
     {/if}
 
     {#if gameOver}
-      <ResultBar {won} answer="#{puzzle.number} — {puzzle.name}" shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
+      <ResultBar {won} answer="#{puzzle.number}: {puzzle.name}" shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
     {/if}
 
   </div>
@@ -180,7 +180,7 @@
 {#if showModal}
   <ResultModal
     {won}
-    answer="#{puzzle.number} — {puzzle.name}"
+    answer="#{puzzle.number}: {puzzle.name}"
     shareText={getShareText()}
     color={COLOR}
     onClose={() => showModal = false}

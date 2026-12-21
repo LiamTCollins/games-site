@@ -58,10 +58,10 @@
   function feedbackLabel(g) {
     if (g.pct <= TOLERANCE_PCT) return '✓ Correct!'
     const dir = g.diff > 0 ? 'Too high' : 'Too low'
-    if (g.pct <= 15) return `🔥 Very close — ${dir}`
-    if (g.pct <= 35) return `🌡️ Warm — ${dir}`
-    if (g.pct <= 75) return `❄️ Cool — ${dir}`
-    return `🧊 Cold — ${dir}`
+    if (g.pct <= 15) return `🔥 Very close, ${dir}`
+    if (g.pct <= 35) return `🌡️ Warm, ${dir}`
+    if (g.pct <= 75) return `❄️ Cool, ${dir}`
+    return `🧊 Cold, ${dir}`
   }
 
   function feedbackClass(g) {
@@ -88,7 +88,7 @@
 </script>
 
 <svelte:head>
-  <title>Guess the Distance Between Cities — Daily Geo Game | Distantle</title>
+  <title>Guess the Distance Between Cities: Daily Geo Game | Distantle</title>
   <meta name="description" content="Distantle is a free daily geography game. Estimate the distance in kilometres between two world cities. A new pair every day." />
   <link rel="canonical" href="https://daily-le.com/distantle" />
 </svelte:head>

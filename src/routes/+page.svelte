@@ -61,7 +61,7 @@
 </script>
 
 <svelte:head>
-  <title>daily-le — 11 Free Daily Puzzle Games, New Every Day</title>
+  <title>daily-le: 11 Free Daily Puzzle Games, New Every Day</title>
   <meta name="description" content="Play 11 free daily puzzle games in one place: guess the famous person, sport, capital city, language, US state, chemical element, and more. A new challenge every day." />
   <link rel="canonical" href="https://daily-le.com/" />
   {@html jsonLdScript}

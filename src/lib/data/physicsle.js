@@ -12,7 +12,7 @@ export const phenomena = [
   {
     answer: "Precession",
     clues: [
-      "A rotating body subjected to an external torque does not simply fall over — its axis traces a cone shape.",
+      "A rotating body subjected to an external torque does not simply fall over: its axis traces a cone shape.",
       "A spinning top wobbles in a slow circle even as it spins rapidly on its axis.",
       "The Earth itself exhibits this over a 26,000-year cycle, causing the 'precession of the equinoxes'.",
       "Gyroscopes used in navigation rely on the resistance to this effect to maintain orientation.",
@@ -43,10 +43,10 @@ export const phenomena = [
     answer: "Photoelectric Effect",
     clues: [
       "Shining light on certain metals causes them to emit electrons.",
-      "Brighter light does not increase the energy of ejected electrons — only the number.",
+      "Brighter light does not increase the energy of ejected electrons, only the number.",
       "The energy of each ejected electron depends solely on the frequency (colour) of the light.",
       "Below a certain threshold frequency, no electrons are emitted regardless of light intensity.",
-      "Albert Einstein explained this in 1905 by proposing that light comes in discrete packets — earning him the Nobel Prize."
+      "Albert Einstein explained this in 1905 by proposing that light comes in discrete packets, earning him the Nobel Prize."
     ]
   },
   {
@@ -74,7 +74,7 @@ export const phenomena = [
     clues: [
       "Below a critical temperature, certain materials carry electrical current with absolutely zero resistance.",
       "When a material enters this state, it expels all magnetic fields from its interior.",
-      "A small magnet placed above such a material will float indefinitely — a phenomenon called the Meissner effect.",
+      "A small magnet placed above such a material will float indefinitely, a phenomenon called the Meissner effect.",
       "It powers the electromagnets inside MRI scanners and particle accelerators like the LHC.",
       "Heike Kamerlingh Onnes first observed it in mercury cooled to 4 Kelvin in 1911."
     ]
@@ -94,7 +94,7 @@ export const phenomena = [
     clues: [
       "When a current-carrying conductor is placed in a perpendicular magnetic field, a voltage appears across the conductor's width.",
       "The voltage arises because the magnetic force deflects charge carriers to one side.",
-      "It reveals whether charge carriers are positive or negative — a tool for identifying materials.",
+      "It reveals whether charge carriers are positive or negative, a tool for identifying materials.",
       "It is used in proximity sensors, motor controls, and computer keyboards.",
       "It was discovered by American physicist Edwin Hall in 1879 while completing his doctoral thesis."
     ]
@@ -105,7 +105,7 @@ export const phenomena = [
       "Objects moving over Earth's surface are deflected to the right in the Northern Hemisphere and to the left in the Southern.",
       "The deflection arises because Earth is rotating beneath the moving object.",
       "It influences the direction of rotation of large weather systems like cyclones and anticyclones.",
-      "Long-range artillery must account for it — a shell fired far enough will miss its target without correction.",
+      "Long-range artillery must account for it: a shell fired far enough will miss its target without correction.",
       "It is named after French scientist Gaspard-Gustave de Coriolis, who described it mathematically in 1835."
     ]
   },
@@ -113,7 +113,7 @@ export const phenomena = [
     answer: "Heisenberg Uncertainty Principle",
     clues: [
       "The more precisely the position of a particle is known, the less precisely its momentum can be known, and vice versa.",
-      "This is not a limitation of measurement technology — it is a fundamental property of quantum systems.",
+      "This is not a limitation of measurement technology: it is a fundamental property of quantum systems.",
       "It implies that a particle can never have a precisely defined position and momentum simultaneously.",
       "It arises from the wave nature of quantum objects: a precisely located wave has an undefined wavelength.",
       "Werner Heisenberg formulated it in 1927; it is a cornerstone of quantum mechanics."
@@ -124,7 +124,7 @@ export const phenomena = [
     clues: [
       "A water strider can walk on water because the surface behaves like a stretched elastic skin.",
       "It arises because molecules at the surface have fewer neighbours and are pulled inward by cohesive forces.",
-      "It is the reason water forms spherical droplets — a sphere minimises surface area for a given volume.",
+      "It is the reason water forms spherical droplets: a sphere minimises surface area for a given volume.",
       "Soap lowers this property of water, which is how it breaks up grease and dirt.",
       "A needle placed carefully flat on water will float despite being much denser than water."
     ]
@@ -163,10 +163,10 @@ export const phenomena = [
     answer: "Osmosis",
     clues: [
       "Water molecules move through a semi-permeable membrane from a region of low solute concentration to high.",
-      "It is driven by the tendency of systems to equalise concentration — no energy input is required.",
+      "It is driven by the tendency of systems to equalise concentration: no energy input is required.",
       "It explains why slugs shrivel when salt is poured on them.",
       "Red blood cells burst in pure water and shrivel in very salty water because of it.",
-      "Reverse osmosis — forcing water the other way with pressure — is used to desalinate seawater."
+      "Reverse osmosis, forcing water the other way with pressure, is used to desalinate seawater."
     ]
   },
   {
@@ -194,7 +194,7 @@ export const phenomena = [
     clues: [
       "An object is suspended in mid-air using only magnetic forces, with no mechanical support.",
       "Superconductors achieve perfect versions of this by expelling all magnetic flux from their interior.",
-      "Earnshaw's theorem proves it is impossible with static magnets alone — at least one component must be dynamic.",
+      "Earnshaw's theorem proves it is impossible with static magnets alone: at least one component must be dynamic.",
       "Japan's SCMaglev train uses it to eliminate wheel friction, reaching speeds over 600 km/h.",
       "It is also used in frictionless bearings for hard drives and high-speed flywheels."
     ]
@@ -203,7 +203,7 @@ export const phenomena = [
     answer: "Nuclear Fission",
     clues: [
       "A heavy atomic nucleus splits into two lighter nuclei when struck by a neutron.",
-      "The products weigh slightly less than the original — the missing mass is converted into energy via E=mc².",
+      "The products weigh slightly less than the original: the missing mass is converted into energy via E=mc².",
       "The released neutrons can trigger further splits, creating a chain reaction.",
       "An uncontrolled chain reaction releases an enormous explosive burst of energy.",
       "Controlled in a reactor, it generates about 10% of the world's electricity."
@@ -223,8 +223,8 @@ export const phenomena = [
     answer: "Blackbody Radiation",
     clues: [
       "Every object with a temperature above absolute zero emits electromagnetic radiation.",
-      "Hotter objects emit more radiation and at shorter wavelengths — glowing orange, then yellow, then white.",
-      "Classical physics predicted an infinite amount of energy at short wavelengths — a crisis called the 'ultraviolet catastrophe'.",
+      "Hotter objects emit more radiation and at shorter wavelengths, glowing orange, then yellow, then white.",
+      "Classical physics predicted an infinite amount of energy at short wavelengths, a crisis called the 'ultraviolet catastrophe'.",
       "Max Planck resolved it in 1900 by proposing that energy is emitted in discrete packets, launching quantum theory.",
       "The cosmic microwave background is the most precise example of this spectrum ever measured."
     ]
@@ -236,7 +236,7 @@ export const phenomena = [
       "Alternatively, changing the current in one coil induces a current in a nearby coil without physical contact.",
       "It is the operating principle behind every electrical generator and transformer.",
       "Michael Faraday discovered it independently in 1831, and his results are codified in Faraday's Law.",
-      "It underpins virtually all electricity generation — from power plants to bicycle dynamos."
+      "It underpins virtually all electricity generation, from power plants to bicycle dynamos."
     ]
   },
   {
@@ -273,7 +273,7 @@ export const phenomena = [
     answer: "Tunneling",
     clues: [
       "A quantum particle can pass through an energy barrier higher than its own energy.",
-      "It has no classical analog — the particle should be stopped by the barrier entirely.",
+      "It has no classical analog: the particle should be stopped by the barrier entirely.",
       "It is the mechanism behind alpha decay in radioactive nuclei.",
       "It also enables the operation of scanning tunneling microscopes and flash memory.",
       "Without it, the Sun could not fuse hydrogen at its core temperature."
@@ -303,7 +303,7 @@ export const phenomena = [
     answer: "Cherenkov Radiation",
     clues: [
       "Charged particles travelling faster than light in a medium emit a blue glow.",
-      "It does not violate relativity — only the speed of light in vacuum is the limit.",
+      "It does not violate relativity: only the speed of light in vacuum is the limit.",
       "It is responsible for the eerie blue glow of underwater nuclear reactors.",
       "It is used to detect high-energy particles in neutrino observatories.",
       "It was discovered in 1934 and won the Nobel Prize in 1958."
@@ -399,9 +399,9 @@ export const phenomena = [
       "The 1940 collapse of the Tacoma Narrows Bridge is often attributed to it (though the real cause was aeroelastic flutter)."
     ]
   },
-  { answer: "Inertia", clues: ["An object's resistance to changes in its motion.", "It is proportional to mass — heavier objects are harder to accelerate or stop.", "It is the basis of Newton's First Law of Motion.", "It explains why passengers lurch forward when a car brakes suddenly.", "Galileo first articulated the concept centuries before Newton formalised it."] },
+  { answer: "Inertia", clues: ["An object's resistance to changes in its motion.", "It is proportional to mass: heavier objects are harder to accelerate or stop.", "It is the basis of Newton's First Law of Motion.", "It explains why passengers lurch forward when a car brakes suddenly.", "Galileo first articulated the concept centuries before Newton formalised it."] },
   { answer: "Gravity", clues: ["A universal attractive force between any two objects with mass.", "It weakens with the square of the distance between objects.", "Newton's apple legendarily inspired its mathematical formulation.", "Einstein later described it as curvature of spacetime caused by mass.", "It causes ocean tides and keeps planets in orbit around the Sun."] },
-  { answer: "Friction", clues: ["A force that opposes the relative motion of two surfaces in contact.", "It comes in static, kinetic, and rolling varieties.", "It produces heat — sliding your hands together warms them up.", "Lubricants reduce it by separating sliding surfaces with a thin film.", "Without it we could not walk, drive, or hold objects."] },
+  { answer: "Friction", clues: ["A force that opposes the relative motion of two surfaces in contact.", "It comes in static, kinetic, and rolling varieties.", "It produces heat: sliding your hands together warms them up.", "Lubricants reduce it by separating sliding surfaces with a thin film.", "Without it we could not walk, drive, or hold objects."] },
   { answer: "Momentum", clues: ["A vector quantity equal to mass times velocity.", "Its total in a closed system is always conserved.", "It explains why a small fast bullet can do as much damage as a large slow truck.", "Collisions transfer it from one object to another.", "Newton called it the 'quantity of motion' in his Principia."] },
   { answer: "Buoyancy", clues: ["The upward force exerted by a fluid on an immersed object.", "It equals the weight of the fluid displaced by the object.", "Archimedes' principle famously codified this relationship.", "It explains why steel ships float despite being denser than water.", "Hot air balloons rise when the air inside is less dense than the air outside."] },
   { answer: "Capillary Action", clues: ["A liquid moves up or against gravity through a narrow channel.", "It occurs when adhesion to the channel walls exceeds cohesion within the liquid.", "It is how water travels from roots to the tops of trees.", "Paper towels absorb spills using the same mechanism.", "The narrower the tube, the higher the liquid will rise."] },
@@ -409,13 +409,13 @@ export const phenomena = [
   { answer: "Convection", clues: ["Heat transfers through the bulk motion of a fluid.", "Warm fluid rises while cool fluid sinks, creating circulation patterns.", "It drives ocean currents, atmospheric weather, and a pot of boiling water.", "It is one of three primary mechanisms of heat transfer.", "It powers the slow movement of Earth's mantle, driving plate tectonics."] },
   { answer: "Conduction", clues: ["Heat transfers through direct molecular contact within a material.", "Metals are excellent at it because of their free electrons.", "It is why a metal spoon left in hot soup gets hot on the handle.", "It is one of three primary mechanisms of heat transfer.", "Diamond is the best thermal conductor of any common material."] },
   { answer: "Radiation", clues: ["Heat or particles travel through space as electromagnetic waves.", "Unlike conduction or convection, no medium is required.", "The Sun heats Earth across 150 million km of empty space this way.", "Every object emits a thermal spectrum depending on its temperature.", "Microwave ovens use a specific frequency to excite water molecules."] },
-  { answer: "Refrigeration", clues: ["Heat is moved from a cold region to a hot one using work input.", "It uses a cycle of compression and expansion of a refrigerant.", "It violates no laws — the Second Law allows it as long as work is added.", "Domestic refrigerators commonly use vapour-compression cycles.", "Carl von Linde commercialised the first practical refrigeration system in the 1870s."] },
-  { answer: "Latent Heat", clues: ["Energy is absorbed or released during a phase change without changing temperature.", "Boiling water stays at 100 °C until all of it has turned to vapour.", "Melting ice absorbs energy from the surroundings without warming.", "It is why sweating cools — water absorbs heat as it evaporates.", "Joseph Black first described it in the 1760s."] },
-  { answer: "Plasma", clues: ["A state of matter consisting of ionised gas — free electrons and positive ions.", "It conducts electricity and responds strongly to magnetic fields.", "It is the most abundant form of ordinary matter in the universe.", "Stars, lightning, and neon signs all contain it.", "It is sometimes called the fourth state of matter alongside solid, liquid, and gas."] },
+  { answer: "Refrigeration", clues: ["Heat is moved from a cold region to a hot one using work input.", "It uses a cycle of compression and expansion of a refrigerant.", "It violates no laws: the Second Law allows it as long as work is added.", "Domestic refrigerators commonly use vapour-compression cycles.", "Carl von Linde commercialised the first practical refrigeration system in the 1870s."] },
+  { answer: "Latent Heat", clues: ["Energy is absorbed or released during a phase change without changing temperature.", "Boiling water stays at 100 °C until all of it has turned to vapour.", "Melting ice absorbs energy from the surroundings without warming.", "It is why sweating cools: water absorbs heat as it evaporates.", "Joseph Black first described it in the 1760s."] },
+  { answer: "Plasma", clues: ["A state of matter consisting of ionised gas: free electrons and positive ions.", "It conducts electricity and responds strongly to magnetic fields.", "It is the most abundant form of ordinary matter in the universe.", "Stars, lightning, and neon signs all contain it.", "It is sometimes called the fourth state of matter alongside solid, liquid, and gas."] },
   { answer: "Antimatter", clues: ["Particles with the same mass as ordinary matter but opposite electric charge.", "When matter and it meet, both annihilate into pure energy.", "Paul Dirac predicted its existence mathematically in 1928.", "The positron was the first variant discovered, in cosmic rays in 1932.", "Trace amounts are produced naturally by lightning and bananas."] },
   { answer: "Solar Wind", clues: ["A stream of charged particles flowing outward from the Sun.", "It travels at speeds of 400 to 800 kilometres per second.", "It interacts with Earth's magnetosphere to create the auroras.", "It can disrupt satellites and electrical grids during solar storms.", "It has shaped the tails of comets, which always point away from the Sun."] },
   { answer: "Magnetosphere", clues: ["The region around a planet dominated by its magnetic field.", "Earth's deflects most of the solar wind, protecting our atmosphere.", "Particles trapped within it form the Van Allen belts.", "Without it, solar and cosmic radiation would have stripped away Earth's atmosphere.", "Jupiter's is the largest in the solar system, larger than the Sun itself."] },
-  { answer: "Coriolis Effect", clues: ["A deflection of moving objects observed in a rotating reference frame.", "In Earth's Northern Hemisphere, projectiles veer to the right.", "It is the reason cyclones rotate counterclockwise north of the equator.", "It does NOT determine which way water drains in a sink — that's a myth.", "It is named after a 19th-century French scientist."] },
+  { answer: "Coriolis Effect", clues: ["A deflection of moving objects observed in a rotating reference frame.", "In Earth's Northern Hemisphere, projectiles veer to the right.", "It is the reason cyclones rotate counterclockwise north of the equator.", "It does NOT determine which way water drains in a sink: that's a myth.", "It is named after a 19th-century French scientist."] },
   { answer: "Greenhouse Effect", clues: ["Atmospheric gases trap outgoing infrared radiation, warming a planet.", "Without it, Earth's average temperature would be about −18 °C.", "Carbon dioxide, methane, and water vapour are the main contributors on Earth.", "Venus's runaway version has heated its surface to 460 °C.", "Joseph Fourier first described the basic mechanism in 1824."] },
   { answer: "Ohm's Law", clues: ["Voltage equals current times resistance in a simple electrical circuit.", "It was discovered by a German physicist in 1827.", "It only applies to ohmic materials whose resistance is constant.", "It is a foundational rule of electrical engineering.", "The SI unit of resistance is named after its discoverer."] },
   { answer: "Kirchhoff's Laws", clues: ["Two rules that govern current and voltage in electrical circuits.", "The current law states that current into a junction equals current out.", "The voltage law states that the sum of voltage drops around a loop is zero.", "They are essential for analysing complex circuits with multiple loops.", "They were formulated by a German physicist in 1845."] },
@@ -427,15 +427,15 @@ export const phenomena = [
   { answer: "Wave-Particle Duality", clues: ["Quantum objects exhibit properties of both waves and particles.", "Electrons can produce interference patterns just like light waves.", "It was first proposed for matter by Louis de Broglie in 1924.", "The double-slit experiment demonstrates it dramatically.", "Which property is observed depends on the type of measurement."] },
   { answer: "Uncertainty Principle", clues: ["Certain pairs of quantum properties cannot both be known precisely.", "The product of uncertainties in position and momentum has a minimum value.", "It is named for Werner Heisenberg, who proposed it in 1927.", "It is a fundamental feature of nature, not a measurement limitation.", "It is the reason vacuum fluctuations exist and atoms don't collapse."] },
   { answer: "Quantum Field Theory", clues: ["The mathematical framework describing particles as excitations of underlying fields.", "It combines quantum mechanics with special relativity.", "Photons, electrons, and quarks are all field excitations in this picture.", "Quantum electrodynamics (QED) is its most precisely tested theory.", "Richard Feynman, Julian Schwinger, and Sin-Itiro Tomonaga shared the 1965 Nobel for it."] },
-  { answer: "String Theory", clues: ["A theoretical framework where particles are tiny one-dimensional vibrating objects.", "Different vibration modes give rise to different particle types.", "It requires extra spatial dimensions — typically 10 or 11 in total.", "It is a leading candidate for a unified theory of quantum gravity.", "M-theory unifies five different versions of it."] },
+  { answer: "String Theory", clues: ["A theoretical framework where particles are tiny one-dimensional vibrating objects.", "Different vibration modes give rise to different particle types.", "It requires extra spatial dimensions: typically 10 or 11 in total.", "It is a leading candidate for a unified theory of quantum gravity.", "M-theory unifies five different versions of it."] },
   { answer: "Dark Matter", clues: ["Invisible matter that interacts gravitationally but emits no light.", "It makes up about 85% of all matter in the universe.", "Its existence is inferred from galaxy rotation curves and gravitational lensing.", "Despite decades of searches, no particle responsible for it has been detected.", "Vera Rubin's 1970s observations were pivotal in establishing its prevalence."] },
   { answer: "Dark Energy", clues: ["A mysterious form of energy causing the expansion of the universe to accelerate.", "It makes up roughly 68% of the total energy density of the universe.", "Its discovery in 1998 from supernova observations won the 2011 Nobel Prize.", "The leading explanation is Einstein's cosmological constant.", "Its physical nature remains one of the biggest open problems in physics."] },
   { answer: "Cosmic Microwave Background", clues: ["The faint glow of leftover radiation from about 380,000 years after the Big Bang.", "It fills the sky uniformly at a temperature of 2.725 kelvin.", "Tiny temperature fluctuations encode the seeds of all later structure.", "It was discovered serendipitously by Penzias and Wilson in 1964.", "Its near-perfect blackbody spectrum is the most precise ever measured."] },
   { answer: "Big Bang", clues: ["The cosmological model describing the universe's origin from a hot dense state.", "It successfully predicts the cosmic microwave background.", "It also accounts for the relative abundances of hydrogen, helium, and lithium.", "Edwin Hubble's observation of receding galaxies in 1929 was a critical clue.", "The expansion has been accelerating for the last several billion years."] },
   { answer: "Inflation", clues: ["A brief period of exponential expansion in the very early universe.", "It is theorised to have lasted from about 10⁻³⁶ to 10⁻³² seconds after the Big Bang.", "It explains why the cosmos is so flat, smooth, and uniform on large scales.", "It also seeds the small density variations that grew into galaxies.", "Alan Guth proposed it in 1980."] },
   { answer: "Standard Model", clues: ["The theory cataloguing all known fundamental particles and their interactions.", "It includes six quarks, six leptons, and various force-carrier bosons.", "The Higgs boson, discovered in 2012, completed its prediction.", "It does not include gravity, dark matter, or neutrino masses.", "It is one of the most experimentally successful theories in science."] },
-  { answer: "Higgs Boson", clues: ["A particle whose associated field gives mass to fundamental particles.", "It was discovered at CERN in 2012 by the ATLAS and CMS experiments.", "The discovery confirmed a 1964 prediction by several physicists.", "It is sometimes nicknamed 'the God particle' — a name physicists dislike.", "Peter Higgs and François Englert shared the 2013 Nobel Prize."] },
-  { answer: "Neutrino", clues: ["An almost massless neutral particle that interacts only via gravity and the weak force.", "Trillions pass through your body every second without effect.", "They are produced in nuclear fusion, beta decay, and supernovae.", "There are three flavours — electron, muon, and tau — that oscillate between each other.", "Their oscillation, proving they have mass, won the 2015 Nobel Prize."] },
+  { answer: "Higgs Boson", clues: ["A particle whose associated field gives mass to fundamental particles.", "It was discovered at CERN in 2012 by the ATLAS and CMS experiments.", "The discovery confirmed a 1964 prediction by several physicists.", "It is sometimes nicknamed 'the God particle', a name physicists dislike.", "Peter Higgs and François Englert shared the 2013 Nobel Prize."] },
+  { answer: "Neutrino", clues: ["An almost massless neutral particle that interacts only via gravity and the weak force.", "Trillions pass through your body every second without effect.", "They are produced in nuclear fusion, beta decay, and supernovae.", "There are three flavours (electron, muon, and tau) that oscillate between each other.", "Their oscillation, proving they have mass, won the 2015 Nobel Prize."] },
   { answer: "Boltzmann Constant", clues: ["A physical constant relating temperature to the average kinetic energy of particles.", "Its value is approximately 1.38 × 10⁻²³ joules per kelvin.", "It appears in the definitions of entropy and pressure of an ideal gas.", "It is engraved on Ludwig Boltzmann's tombstone.", "It is one of seven defining constants of the SI system since 2019."] },
   { answer: "Planck's Constant", clues: ["A fundamental constant equal to about 6.626 × 10⁻³⁴ joule-seconds.", "It relates a photon's energy to its frequency.", "Its smallness explains why quantum effects are negligible in everyday life.", "It defines the SI kilogram as of 2019.", "Max Planck introduced it in 1900 to explain blackbody radiation."] },
   { answer: "Avogadro's Number", clues: ["The number of particles in one mole of any substance.", "Its value is approximately 6.022 × 10²³.", "It relates the macroscopic and atomic scales of matter.", "It is named for an Italian scientist who hypothesised that equal volumes of gas contain equal numbers of molecules.", "It is one of seven defining constants of the SI system since 2019."] },
@@ -452,7 +452,7 @@ export const phenomena = [
   { answer: "Nuclear Fusion", clues: ["Light nuclei combine to form a heavier one, releasing energy.", "It powers the Sun and all main-sequence stars.", "It produces helium from hydrogen, releasing about 0.7% of the mass as energy.", "Achieving controlled and economical versions on Earth remains an engineering goal.", "ITER in France is the largest fusion reactor under construction."] },
   { answer: "Nuclear Fission", clues: ["A heavy nucleus splits into two lighter ones, releasing energy.", "It typically involves uranium-235 or plutonium-239 in reactors.", "It can sustain a chain reaction when neutrons released cause further splittings.", "It is the basis for all current commercial nuclear power.", "It was first achieved in a lab by Hahn and Strassmann in 1938."] },
   { answer: "Radioactivity", clues: ["The spontaneous emission of radiation from unstable atomic nuclei.", "It comes in alpha, beta, and gamma varieties with different penetrating power.", "Each radioactive isotope has a characteristic half-life.", "It was first discovered in uranium salts by Henri Becquerel in 1896.", "Pierre and Marie Curie shared the Nobel Prize for related work in 1903."] },
-  { answer: "Half-Life", clues: ["The time required for half of a sample of radioactive material to decay.", "It varies enormously — from microseconds to billions of years depending on the isotope.", "It is used to date archaeological and geological samples.", "It does not depend on the amount of material present.", "Carbon-14 has one of about 5,730 years, useful for organic dating."] },
+  { answer: "Half-Life", clues: ["The time required for half of a sample of radioactive material to decay.", "It varies enormously, from microseconds to billions of years depending on the isotope.", "It is used to date archaeological and geological samples.", "It does not depend on the amount of material present.", "Carbon-14 has one of about 5,730 years, useful for organic dating."] },
   { answer: "Mole", clues: ["The SI unit for amount of substance.", "One of them contains Avogadro's number (~6.022 × 10²³) of entities.", "It enables chemists to work with manageable numbers when dealing with atoms.", "Its definition was revised in 2019 to remove a circular dependency on the gram.", "It is named after the German word for 'amount of substance', not the animal."] },
   { answer: "Hubble's Law", clues: ["Galaxies recede from us at a speed proportional to their distance.", "It is the observational basis for the expansion of the universe.", "Edwin Hubble published it in 1929.", "Its proportionality constant is approximately 70 km/s per megaparsec.", "It was later renamed the Hubble–Lemaître Law to honour the Belgian priest who derived it in 1927."] },
   { answer: "Hooke's Law", clues: ["The force required to stretch or compress a spring is proportional to the displacement.", "It is named for the 17th-century English polymath who first stated it.", "It is the foundation of elasticity theory and simple harmonic motion.", "It fails for large deformations when materials behave plastically.", "Robert Hooke originally hid the discovery as an anagram before publishing in 1678."] },

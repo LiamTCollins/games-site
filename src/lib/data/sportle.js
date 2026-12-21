@@ -2,7 +2,7 @@ export const sports = [
   {
     answer: "Kabaddi",
     clues: [
-      "A raider must cross into enemy territory, tag as many defenders as possible, and return — all in one breath.",
+      "A raider must cross into enemy territory, tag as many defenders as possible, and return, all in one breath.",
       "The raider chants the sport's name continuously to prove they are not inhaling.",
       "Points are scored by tagging defenders; defenders score by stopping the raider from returning.",
       "It originated on the Indian subcontinent and has been part of the Asian Games since 1990.",
@@ -12,7 +12,7 @@ export const sports = [
   {
     answer: "Sepak Takraw",
     clues: [
-      "Players use their feet, knees, chest, and head — but never their hands — to kick a rattan ball over a net.",
+      "Players use their feet, knees, chest, and head, but never their hands, to kick a rattan ball over a net.",
       "The court is the same size as a badminton court.",
       "A spectacular move called the 'bicycle kick' or 'roll spike' involves a full backflip to smash the ball.",
       "It is especially popular in Thailand, Malaysia, and the Philippines.",
@@ -33,7 +33,7 @@ export const sports = [
     answer: "Tchoukball",
     clues: [
       "Teams score by throwing a ball at a tilted trampoline-like frame so it bounces beyond a semicircular forbidden zone.",
-      "Defenders cannot tackle or obstruct opponents — the sport was designed to minimise injuries.",
+      "Defenders cannot tackle or obstruct opponents: the sport was designed to minimise injuries.",
       "Both teams attack the same two frames placed at each end of the court.",
       "It was invented in 1970 by Swiss biologist Dr. Hermann Brandt as an ideal healthy sport.",
       "There is no goalkeeper; the challenge is to make the ball bounce in an unguardable direction."
@@ -43,7 +43,7 @@ export const sports = [
     answer: "Korfball",
     clues: [
       "Teams of eight consist of exactly four men and four women playing together.",
-      "The goal is a basket on top of a 3.5-metre post — similar to a bottomless netball hoop with no backboard.",
+      "The goal is a basket on top of a 3.5-metre post, similar to a bottomless netball hoop with no backboard.",
       "Players cannot run with the ball and cannot shoot while directly defended.",
       "It was invented in 1902 by a Dutch schoolteacher inspired by a Swedish mixed game.",
       "It is most popular in the Netherlands and Belgium and is recognised by the International Olympic Committee."
@@ -84,7 +84,7 @@ export const sports = [
     clues: [
       "Twelve players per team compete at the bottom of a swimming pool.",
       "They use short sticks and a heavy lead puck, pushing it along the pool floor toward a goal trough.",
-      "Players are not allowed to obstruct opponents from the puck — interference fouls are strictly enforced.",
+      "Players are not allowed to obstruct opponents from the puck: interference fouls are strictly enforced.",
       "It was invented in 1954 in Portsmouth, England, by the British Navy as a fitness exercise.",
       "It is also called Octopush, its original British nickname."
     ]
@@ -103,7 +103,7 @@ export const sports = [
     answer: "Buzkashi",
     clues: [
       "Horsemen compete to grab a headless goat or calf carcass, carry it around a goal post, and drop it in a circle.",
-      "There are no teams — each rider competes individually for prizes offered by wealthy sponsors.",
+      "There are no teams: each rider competes individually for prizes offered by wealthy sponsors.",
       "Matches can last for days and the playing field has no formal boundaries.",
       "The carcass is soaked in cold water overnight to make it more durable.",
       "It is the national sport of Afghanistan and is also played across Central Asian countries."
@@ -163,7 +163,7 @@ export const sports = [
     answer: "Pato",
     clues: [
       "Riders on horseback pass a ball with six handles between teammates and throw it through a raised basketball-style hoop.",
-      "The name means 'duck' in Spanish — early versions used a live duck inside a basket.",
+      "The name means 'duck' in Spanish: early versions used a live duck inside a basket.",
       "Players must present the ball at shoulder height when challenged, giving opponents a chance to seize it.",
       "It was banned several times in the 1700s and 1800s after players died in violent clashes.",
       "It is the national sport of Argentina, with official rules established in 1937."
@@ -182,7 +182,7 @@ export const sports = [
   {
     answer: "Bo-Taoshi",
     clues: [
-      "Teams of 150 players compete — 75 defenders form a human fortress around a pole, 75 attackers try to topple it.",
+      "Teams of 150 players compete: 75 defenders form a human fortress around a pole, 75 attackers try to topple it.",
       "The attacking team must lower the pole from vertical to a 30-degree angle to win.",
       "One defender balances on top of the pole throughout the match to make it harder to topple.",
       "Matches can last under a minute with enough coordinated rushing by attackers.",
@@ -193,7 +193,7 @@ export const sports = [
     answer: "Kubb",
     clues: [
       "Players throw wooden batons to knock over wooden blocks called kubbs on the opponent's side of the pitch.",
-      "When all kubbs are knocked down, the king — a taller block in the middle — must be toppled to win.",
+      "When all kubbs are knocked down, the king, a taller block in the middle, must be toppled to win.",
       "Knocked-over kubbs are thrown into the opponent's half and must be knocked down before the baseline kubbs.",
       "It is a lawn game playable on grass, sand, or snow.",
       "It originated in Scandinavia, with rules varying by region; a popular story attributes it to the Vikings."
@@ -215,7 +215,7 @@ export const sports = [
       "Players run with broomsticks between their legs and pass a ball through three elevated hoops.",
       "Each team has seven players: three chasers, two beaters, one keeper, and one seeker.",
       "Beaters throw dodgeballs (bludgers) to temporarily eliminate opponents.",
-      "A seeker catches the snitch — a ball attached to a neutral player — to end the game.",
+      "A seeker catches the snitch, a ball attached to a neutral player, to end the game.",
       "It was adapted from a fictional sport in J.K. Rowling's Harry Potter novels and was formerly called Quidditch."
     ]
   },
@@ -233,7 +233,7 @@ export const sports = [
     answer: "Tchoukball",
     clues: [
       "Teams score by throwing a ball at a tilted trampoline-like frame so it bounces beyond a semicircular forbidden zone.",
-      "Defenders cannot tackle or obstruct opponents — the sport was designed to minimise injuries.",
+      "Defenders cannot tackle or obstruct opponents: the sport was designed to minimise injuries.",
       "Both teams attack the same two frames placed at each end of the court.",
       "It was invented in 1970 by Swiss biologist Dr. Hermann Brandt as an ideal healthy sport.",
       "There is no goalkeeper; the challenge is to make the ball bounce in an unguardable direction."
@@ -244,7 +244,7 @@ export const sports = [
     clues: [
       "Players skate on a large ice field roughly the size of a football pitch and hit a small orange ball.",
       "Eleven players per team use sticks that curve at the bottom, similar to field hockey sticks.",
-      "The playing surface is much larger than an ice hockey rink — approximately 90m × 60m.",
+      "The playing surface is much larger than an ice hockey rink: approximately 90m × 60m.",
       "It uses a ball rather than a puck, and the goals are the same size as association football goals.",
       "It is the national sport of Russia and is extremely popular in Scandinavia and Central Asia."
     ]
@@ -314,7 +314,7 @@ export const sports = [
     clues: [
       "A team sport from Ireland that mixes elements of association football and rugby.",
       "Players can kick, catch, hand-pass, and bounce a round ball.",
-      "The goal posts are H-shaped with a net on the bottom half — goals are worth 3 points, points are worth 1.",
+      "The goal posts are H-shaped with a net on the bottom half: goals are worth 3 points, points are worth 1.",
       "Teams of 15 play on a large rectangular pitch.",
       "Like hurling, it is governed by the GAA and the All-Ireland final is held at Croke Park."
     ]
@@ -365,7 +365,7 @@ export const sports = [
       "Played on an oval-shaped ground originally designed for cricket.",
       "Players can kick, hand-pass, run with, or mark the oval-shaped ball.",
       "A goal scores six points, a behind scores one point.",
-      "There are 18 players per team — the most of any major football code.",
+      "There are 18 players per team: the most of any major football code.",
       "The AFL Grand Final is one of the largest annually attended club championships in the world."
     ]
   },
@@ -393,7 +393,7 @@ export const sports = [
     answer: "Snooker",
     clues: [
       "Players use a cue to pot balls into pockets on a large green-cloth table.",
-      "The table is significantly larger than a pool table — 12 feet by 6 feet.",
+      "The table is significantly larger than a pool table: 12 feet by 6 feet.",
       "Red balls are worth 1 point; the six coloured balls range from 2 to 7 points.",
       "A perfect maximum break is 147 points.",
       "The World Championship is held every April at the Crucible Theatre in Sheffield."
@@ -425,7 +425,7 @@ export const sports = [
       "Seven players per side throw a small ball trying to score in a soccer-style goal.",
       "Players may take three steps and hold the ball for three seconds before passing or shooting.",
       "Only the goalkeeper may stand inside the six-metre arc in front of the goal.",
-      "It is enormously popular in Europe — Germany, France, and Denmark dominate.",
+      "It is enormously popular in Europe: Germany, France, and Denmark dominate.",
       "It has been an Olympic sport in its current form since 1972."
     ]
   },
@@ -433,7 +433,7 @@ export const sports = [
     answer: "Water Polo",
     clues: [
       "Teams of seven play in a deep pool trying to throw a ball into a floating goal.",
-      "Players cannot touch the bottom of the pool — constant treading water is required.",
+      "Players cannot touch the bottom of the pool: constant treading water is required.",
       "The eggbeater kick is the fundamental technique for staying upright.",
       "Matches last four quarters and are notoriously physical underwater.",
       "Hungary, Serbia, and Italy are the historical powers in the men's game."
@@ -487,9 +487,9 @@ export const sports = [
   { answer: "Volleyball", clues: ["Two teams of six attempt to ground a ball on the opponent's court over a high net.", "Players may strike the ball with any part of the body; a team gets three touches per possession.", "Indoor and beach (two-a-side) versions are both Olympic disciplines.", "It was invented in 1895 by William G. Morgan as a less strenuous alternative to basketball.", "The libero is a defensive specialist who wears a different-coloured jersey."] },
   { answer: "Basketball", clues: ["Two teams of five score by shooting a ball through a hoop 10 feet off the ground.", "It was invented in 1891 in Massachusetts by Canadian Dr. James Naismith.", "Shots from beyond a marked arc score three points instead of two.", "The NBA is its top professional league; the FIBA World Cup is its global championship.", "A slam dunk is one of its most iconic plays."] },
   { answer: "Tennis", clues: ["Players use stringed rackets to hit a felt-covered ball over a low net on a rectangular court.", "Matches are won in sets, which are won in games scored 15-30-40-game.", "The four Grand Slams are the Australian, French, Wimbledon, and US Opens.", "Surfaces include hard court, clay, and grass.", "Modern professional play is divided into men's (ATP) and women's (WTA) tours."] },
-  { answer: "Badminton", clues: ["Two or four players use light rackets to hit a feathered shuttlecock over a high net.", "It is the fastest racket sport — smash speeds exceeding 400 km/h have been recorded.", "It was developed in 19th-century British India from the older game battledore.", "It is hugely popular across East and Southeast Asia.", "China, Indonesia, Malaysia, and Denmark dominate at the Olympics."] },
+  { answer: "Badminton", clues: ["Two or four players use light rackets to hit a feathered shuttlecock over a high net.", "It is the fastest racket sport: smash speeds exceeding 400 km/h have been recorded.", "It was developed in 19th-century British India from the older game battledore.", "It is hugely popular across East and Southeast Asia.", "China, Indonesia, Malaysia, and Denmark dominate at the Olympics."] },
   { answer: "Table Tennis", clues: ["Players hit a small celluloid ball with small paddles across a low net on a table.", "Games are typically played to 11 points, with a service alternating every two points.", "China has dominated the sport almost completely for decades.", "The ball can be made to spin extensively, leading to dramatic curves.", "It was added to the Olympics in 1988."] },
-  { answer: "Golf", clues: ["Players use a set of clubs to hit a small ball into a series of holes in as few strokes as possible.", "A typical course has 18 holes spread over many acres.", "The four men's majors are the Masters, the US Open, The Open, and the PGA Championship.", "Augusta National hosts the Masters every April.", "Scores are measured against a course's 'par' — a target number of strokes."] },
+  { answer: "Golf", clues: ["Players use a set of clubs to hit a small ball into a series of holes in as few strokes as possible.", "A typical course has 18 holes spread over many acres.", "The four men's majors are the Masters, the US Open, The Open, and the PGA Championship.", "Augusta National hosts the Masters every April.", "Scores are measured against a course's 'par': a target number of strokes."] },
   { answer: "Cycling", clues: ["Athletes compete on bicycles in road, track, mountain, BMX, and time trial events.", "The Tour de France is its most famous multi-stage road race.", "Track racing takes place on banked oval velodromes.", "The yellow jersey signifies the overall leader of the Tour.", "Lance Armstrong was stripped of seven Tour titles for doping in 2012."] },
   { answer: "Swimming", clues: ["Athletes race in pools using one of four recognised strokes.", "The strokes are freestyle, backstroke, breaststroke, and butterfly.", "Olympic pools are 50 metres long, divided into eight lanes.", "Michael Phelps holds the record for most Olympic gold medals in any sport.", "Open-water marathon swims of 10 km also feature at the Olympics."] },
   { answer: "Track and Field", clues: ["An umbrella term for foot races, jumps, and throws contested on an oval track and infield.", "Events range from 100-metre sprints to the 42.2 km marathon.", "Throwing events include shot put, discus, hammer, and javelin.", "The decathlon (men) and heptathlon (women) combine ten and seven events respectively.", "It is the centrepiece of the Summer Olympics."] },
@@ -498,7 +498,7 @@ export const sports = [
   { answer: "Gymnastics", clues: ["A sport requiring strength, flexibility, balance, agility, and coordination.", "Artistic gymnastics includes apparatus like vault, beam, bars, and floor.", "Rhythmic and trampoline are also Olympic disciplines.", "Scores are awarded for difficulty (D-score) and execution (E-score).", "Romania, Russia, China, and the US have historically dominated."] },
   { answer: "Boxing", clues: ["Two fighters in padded gloves trade punches inside a roped square ring.", "Professional bouts are typically 10 or 12 three-minute rounds.", "Weight classes range from strawweight to heavyweight.", "Olympic bouts use headgear and a different scoring system from professional bouts.", "The Marquess of Queensberry rules form the basis of the modern sport."] },
   { answer: "Wrestling", clues: ["Combatants use throws, takedowns, and pins to defeat an opponent on a mat.", "Olympic disciplines include freestyle and Greco-Roman (no leg attacks).", "It was part of the original ancient Olympic Games.", "Iran, Russia, USA, and Japan are perennial powers.", "Most matches consist of two three-minute periods."] },
-  { answer: "Judo", clues: ["A Japanese martial art focused on throws, holds, and submissions.", "Its name means 'gentle way' — using an opponent's force against them.", "An ippon is a winning move that ends the match instantly.", "It was added to the Olympics in 1964 in Tokyo.", "Practitioners wear a uniform called a judogi tied with a coloured belt."] },
+  { answer: "Judo", clues: ["A Japanese martial art focused on throws, holds, and submissions.", "Its name means 'gentle way': using an opponent's force against them.", "An ippon is a winning move that ends the match instantly.", "It was added to the Olympics in 1964 in Tokyo.", "Practitioners wear a uniform called a judogi tied with a coloured belt."] },
   { answer: "Karate", clues: ["A Japanese striking art developed on Okinawa.", "Practitioners wear a white gi tied with a coloured belt indicating rank.", "Competitions include kumite (sparring) and kata (forms).", "It made its Olympic debut at the postponed 2020 Tokyo Games.", "Its name means 'empty hand'."] },
   { answer: "Taekwondo", clues: ["A Korean martial art famous for spectacular spinning and jumping kicks.", "Its name means 'the way of the foot and fist'.", "Scoring at the Olympics is done electronically through sensors in the protective gear.", "Headkicks are worth more points than other techniques.", "It has been an Olympic sport since 2000."] },
   { answer: "Mixed Martial Arts", clues: ["A full-contact combat sport combining striking and grappling techniques.", "Bouts take place inside an enclosed cage or ring, depending on the promotion.", "The UFC is the largest promotion in the world.", "Fighters can win by knockout, submission, or judges' decision.", "Brazilian Jiu-Jitsu and wrestling are core disciplines among top fighters."] },
@@ -518,7 +518,7 @@ export const sports = [
   { answer: "Softball", clues: ["A bat-and-ball sport similar to baseball but with a larger ball and underhand pitching.", "It is played on a smaller diamond than baseball.", "Fastpitch is the form played at the Olympics and college level.", "It returned to the Olympics in 2020 after being dropped from 2012 and 2016.", "USA Softball is dominant at the international level."] },
   { answer: "Surfing", clues: ["Athletes ride breaking ocean waves while standing on a board.", "Origins lie in ancient Polynesia, particularly Hawaii.", "Judges score waves on speed, power, flow, and innovation.", "The Pipeline on Oahu and Teahupo'o in Tahiti host iconic competitions.", "It made its Olympic debut at the 2020 Tokyo Games."] },
   { answer: "Skateboarding", clues: ["Athletes perform tricks on a four-wheeled board, typically in street or park settings.", "Olympic events are park (bowl-like) and street (urban-style obstacles).", "It originated in California in the 1950s and 60s.", "Tony Hawk is the sport's most globally recognised figure.", "It made its Olympic debut at the 2020 Tokyo Games."] },
-  { answer: "Climbing", clues: ["Athletes ascend natural rock or artificial walls using hands and feet.", "Olympic competition combines speed, bouldering, and lead climbing.", "Bouldering requires solving short, complex problems near the ground without ropes.", "It made its Olympic debut at the 2020 Tokyo Games.", "Free soloing — climbing without ropes — is a controversial and dangerous variant."] },
+  { answer: "Climbing", clues: ["Athletes ascend natural rock or artificial walls using hands and feet.", "Olympic competition combines speed, bouldering, and lead climbing.", "Bouldering requires solving short, complex problems near the ground without ropes.", "It made its Olympic debut at the 2020 Tokyo Games.", "Free soloing (climbing without ropes) is a controversial and dangerous variant."] },
   { answer: "Canoeing", clues: ["Athletes propel small boats with single- or double-bladed paddles.", "Sprint races are run on flat water; slalom is run on whitewater rapids.", "Olympic boats include the K1, K2, K4 kayak and C1, C2 canoe.", "Slalom courses require navigation through hanging gates.", "Eastern European and Germanic nations historically dominate."] },
   { answer: "Cross Country", clues: ["A long-distance running discipline run over open countryside.", "Courses typically include grass, mud, and varied terrain.", "It has not been on the Olympic programme since 1924.", "It serves as winter training for many track athletes.", "Kenyan, Ethiopian, and Ugandan athletes dominate the global championships."] },
   { answer: "Decathlon", clues: ["A 10-event track and field competition held over two days.", "Day one: 100 m, long jump, shot put, high jump, 400 m.", "Day two: 110 m hurdles, discus, pole vault, javelin, 1500 m.", "Points are awarded for each event using a scoring table.", "Its winner is often informally called 'the world's greatest athlete'."] },
