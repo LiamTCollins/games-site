@@ -13,7 +13,7 @@
   const COLOR = '#285b7a'
   const todayKey = getTodayKey()
   const gameNumber = getDailyNumber()
-  const puzzle = people[getDailyIndex(people.length)]
+  const puzzle = people[getDailyIndex(people.length, 'whodunit')]
   const MAX_CLUES = puzzle.clues.length
 
   let guesses = []

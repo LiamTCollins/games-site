@@ -26,41 +26,43 @@ export function formatDay(day) {
   return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`
 }
 
-const pick = (arr, day) => arr[((day % arr.length) + arr.length) % arr.length]
+import { indexForDay } from '../utils/daily.js'
+
+const pick = (arr, day, game) => arr[indexForDay(day, arr.length, game)]
 
 // Each entry(day) returns { title, subtitle?, snippet?, details: string[] }
 export const archiveGames = {
   whodunit: {
     name: 'Whodunit', route: '/whodunit', noun: 'famous person',
-    entry: day => { const p = pick(people, day); return { title: p.answer, details: p.clues } }
+    entry: day => { const p = pick(people, day, 'whodunit'); return { title: p.answer, details: p.clues } }
   },
   sportle: {
     name: 'Sportle', route: '/sportle', noun: 'sport',
-    entry: day => { const p = pick(sports, day); return { title: p.answer, details: p.clues } }
+    entry: day => { const p = pick(sports, day, 'sportle'); return { title: p.answer, details: p.clues } }
   },
   physicsle: {
     name: 'Physicsle', route: '/physicsle', noun: 'physics phenomenon',
-    entry: day => { const p = pick(phenomena, day); return { title: p.answer, details: p.clues } }
+    entry: day => { const p = pick(phenomena, day, 'physicsle'); return { title: p.answer, details: p.clues } }
   },
   datele: {
     name: 'Datele', route: '/datele', noun: 'historical date',
     entry: day => {
-      const p = pick(events, day)
+      const p = pick(events, day, 'datele')
       return {
         title: p.event,
-        subtitle: `${MONTHS[p.month - 1]}${p.day ? ' ' + p.day : ''}, ${p.year}`,
+        subtitle: `${MONTHS[p.month - 1]}${p.day && !p.dayUnknown ? ' ' + p.day : ''}, ${p.year}`,
         details: p.hint ? [p.hint] : []
       }
     }
   },
   languagle: {
     name: 'Languagle', route: '/languagle', noun: 'language',
-    entry: day => { const p = pick(languages, day); return { title: p.answer, snippet: p.snippet, details: p.clues } }
+    entry: day => { const p = pick(languages, day, 'languagle'); return { title: p.answer, snippet: p.snippet, details: p.clues } }
   },
   statele: {
     name: 'Statele', route: '/statele', noun: 'US state',
     entry: day => {
-      const p = pick(stateCities, day)
+      const p = pick(stateCities, day, 'statele')
       return { title: `${p.city}, ${p.state}`, details: p.clues || [] }
     }
   },
@@ -79,7 +81,7 @@ export const archiveGames = {
   capitdle: {
     name: 'Capitdle', route: '/capitdle', noun: 'capital city',
     entry: day => {
-      const p = pick(capitals, day)
+      const p = pick(capitals, day, 'capitdle')
       return { title: `${p.answer}`, subtitle: `Capital of ${p.country}`, details: [] }
     }
   },

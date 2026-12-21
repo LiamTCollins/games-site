@@ -13,7 +13,7 @@
   const COLOR = '#285b7a'
   const todayKey = getTodayKey()
   const gameNumber = getDailyNumber()
-  const puzzle = phenomena[getDailyIndex(phenomena.length)]
+  const puzzle = phenomena[getDailyIndex(phenomena.length, 'physicsle')]
   const MAX_CLUES = puzzle.clues.length
 
   let guesses = []

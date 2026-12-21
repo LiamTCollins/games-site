@@ -13,7 +13,7 @@
   const COLOR = '#285b7a'
   const todayKey = getTodayKey()
   const gameNumber = getDailyNumber()
-  const puzzle = languages[getDailyIndex(languages.length)]
+  const puzzle = languages[getDailyIndex(languages.length, 'languagle')]
   const MAX_CLUES = puzzle.clues.length
 
   let guesses = []

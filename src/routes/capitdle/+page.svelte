@@ -12,7 +12,7 @@
   const MAX_GUESSES = 4
   const todayKey = getTodayKey()
   const gameNumber = getDailyNumber()
-  const puzzle = capitals[getDailyIndex(capitals.length)]
+  const puzzle = capitals[getDailyIndex(capitals.length, 'capitdle')]
 
   let guesses = []
   let gameOver = false

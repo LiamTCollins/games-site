@@ -132,7 +132,7 @@ export const events = [
   },
   {
     event: "The Black Death began devastating Europe after arriving in Sicily by sea",
-    month: 10, year: 1347, day: 1,
+    month: 10, year: 1347, day: 1, dayUnknown: true,
     hint: "Genoese trading ships docked in Messina carrying sailors who were dead or dying of a mysterious illness."
   },
   {
@@ -320,7 +320,7 @@ export const events = [
   { event: "The Panama Canal officially opened to shipping", month: 8, year: 1914, day: 15, hint: "The cargo and passenger ship SS Ancon made the first official transit." },
   { event: "Martin Luther reportedly nailed his Ninety-five Theses to a church door in Wittenberg", month: 10, year: 1517, day: 31, hint: "It is traditionally regarded as the start of the Protestant Reformation." },
   { event: "The Spanish Armada was defeated by the English fleet", month: 8, year: 1588, day: 8, hint: "The battle of Gravelines was the decisive engagement off the French coast." },
-  { event: "The first Thanksgiving feast began between Pilgrims and Wampanoag in Plymouth", month: 11, year: 1621, day: 1, hint: "The exact date is unknown; tradition places it in late autumn." },
+  { event: "The first Thanksgiving feast began between Pilgrims and Wampanoag in Plymouth", month: 11, year: 1621, day: 1, dayUnknown: true, hint: "The exact date is unknown; tradition places it in late autumn." },
   { event: "India gained independence from British rule", month: 8, year: 1947, day: 15, hint: "Jawaharlal Nehru became its first prime minister." },
   { event: "Napoleon Bonaparte was defeated at the Battle of Waterloo by British and Prussian forces", month: 6, year: 1815, day: 18, hint: "The Duke of Wellington commanded the Anglo-allied army." },
   { event: "The first practical telephone call was made by Alexander Graham Bell", month: 3, year: 1876, day: 10, hint: "He famously said 'Mr. Watson, come here, I want to see you.'" },
@@ -368,5 +368,16 @@ export const events = [
   { event: "Mahatma Gandhi led the Salt March to the sea to protest the British salt tax", month: 3, year: 1930, day: 12, hint: "The 240-mile march began at Sabarmati Ashram and ended at Dandi." },
   { event: "The Battle of Gettysburg ended after three days of fighting in Pennsylvania", month: 7, year: 1863, day: 3, hint: "It was the bloodiest battle of the American Civil War with about 50,000 casualties." },
   { event: "Queen Marie Antoinette was guillotined in Paris during the French Revolution", month: 10, year: 1793, day: 16, hint: "Her husband Louis XVI had been executed nine months earlier." },
-  { event: "The Boston Tea Party took place in protest of British taxes on tea", month: 12, year: 1773, day: 16, hint: "Colonists dressed as Mohawk Indians dumped 342 chests of tea into Boston Harbor." }
+  { event: "The Boston Tea Party took place in protest of British taxes on tea", month: 12, year: 1773, day: 16, hint: "Colonists dressed as Mohawk Indians dumped 342 chests of tea into Boston Harbor." },
+  // Added December 2026 (see LEGACY_COUNTS in src/lib/utils/daily.js)
+  { event: "A massive earthquake, followed by a tsunami and fires, devastated Lisbon, Portugal", month: 11, year: 1755, day: 1, hint: "Voltaire wrote about the disaster in Candide, and the rebuilt Baixa district used some of Europe's earliest earthquake-resistant buildings." },
+  { event: "Beethoven's Ninth Symphony, with its choral 'Ode to Joy' finale, premiered in Vienna", month: 5, year: 1824, day: 7, hint: "The composer could not hear the cheering, so a musician turned him around to see the audience's delight." },
+  { event: "The Suez Canal opened, linking the Mediterranean Sea to the Red Sea", month: 11, year: 1869, day: 17, hint: "French diplomat Ferdinand de Lesseps led the project, and Empress Eugénie of France attended the inauguration." },
+  { event: "Brazil abolished slavery with the two-article Golden Law (Lei Áurea)", month: 5, year: 1888, day: 13, hint: "Princess Isabel signed it as regent while Emperor Pedro II was in Europe; Brazil was the last country in the Americas to end slavery." },
+  { event: "Japan's Meiji Constitution was promulgated, creating a parliament called the Imperial Diet", month: 2, year: 1889, day: 11, hint: "Emperor Meiji issued it; it took effect the following year and was replaced by Japan's postwar constitution in 1947." },
+  { event: "New Zealand became the first self-governing country to give women the vote", month: 9, year: 1893, day: 19, hint: "Governor Lord Glasgow signed the new Electoral Act after campaigners gathered massive petitions three years running." },
+  { event: "Workers uncovered the first step leading down to the tomb of the pharaoh Tutankhamun", month: 11, year: 1922, day: 4, hint: "Howard Carter's team made the find in the Valley of the Kings, and the chambers turned out to be remarkably intact." },
+  { event: "Mao Zedong proclaimed the founding of the People's Republic of China", month: 10, year: 1949, day: 1, hint: "He spoke from the Gate of Heavenly Peace (Tiananmen) in Beijing; the defeated Nationalists retreated to Taiwan." },
+  { event: "The British colony of the Gold Coast became the independent nation of Ghana", month: 3, year: 1957, day: 6, hint: "Kwame Nkrumah led the country to independence from Britain." },
+  { event: "Valentina Tereshkova became the first woman to travel into space", month: 6, year: 1963, day: 16, hint: "A former textile worker and amateur skydiver, she flew Vostok 6 for almost three days under the call sign 'Chaika' (seagull)." },
 ]

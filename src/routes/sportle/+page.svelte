@@ -10,7 +10,7 @@
   const COLOR = '#285b7a'
   const todayKey = getTodayKey()
   const gameNumber = getDailyNumber()
-  const puzzle = sports[getDailyIndex(sports.length)]
+  const puzzle = sports[getDailyIndex(sports.length, 'sportle')]
   const MAX_CLUES = puzzle.clues.length
 
   // Build the guess bank: all sport names, shuffled, excluding today's answer last

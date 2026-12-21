@@ -1,5 +1,5 @@
 // Guess the capital city of the country/state shown.
-// alsoAccepted: other cities that are also official capitals (split capitals).
+// alsoAccepted: other answers that also count as correct (split capitals, accented spellings).
 export const capitals = [
   { country: 'Japan', answer: 'Tokyo' },
   { country: 'France', answer: 'Paris' },
@@ -197,6 +197,15 @@ export const capitals = [
   { country: 'Bahamas', answer: 'Nassau' },
   { country: 'Suriname', answer: 'Paramaribo' },
   { country: 'Guyana', answer: 'Georgetown' },
+  // Added December 2026 (see LEGACY_COUNTS in src/lib/utils/daily.js)
+  { country: "England", answer: "London" },
+  { country: "Wales", answer: "Cardiff" },
+  { country: "Northern Ireland", answer: "Belfast" },
+  { country: "Greenland", answer: "Nuuk" },
+  { country: "Faroe Islands", answer: "Torshavn", alsoAccepted: ["Tórshavn"] },
+  { country: "Puerto Rico", answer: "San Juan" },
+  { country: "Bermuda", answer: "Hamilton" },
+  { country: "Guam", answer: "Hagatna", alsoAccepted: ["Hagåtña"] },
 ]
 
 export const allCapitals = capitals.flatMap(c => [c.answer, ...(c.alsoAccepted || [])]).concat([

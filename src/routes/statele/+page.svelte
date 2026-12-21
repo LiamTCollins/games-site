@@ -20,7 +20,7 @@
   const COLOR = '#285b7a'
   const todayKey = getTodayKey()
   const gameNumber = getDailyNumber()
-  const puzzle = cities[getDailyIndex(cities.length)]
+  const puzzle = cities[getDailyIndex(cities.length, 'statele')]
   const MAX_CLUES = puzzle.clues.length
 
   let guesses = []
