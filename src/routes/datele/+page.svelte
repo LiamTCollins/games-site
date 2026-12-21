@@ -11,7 +11,7 @@
   const MAX_GUESSES = 6
   const todayKey = getTodayKey()
   const gameNumber = getDailyNumber()
-  const puzzle = events[getDailyIndex(events.length)]
+  const puzzle = events[getDailyIndex(events.length, 'datele')]
 
   const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 
@@ -28,13 +28,22 @@
   let dayGuess = ''
   let bonusWon = null
 
+  const dateLabel = puzzle.dayUnknown
+    ? `${MONTHS[puzzle.month - 1]} ${puzzle.year}`
+    : `${MONTHS[puzzle.month - 1]} ${puzzle.day}, ${puzzle.year}`
+
+  function ordinal(n) {
+    const s = ['th', 'st', 'nd', 'rd'], v = n % 100
+    return n + (s[(v - 20) % 10] || s[v] || s[0])
+  }
+
   const saved = loadGameState(GAME_ID)
   if (saved?.date === todayKey) {
     guesses = saved.guesses
     gameOver = true
     won = saved.won
     bonusWon = saved.bonusWon ?? null
-    bonusActive = won
+    bonusActive = won && !puzzle.dayUnknown
   }
 
   function submitGuess() {
@@ -49,7 +58,9 @@
     if (m === puzzle.month && y === puzzle.year) {
       gameOver = true
       won = true
-      bonusActive = true
+      // Some events have no recorded exact day, so they skip the bonus round.
+      bonusActive = !puzzle.dayUnknown
+      if (puzzle.dayUnknown) showModal = true
       streak = updateStreak(GAME_ID, true)
       saveGameState(GAME_ID, { date: todayKey, guesses, won: true, bonusWon: null })
     } else if (guesses.length >= MAX_GUESSES) {
@@ -72,10 +83,10 @@
 
     if (diff === 0) return { label: '✓ Correct!', type: 'correct' }
     const dir = diff > 0 ? 'too late' : 'too early'
-    if (absDiff <= 2) return { label: `Very close — ${dir}`, type: 'close' }
-    if (absDiff <= 12) return { label: `Within a year — ${dir}`, type: 'warm' }
-    if (absDiff <= 60) return { label: `Within 5 years — ${dir}`, type: 'cool' }
-    return { label: `More than 5 years off — ${dir}`, type: 'cold' }
+    if (absDiff <= 2) return { label: `Very close, ${dir}`, type: 'close' }
+    if (absDiff <= 12) return { label: `Within a year, ${dir}`, type: 'warm' }
+    if (absDiff <= 60) return { label: `Within 5 years, ${dir}`, type: 'cool' }
+    return { label: `More than 5 years off, ${dir}`, type: 'cold' }
   }
 
   function submitBonus() {
@@ -109,7 +120,7 @@
 </script>
 
 <svelte:head>
-  <title>Guess the Date in History — Daily History Game | Datele</title>
+  <title>Guess the Date in History: Daily History Game | Datele</title>
   <meta name="description" content="Datele is a free daily history game. Guess the month and year of a famous historical event, then the exact day for a bonus point." />
   <link rel="canonical" href="https://daily-le.com/datele" />
 </svelte:head>
@@ -202,15 +213,21 @@
             </button>
           </div>
         {:else if bonusWon}
-          <p class="text-green-400 font-semibold">🎯 Correct! The date was the {puzzle.day}th.</p>
+          <p class="text-green-400 font-semibold">🎯 Correct! The date was the {ordinal(puzzle.day)}.</p>
         {:else}
-          <p class="text-red-400">The day was the <span class="font-bold text-white">{puzzle.day}th</span>.</p>
+          <p class="text-red-400">The day was the <span class="font-bold text-white">{ordinal(puzzle.day)}</span>.</p>
         {/if}
       </div>
     {/if}
 
+    {#if won && puzzle.dayUnknown}
+      <div class="card mt-4 p-5" style="border-color:var(--rule)">
+        <p class="text-slate-300 text-sm">No exact day is recorded for this event, so there is no bonus round today.</p>
+      </div>
+    {/if}
+
     {#if gameOver}
-      <ResultBar {won} answer="{MONTHS[puzzle.month - 1]} {puzzle.day}, {puzzle.year}" shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
+      <ResultBar {won} answer={dateLabel} shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
     {/if}
 
   </div>
@@ -220,7 +237,7 @@
 {#if showModal}
   <ResultModal
     {won}
-    answer="{MONTHS[puzzle.month - 1]} {puzzle.day}, {puzzle.year}"
+    answer={dateLabel}
     shareText={getShareText()}
     color={COLOR}
     onClose={() => showModal = false}

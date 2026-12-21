@@ -5,7 +5,7 @@ export const people = [
       "I was born in Ulm, in the Kingdom of Württemberg in 1879, the son of a featherbed salesman.",
       "I failed my first entrance exam to the Swiss Federal Polytechnic and spent a year at a preparatory school.",
       "I developed much of my groundbreaking work while employed as a patent clerk in Bern.",
-      "My 1905 paper on the photoelectric effect — not relativity — earned me the Nobel Prize in Physics in 1921.",
+      "My 1905 paper on the photoelectric effect, not relativity, earned me the Nobel Prize in Physics in 1921.",
       "I proposed that space and time are woven into a single fabric that massive objects can curve.",
       "My most famous equation, relating mass to energy, changed physics forever."
     ]
@@ -49,7 +49,7 @@ export const people = [
       "I was born in 1815 as the only legitimate child of the poet Lord Byron, whom I never knew.",
       "My mother deliberately filled my education with mathematics to steer me away from poetry.",
       "At 17 I met Charles Babbage at a demonstration of his Difference Engine and became fascinated.",
-      "I translated an Italian article on Babbage's Analytical Engine and added my own notes — three times longer than the original.",
+      "I translated an Italian article on Babbage's Analytical Engine and added my own notes: three times longer than the original.",
       "My notes described how the engine could be programmed with a sequence of instructions.",
       "I am widely regarded as the world's first computer programmer, a century before computers existed."
     ]
@@ -70,7 +70,7 @@ export const people = [
     clues: [
       "I was born in Atchison, Kansas in 1897 and kept a scrapbook of newspaper clippings about women in demanding careers.",
       "I took my first airplane ride at a Long Beach air show in 1920 and immediately knew I had to fly.",
-      "In 1928 I became the first woman to cross the Atlantic by air — as a passenger, which unsatisfied me.",
+      "In 1928 I became the first woman to cross the Atlantic by air, as a passenger, which unsatisfied me.",
       "In 1932 I flew solo across the Atlantic, becoming the first woman and only the second person to do so.",
       "I set multiple speed and altitude records for women pilots during the 1930s.",
       "I disappeared over the Pacific Ocean in 1937 during an attempted circumnavigation of the globe."
@@ -127,7 +127,7 @@ export const people = [
       "At 21 I was diagnosed with a slow-progressing form of motor neurone disease and given two years to live.",
       "My PhD thesis on singularities in the expanding universe laid groundwork for decades of cosmological research.",
       "I proposed that black holes are not entirely black but emit thermal radiation, now called by my name.",
-      "I held the Lucasian Professorship of Mathematics at Cambridge — the same chair once held by Newton.",
+      "I held the Lucasian Professorship of Mathematics at Cambridge, the same chair once held by Newton.",
       "My book explaining cosmology to the general public sold more than 10 million copies."
     ]
   },
@@ -169,7 +169,7 @@ export const people = [
     clues: [
       "I was born on April 15, 1452, the illegitimate son of a Florentine notary and a peasant woman.",
       "I was apprenticed to the painter Andrea del Verrocchio in Florence at age 14.",
-      "My notebooks, written in mirror script, contain designs for a helicopter, solar power, and an adding machine — centuries before they were built.",
+      "My notebooks, written in mirror script, contain designs for a helicopter, solar power, and an adding machine, centuries before they were built.",
       "I dissected over 30 human corpses to produce the most accurate anatomical drawings of the Renaissance.",
       "My patron Ludovico Sforza commissioned me to paint a mural of The Last Supper on a Milan refectory wall.",
       "My portrait of a Florentine noblewoman hangs today in the Louvre and is the most famous painting in the world."
@@ -201,7 +201,7 @@ export const people = [
     answer: "Simone de Beauvoir",
     clues: [
       "I was born on January 9, 1908, in Paris, into a bourgeois Catholic family that lost its fortune.",
-      "At 21 I passed the agrégation in philosophy, coming second in all of France — behind Jean-Paul Sartre.",
+      "At 21 I passed the agrégation in philosophy, coming second in all of France, behind Jean-Paul Sartre.",
       "My relationship with Sartre lasted 50 years; we rejected marriage and had an 'open' arrangement.",
       "My 1949 work began with the declaration 'One is not born, but rather becomes, a woman.'",
       "I argued that women had been defined throughout history as 'the Other' relative to a male norm.",
@@ -226,7 +226,7 @@ export const people = [
       "I was a war correspondent captured by Boer forces in South Africa in 1899 and made a daring escape.",
       "I served as First Lord of the Admiralty twice, and the Gallipoli disaster in WWI nearly ended my career.",
       "I was 65 years old when I became Prime Minister for the first time in May 1940.",
-      "My wartime speeches — including 'We shall fight on the beaches' — are among the most stirring in the English language.",
+      "My wartime speeches, including 'We shall fight on the beaches', are among the most stirring in the English language.",
       "I won the Nobel Prize in Literature in 1953 for my historical and biographical writings."
     ]
   },
@@ -247,7 +247,7 @@ export const people = [
       "I was born prematurely on Christmas Day 1642 in Woolsthorpe, Lincolnshire; I was so small I could fit in a quart pot.",
       "My most productive work occurred during 18 months at home during the Great Plague of 1665–1667.",
       "I built the first practical reflecting telescope to avoid the chromatic aberration of refracting lenses.",
-      "A falling apple — whether it actually hit my head or not — inspired my thinking about gravity.",
+      "A falling apple, whether it actually hit my head or not, inspired my thinking about gravity.",
       "I co-invented calculus independently of Leibniz, leading to a bitter dispute over priority.",
       "My three laws of motion and theory of universal gravitation defined physics for over 200 years."
     ]
@@ -291,7 +291,7 @@ export const people = [
       "I was born in 1869 in Porbandar, in what is now the Indian state of Gujarat.",
       "I studied law in London and practiced for over 20 years in South Africa.",
       "I led a 240-mile march to the sea to protest a tax on salt.",
-      "I championed satyagraha — nonviolent resistance — against British colonial rule.",
+      "I championed satyagraha (nonviolent resistance) against British colonial rule.",
       "My honorific title means 'great soul' in Sanskrit; my given name was Mohandas.",
       "I was assassinated in New Delhi in January 1948, months after Indian independence."
     ]
@@ -302,7 +302,7 @@ export const people = [
       "I was born in 1907 in Coyoacán, a neighbourhood of Mexico City.",
       "A near-fatal bus accident at age 18 left me with lifelong pain and disability.",
       "I painted dozens of self-portraits, often featuring symbolic Mexican imagery.",
-      "I married a famous muralist twice — Diego Rivera.",
+      "I married a famous muralist twice: Diego Rivera.",
       "I had a brief romantic affair with Leon Trotsky during his exile in Mexico.",
       "My iconic 'Blue House' in Coyoacán is now a museum dedicated to my life."
     ]
@@ -323,7 +323,7 @@ export const people = [
     clues: [
       "I was born in Chicago in 1901 and grew up partly on a farm in Marceline, Missouri.",
       "I started my career as a commercial artist before launching an animation studio.",
-      "I won 22 competitive Academy Awards — more than any other individual.",
+      "I won 22 competitive Academy Awards: more than any other individual.",
       "My most famous character, a mouse, was originally going to be named Mortimer.",
       "I supervised the design and construction of a theme park that opened in Anaheim in 1955.",
       "I died of lung cancer in 1966 while planning a second theme park in Florida."
@@ -461,7 +461,7 @@ export const people = [
       "I was awarded the Presidential Medal of Freedom in 2011."
     ]
   },
-  { answer: "William Shakespeare", clues: ["I was born in Stratford-upon-Avon in April 1564.", "I wrote about 37 plays and 154 sonnets.", "I co-owned the Globe Theatre in London.", "My works span tragedies, comedies, and historical plays.", "I died on April 23, 1616 — possibly my own birthday."] },
+  { answer: "William Shakespeare", clues: ["I was born in Stratford-upon-Avon in April 1564.", "I wrote about 37 plays and 154 sonnets.", "I co-owned the Globe Theatre in London.", "My works span tragedies, comedies, and historical plays.", "I died on April 23, 1616: possibly my own birthday."] },
   { answer: "Abraham Lincoln", clues: ["I was born in a log cabin in Kentucky in 1809.", "I had no formal schooling and largely taught myself law.", "I issued the Emancipation Proclamation in 1863.", "I delivered the Gettysburg Address the same year.", "I was assassinated at Ford's Theatre in Washington in April 1865."] },
   { answer: "George Washington", clues: ["I was born in Westmoreland County, Virginia in 1732.", "I commanded the Continental Army during the American Revolutionary War.", "I presided over the Constitutional Convention of 1787.", "I served two terms as my country's first president before refusing a third.", "Mount Rushmore features my likeness alongside three other US presidents."] },
   { answer: "Winston Churchill", clues: ["I was born at Blenheim Palace in 1874.", "I served as a war correspondent in the Boer War before entering politics.", "I twice served as Prime Minister of the United Kingdom.", "I led my country through the Second World War, declaring 'we shall fight on the beaches'.", "I won the Nobel Prize in Literature in 1953."] },
@@ -475,7 +475,7 @@ export const people = [
   { answer: "Pope John Paul II", clues: ["I was born Karol Wojtyła in Wadowice, Poland in 1920.", "I became the first non-Italian pope in over 450 years in 1978.", "I survived an assassination attempt in St. Peter's Square in 1981.", "My visits to my home country helped inspire Poland's Solidarity movement.", "I was canonised as a saint in 2014."] },
   { answer: "Dalai Lama", clues: ["I was born Lhamo Thondup in 1935 in northeastern Tibet.", "I was identified at age 2 as the reincarnation of my predecessor.", "I fled to India in 1959 after a failed uprising against Chinese rule.", "I won the Nobel Peace Prize in 1989.", "I have lived in exile in Dharamsala for over 60 years."] },
   { answer: "Jesus Christ", clues: ["I was born in Bethlehem during the reign of Herod the Great.", "I grew up in Nazareth and worked as a carpenter in my youth.", "I gathered twelve disciples and preached in Galilee and Judea.", "I was crucified in Jerusalem under the Roman prefect Pontius Pilate.", "Christianity is built around my life and teachings."] },
-  { answer: "Muhammad", clues: ["I was born in Mecca around 570 CE.", "I worked as a merchant before my religious calling at age 40.", "I founded Islam after receiving revelations through the angel Gabriel.", "I led the migration from Mecca to Medina in 622 CE — the start of the Islamic calendar.", "My teachings are recorded in the Quran."] },
+  { answer: "Muhammad", clues: ["I was born in Mecca around 570 CE.", "I worked as a merchant before my religious calling at age 40.", "I founded Islam after receiving revelations through the angel Gabriel.", "I led the migration from Mecca to Medina in 622 CE: the start of the Islamic calendar.", "My teachings are recorded in the Quran."] },
   { answer: "Buddha", clues: ["I was born Siddhartha Gautama into a royal family in what is now Nepal.", "I left my palace at 29 after encountering suffering for the first time.", "I attained enlightenment under a Bodhi tree at Bodh Gaya.", "I taught the Four Noble Truths and the Eightfold Path for 45 years.", "I died around 483 BCE; my followers founded Buddhism."] },
   { answer: "Confucius", clues: ["I was born in the state of Lu in 551 BCE in ancient China.", "I served briefly as a government official before becoming a wandering teacher.", "My students compiled my teachings into the Analects.", "I emphasised personal ethics, family loyalty, and ancestor veneration.", "My ideas shaped East Asian political philosophy for over 2,000 years."] },
   { answer: "Genghis Khan", clues: ["I was born Temüjin around 1162 on the steppes of Mongolia.", "I united the Mongol tribes by 1206 and was given my honorific title.", "I founded the largest contiguous land empire in history.", "My armies conquered from the Pacific to the Caspian Sea.", "I died in 1227; my exact burial place remains unknown."] },
@@ -485,14 +485,14 @@ export const people = [
   { answer: "Queen Victoria", clues: ["I was born in 1819 and became queen at age 18.", "I married my first cousin Albert, with whom I had nine children.", "My reign lasted nearly 64 years, defining a whole era of British history.", "I was Empress of India from 1876.", "I died at Osborne House on the Isle of Wight in January 1901."] },
   { answer: "Catherine the Great", clues: ["I was born a German princess in 1729.", "I took the Russian throne in 1762 after my husband was overthrown.", "I expanded the Russian Empire by 200,000 square miles.", "I corresponded with Enlightenment thinkers like Voltaire and Diderot.", "I died of a stroke in 1796 after ruling for 34 years."] },
   { answer: "Joan of Arc", clues: ["I was born around 1412 in the village of Domrémy in northeastern France.", "I began having religious visions at age 13.", "I led French forces to victory at the Siege of Orléans in 1429.", "I was captured by the Burgundians and sold to the English.", "I was burned at the stake in Rouen in 1431 at age 19."] },
-  { answer: "Galileo Galilei", clues: ["I was born in Pisa in 1564, the same year Shakespeare was born.", "I improved the telescope and observed the moons of Jupiter in 1610.", "I championed the Copernican view that the Earth orbits the Sun.", "I was tried by the Roman Inquisition and lived under house arrest from 1633.", "I died in 1642 — the year Newton was born."] },
+  { answer: "Galileo Galilei", clues: ["I was born in Pisa in 1564, the same year Shakespeare was born.", "I improved the telescope and observed the moons of Jupiter in 1610.", "I championed the Copernican view that the Earth orbits the Sun.", "I was tried by the Roman Inquisition and lived under house arrest from 1633.", "I died in 1642: the year Newton was born."] },
   { answer: "Nikola Tesla", clues: ["I was born in 1856 in what is now Croatia, to Serbian parents.", "I worked briefly for Edison before becoming his rival.", "I pioneered the alternating current (AC) electrical system.", "I designed the first hydroelectric power plant at Niagara Falls.", "I died alone in a New York hotel room in 1943."] },
   { answer: "Thomas Edison", clues: ["I was born in Milan, Ohio in 1847.", "I held 1,093 US patents in my name.", "I built one of the first industrial research laboratories in Menlo Park, New Jersey.", "My inventions include the phonograph, motion picture camera, and a practical electric light bulb.", "I was nicknamed 'The Wizard of Menlo Park'."] },
   { answer: "Henry Ford", clues: ["I was born on a Michigan farm in 1863.", "I founded my eponymous car company in 1903.", "I introduced the moving assembly line to automotive production in 1913.", "I doubled my workers' minimum daily wage to $5 in 1914.", "My Model T sold over 15 million units before production ended in 1927."] },
   { answer: "Wright Brothers", clues: ["We were brothers born in Dayton, Ohio in the 1860s and 70s.", "We ran a bicycle shop together before pursuing aviation.", "We made the first controlled, powered flight on December 17, 1903.", "Our first flight lasted 12 seconds and covered 120 feet.", "Our test site was Kitty Hawk, North Carolina."] },
   { answer: "Neil Armstrong", clues: ["I was born in Wapakoneta, Ohio in 1930.", "I flew 78 combat missions in the Korean War.", "I became a NASA astronaut in 1962.", "I commanded the Apollo 11 mission to the Moon in July 1969.", "I famously said 'one small step for man' upon stepping onto the lunar surface."] },
   { answer: "Yuri Gagarin", clues: ["I was born in a village near Smolensk, Russia in 1934.", "I trained as a fighter pilot in the Soviet Air Force.", "I became the first human in space on April 12, 1961.", "My single orbit aboard Vostok 1 lasted 108 minutes.", "I died in a routine training flight crash in 1968 at age 34."] },
-  { answer: "Stephen Hawking", clues: ["I was born in Oxford, England in 1942.", "I was diagnosed with ALS at age 21 and given two years to live.", "I held the Lucasian Chair of Mathematics at Cambridge for 30 years.", "My 1988 book about black holes sold over 10 million copies.", "I died in 2018 at age 76 — on Pi Day."] },
+  { answer: "Stephen Hawking", clues: ["I was born in Oxford, England in 1942.", "I was diagnosed with ALS at age 21 and given two years to live.", "I held the Lucasian Chair of Mathematics at Cambridge for 30 years.", "My 1988 book about black holes sold over 10 million copies.", "I died in 2018 at age 76: on Pi Day."] },
   { answer: "Richard Feynman", clues: ["I was born in Queens, New York in 1918.", "I worked on the Manhattan Project as one of the youngest group leaders.", "I won the 1965 Nobel Prize for work on quantum electrodynamics.", "I played the bongos and learned to crack safes for fun.", "I helped diagnose the Challenger space shuttle disaster on national TV."] },
   { answer: "Carl Sagan", clues: ["I was born in Brooklyn, New York in 1934.", "I helped design the plaques attached to the Pioneer and Voyager spacecraft.", "I hosted the 1980 PBS series Cosmos: A Personal Voyage.", "My novel Contact was adapted into a 1997 film starring Jodie Foster.", "I died in 1996 from pneumonia complicating myelodysplastic syndrome."] },
   { answer: "Bill Gates", clues: ["I was born in Seattle in 1955.", "I dropped out of Harvard to co-found a software company.", "I made my fortune from the operating system that came on most PCs.", "I stepped down as CEO in 2000 and now focus on philanthropy.", "My foundation is the largest private charitable foundation in the world."] },
@@ -518,9 +518,9 @@ export const people = [
   { answer: "Roger Federer", clues: ["I was born in Basel, Switzerland in 1981.", "I am known for an elegant playing style on all surfaces.", "I have won 20 Grand Slam singles titles, including 8 at Wimbledon.", "I retired from professional tennis in 2022.", "I co-founded the Laver Cup competition in 2017."] },
   { answer: "Serena Williams", clues: ["I was born in Saginaw, Michigan in 1981.", "I learned tennis from my father Richard on public courts in Compton.", "I have won 23 Grand Slam singles titles in the Open Era.", "I won the 2017 Australian Open while pregnant.", "I retired from professional tennis in 2022."] },
   { answer: "Cristiano Ronaldo", clues: ["I was born in Funchal, Madeira in 1985.", "I joined Manchester United in 2003 at age 18.", "I have won the Ballon d'Or five times.", "I am the all-time top international goalscorer in men's football.", "I moved to Saudi club Al Nassr in 2023."] },
-  { answer: "Lionel Messi", clues: ["I was born in Rosario, Argentina in 1987.", "I joined Barcelona's youth academy at age 13 after they agreed to pay for my growth hormone treatment.", "I have won the Ballon d'Or eight times — more than any other player.", "I captained Argentina to the 2022 FIFA World Cup title.", "I joined Inter Miami in 2023."] },
+  { answer: "Lionel Messi", clues: ["I was born in Rosario, Argentina in 1987.", "I joined Barcelona's youth academy at age 13 after they agreed to pay for my growth hormone treatment.", "I have won the Ballon d'Or eight times: more than any other player.", "I captained Argentina to the 2022 FIFA World Cup title.", "I joined Inter Miami in 2023."] },
   { answer: "Muhammad Ali", clues: ["I was born Cassius Clay Jr. in Louisville, Kentucky in 1942.", "I won the heavyweight Olympic gold medal at the 1960 Rome Games.", "I refused induction into the US Army in 1967 on religious grounds.", "I won the 'Rumble in the Jungle' against George Foreman in Zaire in 1974.", "I lit the Olympic torch at the 1996 Atlanta Games."] },
-  { answer: "Pele", clues: ["I was born Edson Arantes do Nascimento in Brazil in 1940.", "I scored my first World Cup goal at age 17 in 1958.", "I won the World Cup three times — 1958, 1962, and 1970.", "I played most of my club career with Santos FC.", "I died at age 82 in December 2022."] },
+  { answer: "Pele", clues: ["I was born Edson Arantes do Nascimento in Brazil in 1940.", "I scored my first World Cup goal at age 17 in 1958.", "I won the World Cup three times: 1958, 1962, and 1970.", "I played most of my club career with Santos FC.", "I died at age 82 in December 2022."] },
   { answer: "Diego Maradona", clues: ["I was born in Lanús, Argentina in 1960.", "I scored the 'Hand of God' goal against England in the 1986 World Cup.", "Minutes later I scored what FIFA voted the goal of the century.", "I led Napoli to two Serie A titles.", "I died of a heart attack in November 2020 at age 60."] },
   { answer: "LeBron James", clues: ["I was born in Akron, Ohio in 1984.", "I went directly from high school to the NBA in 2003.", "I have won the NBA championship four times with three different teams.", "I broke the NBA's all-time scoring record in 2023.", "I am the only player to win Finals MVP with three different franchises."] },
   { answer: "Usain Bolt", clues: ["I was born in Sherwood Content, Jamaica in 1986.", "I won three consecutive Olympic 100 m and 200 m titles.", "My 100 m world record of 9.58 seconds was set in Berlin in 2009.", "My signature pose is the 'lightning bolt' celebration.", "I retired from competition in 2017."] },
@@ -528,6 +528,17 @@ export const people = [
   { answer: "J.R.R. Tolkien", clues: ["I was born in the Orange Free State, southern Africa in 1892.", "I was Professor of Anglo-Saxon at Oxford.", "I served in the Battle of the Somme during WWI.", "I created the languages of Middle-earth before writing the stories set there.", "I died in 1973, leaving The Silmarillion to be published posthumously."] },
   { answer: "Ernest Hemingway", clues: ["I was born in Oak Park, Illinois in 1899.", "I drove ambulances for the Italian army in WWI.", "I won the 1954 Nobel Prize in Literature.", "My novels include The Sun Also Rises and For Whom the Bell Tolls.", "I died by suicide at my Idaho home in July 1961."] },
   { answer: "Mark Twain", clues: ["I was born Samuel Clemens in Florida, Missouri in 1835.", "My pen name comes from a riverboat term for safe water depth.", "I worked as a riverboat pilot on the Mississippi.", "I wrote The Adventures of Tom Sawyer and its more controversial sequel.", "I was born and died with appearances of Halley's Comet."] },
-  { answer: "Jane Austen", clues: ["I was born in Steventon, Hampshire in 1775.", "I wrote six major novels — all published anonymously during my lifetime.", "My books include Pride and Prejudice and Sense and Sensibility.", "I never married, though I received at least one proposal.", "I died in 1817 at age 41 in Winchester."] },
-  { answer: "Charles Dickens", clues: ["I was born in Portsmouth, England in 1812.", "I worked in a blacking factory at age 12 after my father was imprisoned for debt.", "I wrote serialised novels including Oliver Twist and David Copperfield.", "My 1843 novella popularised many modern Christmas traditions.", "I died of a stroke in 1870, leaving The Mystery of Edwin Drood unfinished."] }
+  { answer: "Jane Austen", clues: ["I was born in Steventon, Hampshire in 1775.", "I wrote six major novels: all published anonymously during my lifetime.", "My books include Pride and Prejudice and Sense and Sensibility.", "I never married, though I received at least one proposal.", "I died in 1817 at age 41 in Winchester."] },
+  { answer: "Charles Dickens", clues: ["I was born in Portsmouth, England in 1812.", "I worked in a blacking factory at age 12 after my father was imprisoned for debt.", "I wrote serialised novels including Oliver Twist and David Copperfield.", "My 1843 novella popularised many modern Christmas traditions.", "I died of a stroke in 1870, leaving The Mystery of Edwin Drood unfinished."] },
+  // Added December 2026 (see LEGACY_COUNTS in src/lib/utils/daily.js)
+  { answer: "Katsushika Hokusai", clues: ["I was born in Edo around 1760 and was known by at least thirty different names during my lifetime.", "It is believed I relocated my studio 93 times over the course of my career.", "From 1834 I worked under a name meaning 'The Old Man Mad About Art'.", "On my deathbed at 88, I reportedly wished that Heaven would give me just another ten years.", "In 1814 I published the first volume of sketchbooks called Manga, full of drawings of animals, plants and everyday people.", "Around age 70 I began a woodblock print series of views of Mount Fuji; its most famous print shows a great wave off Kanagawa."] },
+  { answer: "Ibn Battuta", clues: ["I was born in Tangier in February 1304.", "I became chief judge in the Maldives and married into its royal family.", "Sultan Muhammad bin Tughluq appointed me a qadi, or judge, at his court in Delhi.", "I met Mansa Suleyman in the capital of the Mali Empire and later reached Timbuktu.", "I left home at 21 in 1325 to make the pilgrimage to Mecca, and kept travelling on and off for about 30 years.", "At the Moroccan ruler's suggestion I dictated an account of my journeys, about 117,000 km in all, known as the Rihla."] },
+  { answer: "Srinivasa Ramanujan", clues: ["I was born in Erode in December 1887 and grew up mostly in the town of Kumbakonam.", "At 16 I got hold of a library copy of G. S. Carr's book, a collection of about 5,000 theorems.", "I lost my college scholarship because I failed most subjects other than mathematics, and I never finished a degree.", "In 1912 I was taken on as an accounting clerk at the Madras Port Trust for 30 rupees a month.", "A letter I wrote to G. H. Hardy in 1913 took me to Cambridge, and in 1918, aged 31, I became one of the youngest Fellows of the Royal Society.", "I told Hardy his taxi number, 1729, was not dull at all: it is the smallest number expressible as the sum of two cubes in two different ways."] },
+  { answer: "Sejong the Great", clues: ["I was born in 1397, the third son of King Taejong.", "In 1420 I created the Hall of Worthies, known as Jiphyeonjeon, to bring scholars to my court.", "My reign saw rain gauges, a portable sundial with a built-in compass, and a precise water clock invented by Jang Yeong-sil.", "I was the fourth king of the Joseon dynasty and ruled from 1418 until my death in 1450.", "South Korea's planned administrative city is named after me.", "I introduced a new script in 1443 and published it in 1446 as the 'Correct Sounds for the Instruction of the People'. It became Hangul, the Korean alphabet."] },
+  { answer: "Chinua Achebe", clues: ["I was born in November 1930 near the Igbo village of Ogidi, and the first of my given names was Albert.", "After university I moved to Lagos and worked for the Nigerian Broadcasting Service.", "In a 1975 lecture I called the author of Heart of Darkness 'a bloody racist'.", "After a car crash in 1990 left me paralysed from the waist down, I taught at Bard College in the United States for more than fifteen years.", "I won the Man Booker International Prize in 2007, and I twice refused the Nigerian national honour of Commander of the Federal Republic.", "My 1958 debut novel, about a yam farmer named Okonkwo, takes its title from a W. B. Yeats poem and has sold over 20 million copies."] },
+  { answer: "Wangari Maathai", clues: ["I was born in 1940 in the village of Ihithe, in Nyeri District.", "As part of the Kennedy Airlift I studied in the United States, in Kansas and then at the University of Pittsburgh.", "I became the first woman in East and Central Africa to earn a doctorate, in veterinary anatomy.", "My protests helped stop a 60-storey tower being built in Nairobi's Uhuru Park.", "In 1977 I started a movement in which rural women were paid a small sum for each tree seedling they raised.", "In 2004 I became the first African woman to win the Nobel Peace Prize."] },
+  { answer: "Mary Seacole", clues: ["I was born in Kingston in 1805, the daughter of a Scottish army lieutenant and a healer nicknamed 'The Doctress'.", "I was declared bankrupt in 1856, and a four-day military festival was held in London the next year to raise money for me.", "In 1851 I treated the poor for free during a cholera outbreak in Cruces, Panama.", "When my offer of help was turned down in London, I travelled to the Crimean War using my own resources.", "About 3.5 miles from Balaclava I opened the 'British Hotel', built from salvaged materials.", "My 1857 memoir was the first autobiography written by a Black woman in Britain, and in 2016 a statue of me was unveiled at St Thomas' Hospital in London."] },
+  { answer: "Ella Fitzgerald", clues: ["I was born in Newport News, Virginia, in 1917 and grew up in Yonkers, New York.", "As a teenager I was sent to a state reformatory school and got by partly by singing on the streets of Harlem.", "In 1934 I went on stage at the Apollo's Amateur Night intending to dance, sang instead, and won first prize.", "My 1938 hit 'A-Tisket, A-Tasket', which I co-wrote, was recorded with Chick Webb's orchestra.", "In a famous Memorex advert, a tape recording of my voice shattered a glass.", "Known as the 'First Lady of Song', I became the first Black woman to win a Grammy, in 1959."] },
+  { answer: "Rosalind Franklin", clues: ["I was born in Notting Hill, London, in July 1920 and studied chemistry at Newnham College, Cambridge.", "During the Second World War I studied the porosity of coal, which earned me my PhD.", "In Paris I learned to apply X-ray crystallography to amorphous substances.", "At Birkbeck I worked on the structure of the tobacco mosaic virus and began work on the polio virus.", "I died in 1958 at 37, four years before Watson, Crick and Wilkins shared a Nobel Prize, and in 2019 a Mars rover was named after me.", "Photo 51, an X-ray image of DNA taken by my student Raymond Gosling, was shown to James Watson by Maurice Wilkins."] },
+  { answer: "Hedy Lamarr", clues: ["I was born Hedwig Kiesler in Vienna in 1914.", "My first husband was an Austrian arms merchant, and I left him in 1937.", "The 1933 Czech film 'Ecstasy' made me both celebrated and notorious.", "In 2014 I was inducted into the National Inventors Hall of Fame, years after my death.", "With composer George Antheil I co-invented a frequency-hopping radio guidance system for torpedoes, patented in 1942.", "Louis B. Mayer promoted me as the 'world's most beautiful woman', and 'Samson and Delilah' (1949) was my most successful film."] },
 ]

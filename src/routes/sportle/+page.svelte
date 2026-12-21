@@ -10,7 +10,7 @@
   const COLOR = '#285b7a'
   const todayKey = getTodayKey()
   const gameNumber = getDailyNumber()
-  const puzzle = sports[getDailyIndex(sports.length)]
+  const puzzle = sports[getDailyIndex(sports.length, 'sportle')]
   const MAX_CLUES = puzzle.clues.length
 
   // Build the guess bank: all sport names, shuffled, excluding today's answer last
@@ -64,12 +64,12 @@
   }
 
   function getShareText() {
-    return `Sportle #${gameNumber} ${won ? '✓' : '✗'} — ${cluesRevealed}/${MAX_CLUES} clues\n${getEmojiGrid()}\ndaily-le.com/sportle`
+    return `Sportle #${gameNumber} ${won ? '✓' : '✗'}: ${cluesRevealed}/${MAX_CLUES} clues\n${getEmojiGrid()}\ndaily-le.com/sportle`
   }
 </script>
 
 <svelte:head>
-  <title>Guess the Sport — Daily Sports Guessing Game | Sportle</title>
+  <title>Guess the Sport: Daily Sports Guessing Game | Sportle</title>
   <meta name="description" content="Sportle is a free daily sports guessing game. Name the sport from its description, from soccer to kabaddi. A new sport every day." />
   <link rel="canonical" href="https://daily-le.com/sportle" />
 </svelte:head>
@@ -142,7 +142,7 @@
       </button>
 
     {:else}
-      <!-- Result state — show which was correct -->
+      <!-- Result state: show which was correct -->
       <div class="flex flex-wrap gap-2 mb-4">
         {#each allSports as sport}
           <div

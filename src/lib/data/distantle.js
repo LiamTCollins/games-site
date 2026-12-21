@@ -1,4 +1,5 @@
-// Distantle — two cities are shown, you guess the distance between them in km.
+import { indexForDay, GROWTH_DAY, LEGACY_COUNTS } from '../utils/daily.js'
+// Distantle: two cities are shown, you guess the distance between them in km.
 export const cities = [
   { name: 'Tokyo', lat: 35.6762, lon: 139.6503 },
   { name: 'Paris', lat: 48.8566, lon: 2.3522 },
@@ -76,6 +77,19 @@ export const cities = [
   { name: 'Wellington', lat: -41.2865, lon: 174.7762 },
   { name: 'Sao Paulo', lat: -23.5505, lon: -46.6333 },
   { name: 'Brasilia', lat: -15.8267, lon: -47.9218 },
+  // Added December 2026 (see LEGACY_COUNTS in src/lib/utils/daily.js)
+  { name: "Kinshasa", lat: -4.3219, lon: 15.3119 },
+  { name: "Dakar", lat: 14.6928, lon: -17.4467 },
+  { name: "Dhaka", lat: 23.7644, lon: 90.3889 },
+  { name: "Kathmandu", lat: 27.71, lon: 85.32 },
+  { name: "Kuala Lumpur", lat: 3.1478, lon: 101.6953 },
+  { name: "Taipei", lat: 25.0375, lon: 121.5625 },
+  { name: "Ulaanbaatar", lat: 47.9219, lon: 106.9153 },
+  { name: "Tashkent", lat: 41.3111, lon: 69.2797 },
+  { name: "Suva", lat: -18.1368, lon: 178.4253 },
+  { name: "La Paz", lat: -16.4958, lon: -68.1333 },
+  { name: "Montevideo", lat: -34.9056, lon: -56.1842 },
+  { name: "Panama City", lat: 8.9711, lon: -79.5347 },
 ]
 
 export function haversineKm(a, b) {
@@ -90,9 +104,11 @@ export function haversineKm(a, b) {
 // Deterministic daily city pair from city list, using day index
 export function getDailyPair(dayIndex) {
   const n = cities.length
-  const i = dayIndex % n
+  const i = indexForDay(dayIndex, n, 'distantle')
+  // Before the list grew, pairs used the original list length (see daily.js).
+  const m = dayIndex < GROWTH_DAY ? LEGACY_COUNTS.distantle : n
   // pick a second city far enough away so it's a meaningful question
   const offset = 7 + (dayIndex % 23)
-  const j = (i + offset) % n
-  return [cities[i], cities[j === i ? (i + 1) % n : j]]
+  const j = (i + offset) % m
+  return [cities[i], cities[j === i ? (i + 1) % m : j]]
 }

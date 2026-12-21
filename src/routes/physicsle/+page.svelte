@@ -13,7 +13,7 @@
   const COLOR = '#285b7a'
   const todayKey = getTodayKey()
   const gameNumber = getDailyNumber()
-  const puzzle = phenomena[getDailyIndex(phenomena.length)]
+  const puzzle = phenomena[getDailyIndex(phenomena.length, 'physicsle')]
   const MAX_CLUES = puzzle.clues.length
 
   let guesses = []
@@ -68,7 +68,7 @@
 </script>
 
 <svelte:head>
-  <title>Guess the Physics Phenomenon — Daily Science Game | Physicsle</title>
+  <title>Guess the Physics Phenomenon: Daily Science Game | Physicsle</title>
   <meta name="description" content="Physicsle is a free daily science game. Identify the physics phenomenon from progressive clues. A new concept every day." />
   <link rel="canonical" href="https://daily-le.com/physicsle" />
 </svelte:head>
@@ -99,7 +99,7 @@
       {#each Array(MAX_CLUES - cluesRevealed) as _, i}
         <div class="clue-card flex gap-3 items-center opacity-30">
           <span class="tag" style="background:#285b7a11;color:#285b7a">#{cluesRevealed + i + 1}</span>
-          <p class="text-slate-500 text-sm">Locked — make a guess to reveal</p>
+          <p class="text-slate-500 text-sm">Locked. Make a guess to reveal it.</p>
         </div>
       {/each}
     </div>

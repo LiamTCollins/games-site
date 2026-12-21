@@ -98,7 +98,7 @@
   {/if}
 
   {#if value.trim().length > 0 && filtered.length === 0 && !disabled}
-    <p class="ac-empty">No matching option — must be from the list</p>
+    <p class="ac-empty">No matching option. Choose one from the list.</p>
   {/if}
 </div>
 

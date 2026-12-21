@@ -61,7 +61,7 @@
 </script>
 
 <svelte:head>
-  <title>daily-le — 11 Free Daily Puzzle Games, New Every Day</title>
+  <title>daily-le: 11 Free Daily Puzzle Games, New Every Day</title>
   <meta name="description" content="Play 11 free daily puzzle games in one place: guess the famous person, sport, capital city, language, US state, chemical element, and more. A new challenge every day." />
   <link rel="canonical" href="https://daily-le.com/" />
   {@html jsonLdScript}
@@ -120,7 +120,7 @@
         Every clue-based puzzle is written to teach you something even if you miss it. When a day ends, its
         answer and full set of clues move to the <a href="/archive">puzzle archive</a>, which keeps the last
         30 days of every game. New to a game? Each one has a <a href="/how-to-play">how-to-play guide</a> with
-        strategy tips.
+        strategy tips, and our <a href="/articles">articles</a> tell the stories behind the puzzles.
       </p>
     </section>
 
@@ -142,6 +142,7 @@
         <a href="/about">About</a>
         <a href="/how-to-play">Guides</a>
         <a href="/archive">Archive</a>
+        <a href="/articles">Articles</a>
         <a href="/faq">FAQ</a>
         <a href="/contact">Contact</a>
         <a href="/privacy">Privacy</a>

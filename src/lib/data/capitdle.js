@@ -1,4 +1,5 @@
 // Guess the capital city of the country/state shown.
+// alsoAccepted: other answers that also count as correct (split capitals, accented spellings).
 export const capitals = [
   { country: 'Japan', answer: 'Tokyo' },
   { country: 'France', answer: 'Paris' },
@@ -8,7 +9,7 @@ export const capitals = [
   { country: 'Portugal', answer: 'Lisbon' },
   { country: 'United Kingdom', answer: 'London' },
   { country: 'Ireland', answer: 'Dublin' },
-  { country: 'Netherlands', answer: 'Amsterdam' },
+  { country: 'Netherlands', answer: 'Amsterdam', alsoAccepted: ['The Hague'] },
   { country: 'Belgium', answer: 'Brussels' },
   { country: 'Switzerland', answer: 'Bern' },
   { country: 'Austria', answer: 'Vienna' },
@@ -16,7 +17,7 @@ export const capitals = [
   { country: 'Norway', answer: 'Oslo' },
   { country: 'Denmark', answer: 'Copenhagen' },
   { country: 'Finland', answer: 'Helsinki' },
-  { country: 'Iceland', answer: 'Reykjavik' },
+  { country: 'Scotland', answer: 'Edinburgh' },
   { country: 'Poland', answer: 'Warsaw' },
   { country: 'Czech Republic', answer: 'Prague' },
   { country: 'Hungary', answer: 'Budapest' },
@@ -39,7 +40,7 @@ export const capitals = [
   { country: 'Ecuador', answer: 'Quito' },
   { country: 'Uruguay', answer: 'Montevideo' },
   { country: 'Paraguay', answer: 'Asuncion' },
-  { country: 'Bolivia', answer: 'La Paz' },
+  { country: 'Bolivia', answer: 'La Paz', alsoAccepted: ['Sucre'] },
   { country: 'India', answer: 'New Delhi' },
   { country: 'China', answer: 'Beijing' },
   { country: 'South Korea', answer: 'Seoul' },
@@ -48,13 +49,13 @@ export const capitals = [
   { country: 'Vietnam', answer: 'Hanoi' },
   { country: 'Indonesia', answer: 'Jakarta' },
   { country: 'Philippines', answer: 'Manila' },
-  { country: 'Malaysia', answer: 'Kuala Lumpur' },
+  { country: 'Malaysia', answer: 'Kuala Lumpur', alsoAccepted: ['Putrajaya'] },
   { country: 'Singapore', answer: 'Singapore' },
   { country: 'Pakistan', answer: 'Islamabad' },
   { country: 'Bangladesh', answer: 'Dhaka' },
   { country: 'Egypt', answer: 'Cairo' },
   { country: 'Morocco', answer: 'Rabat' },
-  { country: 'South Africa', answer: 'Pretoria' },
+  { country: 'South Africa', answer: 'Pretoria', alsoAccepted: ['Cape Town', 'Bloemfontein'] },
   { country: 'Nigeria', answer: 'Abuja' },
   { country: 'Kenya', answer: 'Nairobi' },
   { country: 'Ethiopia', answer: 'Addis Ababa' },
@@ -67,7 +68,7 @@ export const capitals = [
   { country: 'Lebanon', answer: 'Beirut' },
   { country: 'Syria', answer: 'Damascus' },
   { country: 'Afghanistan', answer: 'Kabul' },
-  { country: 'Sri Lanka', answer: 'Colombo' },
+  { country: 'Sri Lanka', answer: 'Colombo', alsoAccepted: ['Sri Jayawardenepura Kotte'] },
   { country: 'Nepal', answer: 'Kathmandu' },
   { country: 'Mongolia', answer: 'Ulaanbaatar' },
   { country: 'Kazakhstan', answer: 'Astana' },
@@ -162,7 +163,7 @@ export const capitals = [
   { country: 'Botswana', answer: 'Gaborone' },
   { country: 'Namibia', answer: 'Windhoek' },
   { country: 'Lesotho', answer: 'Maseru' },
-  { country: 'Eswatini', answer: 'Mbabane' },
+  { country: 'Eswatini', answer: 'Mbabane', alsoAccepted: ['Lobamba'] },
   { country: 'Tanzania', answer: 'Dodoma' },
   { country: 'Rwanda', answer: 'Kigali' },
   { country: 'Burundi', answer: 'Gitega' },
@@ -172,13 +173,13 @@ export const capitals = [
   { country: 'South Sudan', answer: 'Juba' },
   { country: 'Sierra Leone', answer: 'Freetown' },
   { country: 'Liberia', answer: 'Monrovia' },
-  { country: 'Ivory Coast', answer: 'Yamoussoukro' },
+  { country: 'Ivory Coast', answer: 'Yamoussoukro', alsoAccepted: ['Abidjan'] },
   { country: 'Guinea', answer: 'Conakry' },
   { country: 'Guinea-Bissau', answer: 'Bissau' },
   { country: 'Gambia', answer: 'Banjul' },
   { country: 'Cape Verde', answer: 'Praia' },
   { country: 'Togo', answer: 'Lome' },
-  { country: 'Benin', answer: 'Porto-Novo' },
+  { country: 'Benin', answer: 'Porto-Novo', alsoAccepted: ['Cotonou'] },
   { country: 'Sao Tome and Principe', answer: 'Sao Tome' },
   { country: 'Equatorial Guinea', answer: 'Malabo' },
   { country: 'Comoros', answer: 'Moroni' },
@@ -196,9 +197,18 @@ export const capitals = [
   { country: 'Bahamas', answer: 'Nassau' },
   { country: 'Suriname', answer: 'Paramaribo' },
   { country: 'Guyana', answer: 'Georgetown' },
+  // Added December 2026 (see LEGACY_COUNTS in src/lib/utils/daily.js)
+  { country: "England", answer: "London" },
+  { country: "Wales", answer: "Cardiff" },
+  { country: "Northern Ireland", answer: "Belfast" },
+  { country: "Greenland", answer: "Nuuk" },
+  { country: "Faroe Islands", answer: "Torshavn", alsoAccepted: ["Tórshavn"] },
+  { country: "Puerto Rico", answer: "San Juan" },
+  { country: "Bermuda", answer: "Hamilton" },
+  { country: "Guam", answer: "Hagatna", alsoAccepted: ["Hagåtña"] },
 ]
 
-export const allCapitals = capitals.map(c => c.answer).concat([
+export const allCapitals = capitals.flatMap(c => [c.answer, ...(c.alsoAccepted || [])]).concat([
   // distractors
   'Sydney','Melbourne','Toronto','Vancouver','New York','Los Angeles','Chicago','Rio de Janeiro','Sao Paulo','Shanghai','Hong Kong','Mumbai','Karachi','Istanbul','Barcelona','Munich','Milan','Frankfurt','Geneva','Zurich','Manchester','Edinburgh','Glasgow','Marseille','Lyon','Hamburg','Naples','Florence','Krakow','Tel Aviv','Casablanca','Cape Town','Johannesburg','Lagos','Osaka','Kyoto','Busan','Auckland','Christchurch','Calgary','Montreal'
 ])

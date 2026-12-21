@@ -13,7 +13,7 @@
   const COLOR = '#285b7a'
   const todayKey = getTodayKey()
   const gameNumber = getDailyNumber()
-  const puzzle = languages[getDailyIndex(languages.length)]
+  const puzzle = languages[getDailyIndex(languages.length, 'languagle')]
   const MAX_CLUES = puzzle.clues.length
 
   let guesses = []
@@ -69,7 +69,7 @@
 </script>
 
 <svelte:head>
-  <title>Guess the Language — Daily Language Game | Languagle</title>
+  <title>Guess the Language: Daily Language Game | Languagle</title>
   <meta name="description" content="Languagle is a free daily language game. Identify a world language from a short text snippet. A new language every day." />
   <link rel="canonical" href="https://daily-le.com/languagle" />
 </svelte:head>

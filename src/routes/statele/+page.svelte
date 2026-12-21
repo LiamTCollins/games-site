@@ -20,7 +20,7 @@
   const COLOR = '#285b7a'
   const todayKey = getTodayKey()
   const gameNumber = getDailyNumber()
-  const puzzle = cities[getDailyIndex(cities.length)]
+  const puzzle = cities[getDailyIndex(cities.length, 'statele')]
   const MAX_CLUES = puzzle.clues.length
 
   let guesses = []
@@ -76,7 +76,7 @@
 </script>
 
 <svelte:head>
-  <title>Guess the US State from a City — Daily Geography Game | Statele</title>
+  <title>Guess the US State from a City: Daily Geography Game | Statele</title>
   <meta name="description" content="Statele is a free daily US geography game. Name the state or territory a city belongs to. A new city every day." />
   <link rel="canonical" href="https://daily-le.com/statele" />
 </svelte:head>

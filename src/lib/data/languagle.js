@@ -3,7 +3,7 @@ export const languages = [
     answer: "Basque",
     snippet: "Eguzki-argia ekialdetik dator eta mendetan zehar hizkuntza honek biziraun du.",
     clues: [
-      "This language has no known relatives — it is a language isolate with no connection to any other tongue.",
+      "This language has no known relatives: it is a language isolate with no connection to any other tongue.",
       "It is spoken in a region straddling northern Spain and southwestern France.",
       "It predates the arrival of Indo-European languages in Europe; its origins remain a mystery.",
       "Its speakers call their language Euskara and their homeland Euskal Herria.",
@@ -27,7 +27,7 @@ export const languages = [
     clues: [
       "It is spoken by only about 370,000 people, almost all of them on one island nation.",
       "It has changed so little in 800 years that speakers can read medieval sagas in the original without much difficulty.",
-      "New technology terms are invented from old Norse roots rather than borrowing foreign words — a computer is a 'tölva'.",
+      "New technology terms are invented from old Norse roots rather than borrowing foreign words: a computer is a 'tölva'.",
       "It is the closest living language to Old Norse, the tongue of the Vikings.",
       "The country where it is spoken sits on the Mid-Atlantic Ridge and has more geysers than anywhere on Earth."
     ]
@@ -48,10 +48,10 @@ export const languages = [
     snippet: "Mae dŵr yn hanfodol ar gyfer bywyd. Heb ddŵr, ni all dim byd fyw.",
     clues: [
       "It is a Celtic language spoken in a country within the United Kingdom that has a red dragon on its flag.",
-      "About 900,000 people speak it — roughly 30% of the population of that country.",
+      "About 900,000 people speak it: roughly 30% of the population of that country.",
       "It has sounds not found in English, including a voiceless alveolar lateral fricative spelled 'll'.",
       "All road signs, government documents, and official communications must be bilingual.",
-      "It is the language of poets, druids, and the Eisteddfod — a celebrated annual arts festival."
+      "It is the language of poets, druids, and the Eisteddfod, a celebrated annual arts festival."
     ]
   },
   {
@@ -71,9 +71,9 @@ export const languages = [
     clues: [
       "It belongs to the Finno-Ugric family, making it more closely related to Hungarian and Estonian than to any Scandinavian language.",
       "It has 15 grammatical cases, no grammatical gender, and no articles.",
-      "Words can be extremely long — the word for 'with even your long-term lack of organisation' is a single compound word.",
-      "It has no word for 'please' as a standalone — politeness is expressed structurally.",
-      "Its speakers have the highest coffee consumption per capita in the world and value a concept called 'sisu' — stoic resilience."
+      "Words can be extremely long: the word for 'with even your long-term lack of organisation' is a single compound word.",
+      "It has no word for 'please' as a standalone: politeness is expressed structurally.",
+      "Its speakers have the highest coffee consumption per capita in the world and value a concept called 'sisu', meaning stoic resilience."
     ]
   },
   {
@@ -83,7 +83,7 @@ export const languages = [
       "It is written right to left and has no capital letters.",
       "It is the liturgical language of Islam and is read by over 1.8 billion Muslims worldwide.",
       "Its script gave rise to Persian, Urdu, and several other writing systems.",
-      "It is the official language of 26 countries — more than any other language.",
+      "It is the official language of 26 countries: more than any other language.",
       "Classical Arabic as used in the Quran differs substantially from the dialects spoken in Egypt, Morocco, or Lebanon today."
     ]
   },
@@ -92,7 +92,7 @@ export const languages = [
     snippet: "水是生命所必需的。没有水，地球上没有任何生物能够生存。",
     clues: [
       "It is the world's most widely spoken language by number of native speakers.",
-      "It is a tonal language with four main tones — the same syllable means different things depending on pitch.",
+      "It is a tonal language with four main tones: the same syllable means different things depending on pitch.",
       "Its writing system uses thousands of characters; educated speakers typically know around 8,000.",
       "It is the official language of the world's most populous country and Taiwan.",
       "The characters used today were simplified in the 1950s by the People's Republic; traditional forms are still used in Taiwan and Hong Kong."
@@ -115,7 +115,7 @@ export const languages = [
     clues: [
       "Its writing system was deliberately invented by royal decree in 1443 to improve literacy.",
       "The script arranges letters into syllabic blocks rather than writing them in a line.",
-      "It is a language isolate within a larger family — it has no proven connection to Chinese or Japanese.",
+      "It is a language isolate within a larger family: it has no proven connection to Chinese or Japanese.",
       "Verbs inflect heavily for tense, politeness, and evidentiality.",
       "It is spoken by about 80 million people on and around a peninsula in East Asia."
     ]
@@ -125,15 +125,15 @@ export const languages = [
     snippet: "A víz elengedhetetlen az élethez. Víz nélkül semmi sem tud élni a Földön.",
     clues: [
       "It is surrounded entirely by unrelated Indo-European languages but belongs to a completely different family.",
-      "It has 18 grammatical cases and uses vowel harmony — suffixes change their vowels to match the root word.",
+      "It has 18 grammatical cases and uses vowel harmony: suffixes change their vowels to match the root word.",
       "It has no grammatical gender and expresses possession by suffixing the possessor's pronoun to the noun.",
-      "Its closest relative linguistically is Finnish — two countries a thousand miles apart.",
+      "Its closest relative linguistically is Finnish: two countries a thousand miles apart.",
       "The speakers' ancestors, the Magyars, arrived in Central Europe from the Ural region around 895 CE."
     ]
   },
   {
     answer: "Navajo",
-    snippet: "Tó éí iiná — water is life. Tó doo hólǫǫ da ndi iiná doo hólǫ da.",
+    snippet: "Tó éí iiná: water is life. Tó doo hólǫǫ da ndi iiná doo hólǫ da.",
     clues: [
       "It was used as an unbreakable military code during World War II in the Pacific theatre.",
       "The US Marine Corps trained native speakers as Code Talkers; the Japanese never cracked it.",
@@ -157,7 +157,7 @@ export const languages = [
     answer: "Esperanto",
     snippet: "Akvo estas esenca por vivo. Sen akvo, nenio povas vivi sur la Tero.",
     clues: [
-      "It was deliberately constructed — not evolved naturally — as an international auxiliary language.",
+      "It was deliberately constructed, not evolved naturally, as an international auxiliary language.",
       "It was created by a Polish ophthalmologist in 1887 who published it under a pseudonym meaning 'one who hopes'.",
       "Its grammar is entirely regular with no exceptions, and all nouns end in -o, adjectives in -a, and verbs in the infinitive in -i.",
       "About 2 million people speak it fluently, and a few hundred have it as a native language passed down from parents.",
@@ -169,7 +169,7 @@ export const languages = [
     snippet: "Ang tubig ay mahalaga sa buhay. Kung wala ang tubig, walang anumang mabubuhay sa mundo.",
     clues: [
       "It is the basis of the national language of an archipelago nation of over 7,000 islands in Southeast Asia.",
-      "It is an Austronesian language with a verb-focus morphology — the grammatical subject is marked on the verb.",
+      "It is an Austronesian language with a verb-focus morphology: the grammatical subject is marked on the verb.",
       "Spanish influence during 333 years of colonisation left thousands of loanwords, including days of the week and months.",
       "The national standardised form of this language is called Filipino.",
       "It is spoken by about 28 million people as a first language and used as a second language by most of the country's 110 million citizens."
@@ -179,7 +179,7 @@ export const languages = [
     answer: "Turkish",
     snippet: "Su hayat için gereklidir. Su olmadan dünya üzerinde hiçbir şey yaşayamaz.",
     clues: [
-      "It is an agglutinative language — meaning is built by stacking suffixes onto a root word.",
+      "It is an agglutinative language: meaning is built by stacking suffixes onto a root word.",
       "A single word can be a full sentence: 'Çekoslovakyalılaştıramadıklarımızdanmışsınız' means 'You are reportedly one of those we could not make into a Czechoslovakian.'",
       "It uses vowel harmony: suffixes adjust their vowels to match those in the root.",
       "It was written in Arabic script until 1928, when a Latin alphabet was introduced by Atatürk.",
@@ -245,7 +245,7 @@ export const languages = [
     answer: "Hungarian",
     snippet: "A víz elengedhetetlen az élethez. Víz nélkül semmi sem élhetne a Földön.",
     clues: [
-      "It is not Indo-European — it belongs to the Uralic family along with Finnish and Estonian.",
+      "It is not Indo-European: it belongs to the Uralic family along with Finnish and Estonian.",
       "It is famous for having extremely long words built up through agglutination.",
       "It uses 14 vowels (some short, some long) and has vowel harmony.",
       "It is the official language of a landlocked Central European country.",
@@ -279,7 +279,7 @@ export const languages = [
     snippet: "Air sangat penting untuk kehidupan. Tanpa air, tidak ada yang bisa hidup di bumi.",
     clues: [
       "It is a standardised register of Malay used as a lingua franca across thousands of islands.",
-      "It uses the Latin alphabet and has remarkably simple grammar — no verb conjugations or grammatical genders.",
+      "It uses the Latin alphabet and has remarkably simple grammar: no verb conjugations or grammatical genders.",
       "It is the official language of the world's fourth most populous country.",
       "It has borrowed extensively from Dutch, Arabic, Portuguese, and English.",
       "It is mutually intelligible with the official language of Malaysia."
@@ -315,14 +315,14 @@ export const languages = [
   { answer: "Serbian", snippet: "Вода је неопходна за живот. Без воде ништа не може живети на Земљи.", clues: ["A South Slavic language that can be written in both Cyrillic and Latin scripts.", "It is mutually intelligible with Croatian, Bosnian, and Montenegrin.", "Its standard form uses the Štokavian dialect.", "It is the official language of a Balkan country whose capital is Belgrade.", "It is unusual for being officially bi-alphabetic."] },
   { answer: "Croatian", snippet: "Voda je neophodna za život. Bez vode ništa ne može živjeti na Zemlji.", clues: ["A South Slavic language written exclusively in the Latin alphabet.", "It is mutually intelligible with Serbian, Bosnian, and Montenegrin.", "It is the official language of a country with a long Adriatic coastline.", "It uses special characters like č, ć, đ, š, and ž.", "It became its own official standard after the breakup of Yugoslavia."] },
   { answer: "Slovak", snippet: "Voda je nevyhnutná pre život. Bez vody by na Zemi nemohlo nič žiť.", clues: ["A West Slavic language closely related to Czech.", "Speakers of it and Czech can usually understand each other without difficulty.", "It uses diacritics like š, č, ž, and ť.", "It is the official language of a Central European country whose capital is Bratislava.", "Until 1993, it shared a country with the language it most resembles."] },
-  { answer: "Slovenian", snippet: "Voda je nujna za življenje. Brez vode na Zemlji ne bi nič moglo živeti.", clues: ["A South Slavic language with about 2 million speakers.", "It retains the dual grammatical number — distinct from singular and plural.", "It uses three extra letters: č, š, and ž.", "It is the official language of a small Alpine country bordering Italy and Austria.", "Its capital is Ljubljana, known for its dragon-emblazoned bridge."] },
+  { answer: "Slovenian", snippet: "Voda je nujna za življenje. Brez vode na Zemlji ne bi nič moglo živeti.", clues: ["A South Slavic language with about 2 million speakers.", "It retains the dual grammatical number: distinct from singular and plural.", "It uses three extra letters: č, š, and ž.", "It is the official language of a small Alpine country bordering Italy and Austria.", "Its capital is Ljubljana, known for its dragon-emblazoned bridge."] },
   { answer: "Lithuanian", snippet: "Vanduo yra būtinas gyvybei. Be vandens niekas Žemėje negali gyventi.", clues: ["A Baltic language considered the most archaic of all living Indo-European languages.", "It preserves many features of Proto-Indo-European lost in other languages.", "It uses special characters like ą, č, ę, š, and ū.", "It is the official language of a country on the Baltic Sea.", "Latvian is its closest living relative."] },
   { answer: "Latvian", snippet: "Ūdens ir būtisks dzīvībai. Bez ūdens nekas uz Zemes nevar dzīvot.", clues: ["A Baltic language closely related to Lithuanian.", "It uses special characters with macrons (ā, ē, ī, ū) and other diacritics.", "It is the official language of a country on the Baltic Sea.", "It has only about 1.5 million native speakers.", "Its capital, Riga, has the largest collection of Art Nouveau architecture in Europe."] },
   { answer: "Estonian", snippet: "Vesi on eluks hädavajalik. Ilma veeta ei saa Maal midagi elada.", clues: ["A Uralic language related to Finnish, not its Indo-European Baltic neighbours.", "It has 14 grammatical cases and no future tense or grammatical gender.", "It uses unique vowels like õ and ö.", "It is the official language of the smallest Baltic state.", "It is mutually intelligible to a degree with Finnish across the Gulf of Finland."] },
   { answer: "Welsh", snippet: "Mae dŵr yn hanfodol i fywyd. Heb ddŵr, ni all dim byw ar y Ddaear.", clues: ["A Celtic language native to a country that is part of the United Kingdom.", "It is famous for the village name Llanfairpwllgwyngyll... (58 letters).", "It uses ll, ch, and dd as single letters.", "Welsh-medium schools have helped revive the language since the 1970s.", "Cymraeg is its name in itself."] },
   { answer: "Irish", snippet: "Tá uisce riachtanach don saol. Gan uisce, ní féidir le rud ar bith maireachtáil ar an Domhan.", clues: ["A Celtic language and the first official language of the Republic of Ireland.", "It has a complex system of initial consonant mutations.", "It uses accent marks on vowels called the síneadh fada.", "It is also called 'Gaeilge' in itself.", "Despite official status, only a minority of Irish people speak it fluently."] },
   { answer: "Scots Gaelic", snippet: "Tha uisge riatanach airson beatha. Às aonais uisge, chan urrainn dad sam bith a bhith beò air an Talamh.", clues: ["A Celtic language closely related to Irish.", "It is traditionally spoken in the Highlands and Hebrides of Scotland.", "It uses accent marks called the stràc.", "It is sometimes simply called 'Gaelic' in Scotland.", "It has only about 60,000 fluent speakers but is undergoing revitalisation efforts."] },
-  { answer: "Basque", snippet: "Ura ezinbestekoa da bizitzarako. Urik gabe, ezin du ezerk Lurrean bizi.", clues: ["A language isolate — unrelated to any other known living language.", "It is spoken on either side of the western Pyrenees in Spain and France.", "It predates the arrival of Indo-European languages in Europe.", "Its name in itself is 'Euskara'.", "It uses the Latin alphabet with a few special characters like ñ."] },
+  { answer: "Basque", snippet: "Ura ezinbestekoa da bizitzarako. Urik gabe, ezin du ezerk Lurrean bizi.", clues: ["A language isolate: unrelated to any other known living language.", "It is spoken on either side of the western Pyrenees in Spain and France.", "It predates the arrival of Indo-European languages in Europe.", "Its name in itself is 'Euskara'.", "It uses the Latin alphabet with a few special characters like ñ."] },
   { answer: "Mandarin Chinese", snippet: "水对生命至关重要。没有水，地球上什么都无法生存。", clues: ["The most spoken language in the world by native speakers.", "It uses logographic characters; there is no alphabet.", "It is a tonal language with four lexical tones plus a neutral tone.", "It is the official language of China and one of four in Singapore.", "Pinyin is its romanisation system."] },
   { answer: "Cantonese", snippet: "水對生命至關重要。冇水，地球上乜嘢都唔可以生存。", clues: ["A Sinitic language spoken in Hong Kong, Macau, and Guangdong province.", "It has six to nine tones depending on counting method.", "It uses Traditional Chinese characters rather than Simplified.", "It has been a major language of Chinese cinema and overseas Chinatowns.", "It is more conservative in pronunciation than Mandarin in many ways."] },
   { answer: "Tamil", snippet: "வாழ்க்கைக்கு நீர் அவசியம். நீர் இல்லாமல், பூமியில் எதுவும் வாழ முடியாது.", clues: ["A Dravidian language with one of the longest continuous literary traditions of any language.", "It has its own writing system with curving rounded letters.", "It is an official language of India, Sri Lanka, and Singapore.", "It is famous in linguistics for diglossia between literary and spoken forms.", "It has about 80 million native speakers."] },
@@ -337,8 +337,8 @@ export const languages = [
   { answer: "Mongolian", snippet: "Ус амьдралд зайлшгүй шаардлагатай. Уснаас гадна Дэлхий дээр юу ч амьдрах боломжгүй.", clues: ["A Mongolic language spoken in Mongolia and parts of China.", "It is written in Cyrillic in Mongolia and in the traditional vertical script in Inner Mongolia.", "It has vowel harmony like Turkic and Uralic languages.", "It has been the working language of one of the largest empires in history.", "Genghis Khan's empire used it as its administrative language."] },
   { answer: "Hawaiian", snippet: "He mea nui ka wai i ke ola. Inā ʻaʻohe wai, ʻaʻole hiki i kekahi mea ke ola ma ka Honua.", clues: ["A Polynesian language with one of the smallest phoneme inventories of any language.", "It has just 13 letters: 8 consonants and 5 vowels.", "It uses a special apostrophe-like character called the ʻokina.", "It is co-official with English in a US state.", "Common words include 'aloha', 'mahalo', and 'lei'."] },
   { answer: "Swahili", snippet: "Maji ni muhimu kwa maisha. Bila maji, hakuna kitu kinachoweza kuishi Duniani.", clues: ["A Bantu language with heavy Arabic influence.", "It serves as a lingua franca across much of East Africa.", "It is an official language of Kenya, Tanzania, Uganda, Rwanda, and the DRC.", "Common words include 'hakuna matata' and 'safari'.", "It uses the Latin alphabet today, though historically also Arabic script."] },
-  { answer: "Zulu", snippet: "Amanzi abalulekile empilweni. Ngaphandle kwamanzi, akukho lutho olungaphila eMhlabeni.", clues: ["A Bantu language spoken by about 12 million people in southern Africa.", "It is one of 11 official languages of South Africa.", "It uses click consonants — c, q, and x are pronounced as clicks.", "It is the most widely spoken home language in South Africa.", "Nelson Mandela was a native speaker of the closely related Xhosa."] },
-  { answer: "Afrikaans", snippet: "Water is noodsaaklik vir die lewe. Sonder water kan niks op die aarde lewe nie.", clues: ["A West Germanic language that evolved from 17th-century Dutch settlers.", "It is one of 11 official languages of South Africa.", "It has simplified Dutch grammar significantly — no grammatical gender or verb conjugation.", "It is also spoken in Namibia and parts of Zimbabwe.", "Speakers can often understand Dutch in writing but not in conversation."] },
+  { answer: "Zulu", snippet: "Amanzi abalulekile empilweni. Ngaphandle kwamanzi, akukho lutho olungaphila eMhlabeni.", clues: ["A Bantu language spoken by about 12 million people in southern Africa.", "It is one of 11 official languages of South Africa.", "It uses click consonants: c, q, and x are pronounced as clicks.", "It is the most widely spoken home language in South Africa.", "Nelson Mandela was a native speaker of the closely related Xhosa."] },
+  { answer: "Afrikaans", snippet: "Water is noodsaaklik vir die lewe. Sonder water kan niks op die aarde lewe nie.", clues: ["A West Germanic language that evolved from 17th-century Dutch settlers.", "It is one of 11 official languages of South Africa.", "It has simplified Dutch grammar significantly: no grammatical gender or verb conjugation.", "It is also spoken in Namibia and parts of Zimbabwe.", "Speakers can often understand Dutch in writing but not in conversation."] },
   { answer: "Amharic", snippet: "ውሃ ለሕይወት አስፈላጊ ነው። ያለ ውሃ በምድር ላይ ምንም ሊኖር አይችልም።", clues: ["A Semitic language and the official language of Ethiopia.", "It uses the Ge'ez script, an abugida with over 200 characters.", "It is the second most spoken Semitic language after Arabic.", "It is written from left to right, unlike most Semitic languages.", "It is mutually unintelligible with Arabic despite their relationship."] },
   { answer: "Yoruba", snippet: "Omi ṣe pataki fun ìgbé ayé. Láìsí omi, kò sí ohun kankan tí ó lè wà láàyè lórí Ayé.", clues: ["A Niger-Congo language spoken by about 45 million people.", "It is a tonal language with three level tones.", "It is one of the major languages of Nigeria.", "It is also spoken in Benin and Togo.", "It influenced Brazilian and Cuban Yoruba diaspora religions."] },
   { answer: "Igbo", snippet: "Mmiri dị mkpa maka ndụ. Na-enweghị mmiri, ọ dịghị ihe nwere ike ịdị ndụ n'ụwa.", clues: ["A Niger-Congo language spoken in southeastern Nigeria.", "It has about 30 million native speakers.", "It is a tonal language with two main tones.", "It was the language of the short-lived Republic of Biafra.", "Chinua Achebe's novels brought it to international attention."] },
@@ -354,5 +354,14 @@ export const languages = [
   { answer: "Macedonian", snippet: "Водата е неопходна за животот. Без вода, ништо не може да живее на Земјата.", clues: ["A South Slavic language closely related to Bulgarian.", "It is written in the Cyrillic alphabet.", "It is the official language of a Balkan country whose capital is Skopje.", "It uses a definite article that suffixes onto nouns.", "It has about 1.5 to 2 million native speakers."] },
   { answer: "Armenian", snippet: "Ջուրը անհրաժեշտ է կյանքի համար: Առանց ջրի՝ Երկրի վրա ոչինչ չի կարող ապրել:", clues: ["An Indo-European language that forms its own independent branch.", "It uses a unique 38-letter alphabet designed in 405 CE.", "It is the official language of Armenia.", "Its alphabet was created by the monk Mesrop Mashtots.", "Eastern and Western dialects are quite distinct."] },
   { answer: "Georgian", snippet: "წყალი აუცილებელია სიცოცხლისთვის. წყლის გარეშე დედამიწაზე ვერაფერი იცოცხლებს.", clues: ["A Kartvelian language unrelated to any major language family.", "It uses its own unique alphabet of 33 letters.", "It is the official language of a country in the South Caucasus.", "It has no grammatical gender and no capital letters.", "Its capital is Tbilisi."] },
-  { answer: "Khoisan", snippet: "ǁGam i sa ǂâibasen kha! Khoekhoegowab ǁgam ose i ǁeib ai ǂhanu", clues: ["A name applied to several click-language families of southern Africa.", "These languages contain some of the largest phoneme inventories in the world.", "They use click consonants written with special characters like ǀ, ǁ, ǂ, and !.", "The San and Khoi peoples are the primary speakers.", "They are believed to be among the oldest languages still spoken today."] }
+  { answer: "Khoisan", snippet: "ǁGam i sa ǂâibasen kha! Khoekhoegowab ǁgam ose i ǁeib ai ǂhanu", clues: ["A name applied to several click-language families of southern Africa.", "These languages contain some of the largest phoneme inventories in the world.", "They use click consonants written with special characters like ǀ, ǁ, ǂ, and !.", "The San and Khoi peoples are the primary speakers.", "They are believed to be among the oldest languages still spoken today."] },
+  // Added December 2026 (see LEGACY_COUNTS in src/lib/utils/daily.js)
+  { answer: "Vietnamese", snippet: "Tất cả mọi người sinh ra đều được tự do và bình đẳng về nhân phẩm và quyền.", clues: ["It belongs to the Vietic subgroup of the Austroasiatic language family.", "About a third of its vocabulary is borrowed from Chinese.", "It is recognised as one of 14 minority languages in the Czech Republic.", "Every syllable carries one of six tones, shown with accent marks on a Latin-based alphabet codified by the Jesuit missionary Alexandre de Rhodes.", "About 86 million people speak it natively, and it is the sole official language of Vietnam."] },
+  { answer: "Thai", snippet: "มนุษย์ทั้งปวงเกิดมามีอิสระและเสมอภาคกันในศักดิ์ศรีและสิทธิ", clues: ["It belongs to the Kra-Dai language family.", "Over half of its vocabulary comes from Pali, Sanskrit, Mon and Old Khmer.", "It has five tones: mid, low, falling, high, and rising.", "Its script, adapted from Old Khmer, has 44 consonant symbols and puts no spaces between words.", "It was historically called Siamese and is the sole official language of Thailand."] },
+  { answer: "Polish", snippet: "Wszyscy ludzie rodzą się wolni i równi pod względem swej godności i swych praw.", clues: ["It is a West Slavic language whose closest relatives are the Lechitic dialects of the Elbe and Baltic coast, such as Polabian and Pomeranian.", "It has seven grammatical cases, including a vocative used when addressing someone.", "Stress usually falls on the next-to-last syllable, and words can end in clusters of up to five consonants.", "Its 32-letter alphabet includes ą and ę, marked with a little tail called an ogonek.", "About 40 million people speak it natively, and it is the official language of Poland."] },
+  { answer: "Malagasy", snippet: "Teraka afaka sy mitovy zo sy fahamendrehana ny olombelona rehetra.", clues: ["It uses an unusual verb-object-subject word order.", "Its closest relative is Ma'anyan, which is spoken on the island of Borneo.", "It was once written in Sorabe, a local form of Arabic script, until a king chose the Latin alphabet in 1823.", "It is the westernmost Austronesian language, with many Bantu and Arabic loanwords brought by traders and settlers.", "About 25 million people speak it, and it is an official language of Madagascar alongside French."] },
+  { answer: "Somali", snippet: "Aadanaha dhammaantiis wuxuu dhashaa isagoo xor ah kana siman xagga sharafta iyo xuquuqada", clues: ["It is a Cushitic language in the wider Afroasiatic family.", "In its spelling, the letters c and x stand for sounds made deep in the throat, and long vowels are written double.", "Its alphabet uses every letter of the English alphabet except p, v, and z.", "Its Latin alphabet became the official national script in 1972; older scripts such as Osmanya are now used only informally.", "About 24 million people speak it, and it is an official language of Somalia alongside Arabic."] },
+  { answer: "Gujarati", snippet: "પ્રતિષ્ઠા અને અધિકારોની દૃષ્ટિએ સર્વ માનવો જન્મથી સ્વતંત્ર અને સમાન હોય છે.", clues: ["It is an Indo-Aryan language used for literature as early as the 12th century.", "Its script is a variant of Devanagari without the horizontal line that runs along the top of the letters.", "It is one of the fastest-growing Indian languages in the United States, and its speakers form the second largest South Asian speech community in Britain.", "It was Mahatma Gandhi's mother tongue, and he first wrote his book Hind Swaraj in it.", "About 55 million people speak it, and it is the official language of the Indian state of Gujarat."] },
+  { answer: "Faroese", snippet: "Øll menniskju eru fødd fræls og jøvn til virðingar og mannarættindi.", clues: ["It is a North Germanic language of the West Scandinavian branch.", "Its closest living relative is Icelandic: the two look alike on paper but are hard to understand in speech.", "Its 29-letter alphabet includes ð, a letter with no sound of its own.", "Its written standard, published in 1854, is still in use today.", "About 69,000 people speak it as a first language, and it became the national language of the Faroe Islands in 1948."] },
+  { answer: "Azerbaijani", snippet: "Bütün insanlar ləyaqət və hüquqlarına görə azad və bərabər doğulurlar.", clues: ["It is a Turkic language of the Oghuz branch.", "Its speakers and Turkish speakers can communicate with each other to an extent.", "Nearly 11 million of its speakers live in Iran, where it is written in Perso-Arabic script.", "It was written in Cyrillic from 1938 to 1991 and has used a Latin alphabet, including the letter ə, since 1992.", "It is the only official language of the Republic of Azerbaijan."] },
 ]
