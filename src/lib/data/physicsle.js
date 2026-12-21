@@ -34,7 +34,7 @@ export const phenomena = [
     clues: [
       "A system oscillates with greater amplitude when driven at its natural frequency.",
       "Soldiers break step when marching across bridges to avoid triggering this effect.",
-      "The Tacoma Narrows Bridge collapsed in 1940 when wind matched the bridge's natural frequency.",
+      "Pushing a child on a swing at the same point in every swing makes it go higher and higher.",
       "It is used in MRI machines, musical instruments, and microwave ovens.",
       "A wine glass shatters when a singer hits exactly the right note due to this principle."
     ]
@@ -134,7 +134,7 @@ export const phenomena = [
     clues: [
       "Liquids can climb upward inside narrow tubes against gravity without any external pump.",
       "It occurs when adhesive forces between the liquid and tube wall exceed cohesive forces within the liquid.",
-      "It is how trees draw water from their roots to their highest leaves — sometimes 100 metres up.",
+      "It helps water creep a short way up a plant's narrow vessels, though tall trees rely mainly on evaporation from their leaves to pull water up.",
       "Paper towels and candle wicks both rely on it to absorb and transport fluid.",
       "The narrower the tube, the higher the liquid rises."
     ]
