@@ -32,6 +32,18 @@
                 <p class="text-slate-300 leading-relaxed">{para}</p>
               {/each}
             </div>
+            {#if section.table}
+              <div class="table-wrap">
+                <table>
+                  <thead><tr>{#each section.table.head as h}<th scope="col">{h}</th>{/each}</tr></thead>
+                  <tbody>
+                    {#each section.table.rows as row}
+                      <tr>{#each row as cell}<td>{cell}</td>{/each}</tr>
+                    {/each}
+                  </tbody>
+                </table>
+              </div>
+            {/if}
           </section>
         {/each}
       </div>
@@ -42,5 +54,21 @@
         Play {a.game.name} →
       </a>
     </div>
+
+    <nav class="mt-10" aria-label="More articles">
+      <h2 class="text-xl font-semibold text-white mb-3">More articles</h2>
+      <ul class="space-y-2">
+        {#each data.more as m}
+          <li><a href={`/articles/${m.slug}`} class="underline text-slate-300">{m.title}</a></li>
+        {/each}
+      </ul>
+    </nav>
   </div>
 </main>
+
+<style>
+  .table-wrap { overflow-x: auto; margin-top: 1rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; color: var(--ink-soft); }
+  th { text-align: left; font-weight: 600; color: var(--ink); padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 2px solid var(--rule); }
+  td { padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.45; }
+</style>

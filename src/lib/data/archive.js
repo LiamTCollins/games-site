@@ -9,6 +9,7 @@ import { languages } from './languagle.js'
 import { cities as stateCities } from './statele.js'
 import { elements } from './elemently.js'
 import { capitals } from './capitdle.js'
+import { physicsNotes } from './physics-notes.js'
 import { haversineKm, getDailyPair } from './distantle.js'
 
 const EPOCH = Date.UTC(2025, 0, 1)
@@ -30,7 +31,7 @@ import { indexForDay } from '../utils/daily.js'
 
 const pick = (arr, day, game) => arr[indexForDay(day, arr.length, game)]
 
-// Each entry(day) returns { title, subtitle?, snippet?, details: string[] }
+// Each entry(day) returns { title, subtitle?, snippet?, details: string[], explain? }
 export const archiveGames = {
   whodunit: {
     name: 'Whodunit', route: '/whodunit', noun: 'famous person',
@@ -42,7 +43,7 @@ export const archiveGames = {
   },
   physicsle: {
     name: 'Physicsle', route: '/physicsle', noun: 'physics phenomenon',
-    entry: day => { const p = pick(phenomena, day, 'physicsle'); return { title: p.answer, details: p.clues } }
+    entry: day => { const p = pick(phenomena, day, 'physicsle'); return { title: p.answer, details: p.clues, explain: physicsNotes[p.answer] } }
   },
   datele: {
     name: 'Datele', route: '/datele', noun: 'historical date',

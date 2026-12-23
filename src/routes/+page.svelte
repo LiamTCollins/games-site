@@ -4,6 +4,8 @@
   import { getTodayKey, getDailyNumber } from '$lib/utils/daily.js'
   import { loadGameState, loadStreak } from '$lib/utils/storage.js'
 
+  export let data
+
   const games = [
     { id: 'reaction',  name: 'Reactionle',  emoji: '⏱️', color: '#22c55e', route: '/reaction',  description: 'Stop the timer at exactly 5 seconds.' },
     { id: 'blindtap',  name: 'Blindtap',    emoji: '👆', color: '#3b82f6', route: '/blindtap',  description: 'No timer. Tap after exactly 5 seconds.' },
@@ -124,6 +126,17 @@
       </p>
     </section>
 
+    <!-- Articles -->
+    <section class="intro">
+      <h2>From the articles</h2>
+      <ul class="reads">
+        {#each data.reads as a}
+          <li><a href={`/articles/${a.slug}`}>{a.title}</a><span>{a.description}</span></li>
+        {/each}
+        <li><a href="/physics">Physics in Plain Language</a><span>Every phenomenon that can appear in Physicsle, explained in a short paragraph.</span></li>
+      </ul>
+    </section>
+
     <!-- Sister sites -->
     <section class="sisters">
       <p class="section-label">More daily games</p>
@@ -238,6 +251,12 @@
   .intro h2 { font-size: 1.5rem; color: var(--ink); margin-bottom: 0.8rem; }
   .intro p { margin-bottom: 0.9rem; }
   .intro a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+  .reads { list-style: none; padding: 0; margin: 0; }
+  .reads li { padding: 0.8rem 0; border-top: 1px solid var(--rule); }
+  .reads li:first-child { border-top: 0; padding-top: 0; }
+  .reads a { font-weight: 600; }
+  .reads span { display: block; font-size: 0.9rem; margin-top: 0.15rem; }
 
   .site-foot {
     margin-top: 2.5rem;

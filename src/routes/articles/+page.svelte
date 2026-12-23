@@ -17,6 +17,12 @@
     <h1 class="text-3xl font-bold text-white mb-2">Articles</h1>
     <p class="text-slate-400 mb-8">Longer reads about the history, science, and geography behind the daily games.</p>
 
+    <a href="/physics" class="card card-hover block p-4 no-underline mb-3">
+      <p class="text-xs uppercase tracking-wider text-slate-500 mb-1">Reference</p>
+      <h2 class="font-semibold text-white">Physics in Plain Language</h2>
+      <p class="text-sm text-slate-400 mt-1">Every phenomenon that can appear in Physicsle, explained in a short paragraph.</p>
+    </a>
+
     <div class="space-y-3">
       {#each articleList as a}
         <a href={`/articles/${a.slug}`} class="card card-hover block p-4 no-underline">

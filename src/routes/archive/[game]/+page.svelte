@@ -31,6 +31,7 @@
           <h2 class="text-xl font-semibold text-white">{p.title}</h2>
           {#if p.subtitle}<p class="text-slate-400 text-sm mt-0.5">{p.subtitle}</p>{/if}
           {#if p.snippet}<p class="text-slate-400 italic text-sm mt-2">"{p.snippet}"</p>{/if}
+          {#if p.explain}<p class="text-slate-300 leading-relaxed mt-3">{p.explain}</p>{/if}
           {#if p.details.length}
             <ul class="list-disc pl-5 mt-3 space-y-1 text-slate-300 text-sm leading-relaxed">
               {#each p.details as d}<li>{d}</li>{/each}

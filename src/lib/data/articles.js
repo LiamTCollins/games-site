@@ -1,6 +1,9 @@
 // Long-form articles connected to the daily games. Each article is plain text
 // split into sections; every paragraph is a separate string.
+import { moreArticles } from './articles-more.js'
+
 export const articles = {
+  ...moreArticles,
   'how-capital-cities-were-chosen': {
     title: 'How Capital Cities Were Chosen',
     description: 'Why is the capital of Australia Canberra and not Sydney? A look at how countries pick their capitals, from political compromises to brand-new cities built from scratch.',
