@@ -1,4 +1,5 @@
 <script>
+  import { REFERENCES } from '$lib/data/references.js'
   import { articleList } from '$lib/data/articles.js'
 </script>
 
@@ -17,11 +18,15 @@
     <h1 class="text-3xl font-bold text-white mb-2">Articles</h1>
     <p class="text-slate-400 mb-8">Longer reads about the history, science, and geography behind the daily games.</p>
 
-    <a href="/physics" class="card card-hover block p-4 no-underline mb-3">
-      <p class="text-xs uppercase tracking-wider text-slate-500 mb-1">Reference</p>
-      <h2 class="font-semibold text-white">Physics in Plain Language</h2>
-      <p class="text-sm text-slate-400 mt-1">Every phenomenon that can appear in Physicsle, explained in a short paragraph.</p>
-    </a>
+    <div class="space-y-3 mb-3">
+      {#each Object.values(REFERENCES) as r}
+        <a href={r.href} class="card card-hover block p-4 no-underline">
+          <p class="text-xs uppercase tracking-wider text-slate-500 mb-1">Reference</p>
+          <h2 class="font-semibold text-white">{r.title}</h2>
+          <p class="text-sm text-slate-400 mt-1">{r.description}</p>
+        </a>
+      {/each}
+    </div>
 
     <div class="space-y-3">
       {#each articleList as a}

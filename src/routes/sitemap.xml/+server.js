@@ -11,7 +11,7 @@ const gameRoutes = [
   '/datele', '/languagle', '/statele', '/elemently', '/capitdle', '/distantle'
 ]
 
-const staticRoutes = ['/', '/about', '/privacy', '/terms', '/contact', '/faq', '/how-to-play', '/archive', '/articles', '/physics']
+const staticRoutes = ['/', '/about', '/privacy', '/terms', '/contact', '/faq', '/how-to-play', '/archive', '/articles', '/physics', '/sports', '/languages']
 
 export function GET() {
   const guideRoutes = Object.keys(guides).map(slug => `/how-to-play/${slug}`)

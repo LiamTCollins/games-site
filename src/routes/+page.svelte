@@ -119,7 +119,9 @@
         {#each data.reads as a}
           <li><a href={`/articles/${a.slug}`}>{a.title}</a><span>{a.description}</span></li>
         {/each}
-        <li><a href="/physics">Physics in Plain Language</a><span>Every phenomenon that can appear in Physicsle, explained in a short paragraph.</span></li>
+{#each data.references as r}
+          <li><a href={r.href}>{r.title}</a><span>{r.description}</span></li>
+        {/each}
       </ul>
     </section>
 

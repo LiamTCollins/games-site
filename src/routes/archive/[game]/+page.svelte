@@ -56,7 +56,7 @@
 
     <ol class="space-y-4">
       {#each data.puzzles as p}
-        <li class="card p-5">
+        <li class="card p-5" style="overflow-wrap:anywhere">
           <p class="text-xs uppercase tracking-wider text-slate-500 mb-1">#{p.number} · {p.date}</p>
           <h3 class="text-xl font-semibold text-white">{p.title}</h3>
           {#if p.subtitle}<p class="text-slate-400 text-sm mt-0.5">{p.subtitle}</p>{/if}
