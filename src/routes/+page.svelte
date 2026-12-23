@@ -4,24 +4,41 @@
   import GameCard from '$lib/components/GameCard.svelte'
   import { getTodayKey, getDailyNumber } from '$lib/utils/daily.js'
   import { loadGameState, loadStreak, isFinished } from '$lib/utils/storage.js'
+  import { myRecord } from '$lib/utils/results.js'
+  import Scene from '$lib/components/Scene.svelte'
 
   export let data
 
-  let gameStatuses = {}
+  let results = {}    // game id -> '', 'won' or 'lost'
   let gameStreaks = {}
+  let copied = false
   const todayKey = getTodayKey()
   const dayNumber = getDailyNumber()
+  const timing = id => id === 'reaction' || id === 'blindtap'
 
   onMount(() => {
+    const r = {}, st = {}
     for (const g of games) {
-      gameStatuses[g.id] = isFinished(loadGameState(g.id), todayKey)
-      gameStreaks[g.id] = loadStreak(g.id).current
+      const s = loadGameState(g.id)
+      const done = isFinished(s, todayKey)
+      r[g.id] = !done ? '' : (timing(g.id) ? s.score <= 400 : s.won) ? 'won' : 'lost'
+      st[g.id] = timing(g.id) ? myRecord(g.id).streak : loadStreak(g.id).current
     }
-    gameStatuses = gameStatuses
-    gameStreaks = gameStreaks
+    results = r
+    gameStreaks = st
   })
 
-  $: playedCount = Object.values(gameStatuses).filter(Boolean).length
+  $: playedCount = games.filter(g => results[g.id]).length
+  $: solvedCount = games.filter(g => results[g.id] === 'won').length
+
+  async function shareDay() {
+    const text = `daily-le Day ${dayNumber}: ${solvedCount} solved, ${playedCount} of ${games.length} played\n${games.map(g => results[g.id] === 'won' ? '🟩' : results[g.id] ? '🟥' : '⬜').join('')}\ndaily-le.com`
+    try {
+      await navigator.clipboard.writeText(text)
+      copied = true
+      setTimeout(() => (copied = false), 2000)
+    } catch {}
+  }
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -56,31 +73,26 @@
 </svelte:head>
 
 <main class="min-h-screen py-12 px-5">
-  <div class="max-w-3xl mx-auto">
+  <div class="max-w-4xl mx-auto">
 
     <!-- Masthead -->
     <header class="masthead">
       <p class="eyebrow">Daily Puzzles</p>
       <h1 class="wordmark">daily<span class="wordmark-accent">-le</span></h1>
       <p class="lede">Eleven free puzzles. A new one every day.</p>
-      <div class="dateline">
-        <span>Day No. {dayNumber}</span>
-        <span class="dateline-sep">·</span>
-        <span>{playedCount} of 11 played today</span>
+      <div class="today">
+        <p><strong>Day {dayNumber}</strong> · {playedCount === games.length ? `All ${games.length} played. See you tomorrow!` : `${playedCount} of ${games.length} played today`}</p>
+        <div class="track" aria-hidden="true">
+          {#each games as g}<i class={results[g.id] ?? ''}></i>{/each}
+        </div>
+        <button class="share-day" class:off={playedCount === 0} on:click={shareDay} disabled={playedCount === 0}>{copied ? 'Copied' : 'Share your day'}</button>
       </div>
     </header>
 
     <!-- Game index -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-      {#each games as game, i}
-        <GameCard
-          name={game.name}
-          description={game.description}
-          route={game.route}
-          index={i}
-          played={gameStatuses[game.id] ?? false}
-          streak={gameStreaks[game.id] ?? 0}
-        />
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {#each games as game}
+        <GameCard {...game} state={results[game.id] ?? ''} streak={gameStreaks[game.id] ?? 0} />
       {/each}
     </div>
 
@@ -129,12 +141,8 @@
     <section class="sisters">
       <p class="section-label">More daily games</p>
       <div class="sister-links">
-        <a href="https://popdle.com" target="_blank" rel="noopener" class="card card-hover sister-link">
-          Popdle <span class="sister-arrow">↗</span>
-        </a>
-        <a href="https://playquotedle.com" target="_blank" rel="noopener" class="card card-hover sister-link">
-          Quotedle <span class="sister-arrow">↗</span>
-        </a>
+        <a href="https://popdle.com" target="_blank" rel="noopener" class="card sister-link"><Scene id="popdle" p={0.8} live={false} /><span>Popdle ↗<small>Guess the population of a country</small></span></a>
+        <a href="https://playquotedle.com" target="_blank" rel="noopener" class="card sister-link"><Scene id="quotedle" p={0} live={false} /><span>Quotedle ↗<small>Finish a famous quote</small></span></a>
       </div>
     </section>
 
@@ -184,17 +192,14 @@
     color: var(--ink-soft);
     margin-top: 0.7rem;
   }
-  .dateline {
-    margin-top: 1rem;
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--muted);
-    display: flex;
-    gap: 0.5rem;
-    justify-content: center;
-  }
-  .dateline-sep { opacity: 0.6; }
+  .today { margin: 1.2rem auto 0; max-width: 26rem; font-size: 0.92rem; color: var(--ink-soft); }
+  .today strong { color: var(--ink); }
+  .track { display: flex; gap: 4px; margin: 0.6rem 0 0.7rem; }
+  .track i { flex: 1; height: 9px; border-radius: 99px; background: #e4ddcd; transition: background 0.5s; }
+  .track .won { background: #5b9169; }
+  .track .lost { background: #d98f78; }
+  .share-day { color: var(--accent); font-weight: 600; font-size: 0.88rem; background: none; border: 0; cursor: pointer; padding: 0.3rem 0.6rem; }
+  .share-day.off { visibility: hidden; }
 
   .sisters {
     margin-top: 3rem;
@@ -210,23 +215,12 @@
     color: var(--muted);
     margin-bottom: 1rem;
   }
-  .sister-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-  }
-  .sister-link {
-    padding: 0.7rem 1.3rem;
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--ink);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-  .sister-arrow { color: var(--muted); }
+  .sister-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; max-width: 38rem; margin: 0 auto; }
+  .sister-link { overflow: hidden; border-radius: 12px; text-decoration: none; color: var(--ink); font-weight: 600; transition: transform 0.18s, box-shadow 0.18s; }
+  .sister-link:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(33, 48, 58, 0.13); }
+  .sister-link :global(.scene) { border: 0; border-radius: 0; }
+  .sister-link span { display: block; padding: 0.7rem 1rem 0.8rem; }
+  .sister-link small { display: block; font-weight: 400; color: var(--ink-soft); font-size: 0.85rem; }
 
   .intro {
     margin-top: 3rem;

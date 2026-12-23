@@ -11,14 +11,15 @@
     </div>
 
     <h1 class="text-3xl font-bold text-white mb-2">Privacy Policy</h1>
-    <p class="text-sm text-slate-500 mb-6">Last updated: December 9, 2026</p>
+    <p class="text-sm text-slate-500 mb-6">Last updated: December 23, 2026</p>
 
     <div class="space-y-4 text-slate-300 leading-relaxed text-sm">
       <p>This Privacy Policy explains how daily-le.com ("we", "us", or "the site") handles information when you visit the site and play its games.</p>
 
       <h2 class="text-lg font-semibold text-white pt-3">Information we collect</h2>
       <p>You do not need an account to play, and we never ask for your name, email address, or any other personal details.</p>
-      <p>Your game progress, results, and streaks are stored locally in your own browser using local storage. That data stays on your device and is not sent to us. You can erase it at any time by clearing this site's data in your browser settings.</p>
+      <p>Your game progress, results, and streaks are stored locally in your own browser using local storage. You can erase it at any time by clearing this site's data in your browser settings.</p>
+      <p>When you finish a daily puzzle, the site sends us one anonymous result: which game it was, the puzzle number, and how many guesses you used (or how close you were, in the timing games). We add it to a running count so that we can show how players did overall. The result is not linked to you: we do not store a name, an identifier, an IP address, or a time with it. Because of that, we cannot look up or delete a single player's result.</p>
 
       <h2 class="text-lg font-semibold text-white pt-3">Advertising and cookies</h2>
       <p>We use Google AdSense to show ads. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.</p>

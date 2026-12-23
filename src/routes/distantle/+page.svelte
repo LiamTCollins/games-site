@@ -4,6 +4,8 @@
   import { loadGameState, saveGameState, loadStreak, updateStreak } from '$lib/utils/storage.js'
   import { cities, haversineKm, getDailyPair } from '$lib/data/distantle.js'
   import PlayInfo from '$lib/components/PlayInfo.svelte'
+  import Scene from '$lib/components/Scene.svelte'
+  import { MISS } from '$lib/shared/panel.js'
   import ResultModal from '$lib/components/ResultModal.svelte'
   import ResultBar from '$lib/components/ResultBar.svelte'
 
@@ -108,6 +110,7 @@
     </div>
 
     <PlayInfo {play} route="/distantle" />
+    <div class="mb-5"><Scene id={GAME_ID} p={gameOver ? 1 : guesses.length / (MAX_GUESSES)} state={gameOver ? (won ? 'won' : 'lost') : ''} /></div>
 
     <div class="text-center mb-6">
       <h1 class="text-2xl font-bold text-white mb-1">Distantle</h1>
@@ -167,5 +170,15 @@
 </main>
 
 {#if showModal}
-  <ResultModal past={play.past} {won} answer="{actualKm.toLocaleString()} km ({cityA.name} ⟷ {cityB.name})" shareText={getShareText()} color={COLOR} onClose={() => showModal = false} />
+  <ResultModal
+    {won}
+    {play}
+    gameId={GAME_ID}
+    bucket={won ? guesses.length : MISS}
+    max={MAX_GUESSES}
+    unit="Guesses used"
+    answer="{actualKm.toLocaleString()} km ({cityA.name} ⟷ {cityB.name})"
+    shareText={getShareText()}
+    onClose={() => showModal = false}
+  />
 {/if}

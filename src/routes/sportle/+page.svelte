@@ -6,6 +6,8 @@
   import { loadGameState, saveGameState, loadStreak, updateStreak } from '$lib/utils/storage.js'
   import { sports } from '$lib/data/sportle.js'
   import PlayInfo from '$lib/components/PlayInfo.svelte'
+  import Scene from '$lib/components/Scene.svelte'
+  import { MISS } from '$lib/shared/panel.js'
   import ResultModal from '$lib/components/ResultModal.svelte'
   import ResultBar from '$lib/components/ResultBar.svelte'
 
@@ -83,6 +85,7 @@
     </div>
 
     <PlayInfo {play} route="/sportle" />
+    <div class="mb-5"><Scene id={GAME_ID} p={gameOver ? 1 : (cluesRevealed - 1) / (MAX_CLUES)} state={gameOver ? (won ? 'won' : 'lost') : ''} /></div>
 
     <div class="text-center mb-6">
       <h1 class="text-2xl font-bold text-white mb-1">Sportle</h1>
@@ -169,11 +172,14 @@
 
 {#if showModal}
   <ResultModal
-    past={play.past}
     {won}
+    {play}
+    gameId={GAME_ID}
+    bucket={won ? cluesRevealed : MISS}
+    max={MAX_CLUES}
+    unit="Clues seen"
     answer={puzzle.answer}
     shareText={getShareText()}
-    color={COLOR}
     onClose={() => showModal = false}
   />
 {/if}

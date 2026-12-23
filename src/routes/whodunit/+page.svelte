@@ -5,6 +5,8 @@
   import { loadGameState, saveGameState, loadStreak, updateStreak } from '$lib/utils/storage.js'
   import { people } from '$lib/data/whodunit.js'
   import PlayInfo from '$lib/components/PlayInfo.svelte'
+  import Scene from '$lib/components/Scene.svelte'
+  import { MISS } from '$lib/shared/panel.js'
   import ResultModal from '$lib/components/ResultModal.svelte'
   import ResultBar from '$lib/components/ResultBar.svelte'
   import AutocompleteInput from '$lib/components/AutocompleteInput.svelte'
@@ -90,6 +92,7 @@
     </div>
 
     <PlayInfo {play} route="/whodunit" />
+    <div class="mb-5"><Scene id={GAME_ID} p={gameOver ? 1 : guesses.length / (MAX_CLUES)} state={gameOver ? (won ? 'won' : 'lost') : ''} /></div>
 
     <div class="text-center mb-6">
       <h1 class="text-2xl font-bold text-white mb-1">Whodunit</h1>
@@ -141,11 +144,14 @@
 
 {#if showModal}
   <ResultModal
-    past={play.past}
     {won}
+    {play}
+    gameId={GAME_ID}
+    bucket={won ? guesses.length : MISS}
+    max={MAX_CLUES}
+    unit="Clues seen"
     answer={puzzle.answer}
     shareText={getShareText()}
-    color={COLOR}
     onClose={() => showModal = false}
   />
 {/if}
