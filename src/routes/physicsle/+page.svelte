@@ -1,5 +1,5 @@
 <script>
-  import { page } from '$app/stores'
+  import Explain from '$lib/components/Explain.svelte'
   import GameExtras from '$lib/components/GameExtras.svelte'
   import { indexForDay } from '$lib/utils/daily.js'
   import { isMatch } from '$lib/utils/match.js'
@@ -125,12 +125,7 @@
     {/if}
 
     {#if gameOver}
-      {#if $page.data.extras?.explain}
-        <div class="card p-4 mt-4">
-          <h2 class="text-lg font-semibold text-white">{puzzle.answer}</h2>
-          <p class="text-slate-300 text-sm leading-relaxed mt-1">{$page.data.extras.explain}</p>
-        </div>
-      {/if}
+      <Explain title={puzzle.answer} />
       <ResultBar gameId={GAME_ID} past={play.past} {won} answer={puzzle.answer} shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
     {/if}
 

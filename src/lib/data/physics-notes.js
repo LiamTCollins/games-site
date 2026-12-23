@@ -118,4 +118,3 @@ export const physicsGroups = [
 ]
 
 export const physicsNotes = Object.assign({}, ...physicsGroups.map(g => g.notes))
-export const physicsSlug = name => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-')

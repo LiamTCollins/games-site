@@ -7,7 +7,7 @@
   export let id
 
   // Filled in by src/routes/+layout.server.js
-  $: ({ guide, archiveName, yesterday, related } = $page.data.extras ?? { guide: null, yesterday: null, related: [] })
+  $: ({ guide, archiveName, yesterday, related, reference } = $page.data.extras ?? { guide: null, yesterday: null, related: [], reference: null })
 </script>
 
 <section class="extras max-w-lg mx-auto mt-14">
@@ -36,8 +36,8 @@
       <p class="extras-p">
         <a class="extras-link" href="/how-to-play/{id}">Read the full {guide.name} guide and strategy tips →</a>
       </p>
-      {#if id === 'physicsle'}
-        <p class="extras-p"><a class="extras-link" href="/physics">Browse every phenomenon explained in plain language →</a></p>
+      {#if reference}
+        <p class="extras-p"><a class="extras-link" href={reference.href}>{reference.title} →</a></p>
       {/if}
       {#each related as a}
         <p class="extras-p"><a class="extras-link" href="/articles/{a.slug}">Article: {a.title} →</a></p>

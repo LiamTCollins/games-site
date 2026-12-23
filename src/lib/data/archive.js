@@ -10,6 +10,8 @@ import { cities as stateCities } from './statele.js'
 import { elements } from './elemently.js'
 import { capitals } from './capitdle.js'
 import { physicsNotes } from './physics-notes.js'
+import { sportNotes } from './sport-notes.js'
+import { languageNotes } from './language-notes.js'
 import { haversineKm, getDailyPair } from './distantle.js'
 
 const EPOCH = Date.UTC(2025, 0, 1)
@@ -39,7 +41,7 @@ export const archiveGames = {
   },
   sportle: {
     name: 'Sportle', route: '/sportle', noun: 'sport',
-    entry: day => { const p = pick(sports, day, 'sportle'); return { title: p.answer, details: p.clues } }
+    entry: day => { const p = pick(sports, day, 'sportle'); return { title: p.answer, details: p.clues, explain: sportNotes[p.answer] } }
   },
   physicsle: {
     name: 'Physicsle', route: '/physicsle', noun: 'physics phenomenon',
@@ -58,7 +60,7 @@ export const archiveGames = {
   },
   languagle: {
     name: 'Languagle', route: '/languagle', noun: 'language',
-    entry: day => { const p = pick(languages, day, 'languagle'); return { title: p.answer, snippet: p.snippet, details: p.clues } }
+    entry: day => { const p = pick(languages, day, 'languagle'); return { title: p.answer, snippet: p.snippet, details: p.clues, explain: languageNotes[p.answer] } }
   },
   statele: {
     name: 'Statele', route: '/statele', noun: 'US state',

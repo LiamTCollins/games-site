@@ -3,8 +3,9 @@
 - Pushing to `main` deploys to production. Work on a branch and open a PR.
 - Never reorder, remove, or insert puzzles in `src/lib/data/*`. Only append, and
   follow `src/lib/utils/daily.js`, so past days keep their answers.
-- A new Physicsle answer also needs an explanation in `src/lib/data/physics-notes.js`,
-  under exactly the same name. It feeds `/physics`, the archive, and the game page.
+- A new Physicsle, Sportle, or Languagle answer also needs an explanation in `physics-notes.js`,
+  `sport-notes.js`, or `language-notes.js` in `src/lib/data`, under exactly the same name. They feed
+  `/physics`, `/sports`, `/languages`, the archive, and the end of each game.
 - Articles live in `src/lib/data/articles.js` and `articles-more.js` (sections can
   have a `table`). The sitemap, homepage, and article index pick them up on their own.
 - Past puzzles are played at `/<game>?puzzle=<number>`. Game pages get the day, number, and save slot from

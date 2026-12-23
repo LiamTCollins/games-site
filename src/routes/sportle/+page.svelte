@@ -1,4 +1,5 @@
 <script>
+  import Explain from '$lib/components/Explain.svelte'
   import GameExtras from '$lib/components/GameExtras.svelte'
   import { indexForDay } from '$lib/utils/daily.js'
   import { getPlay } from '$lib/utils/play.js'
@@ -158,6 +159,7 @@
     {/if}
 
     {#if gameOver}
+      <Explain title={puzzle.answer} />
       <ResultBar gameId={GAME_ID} past={play.past} {won} answer={puzzle.answer} shareText={getShareText()} color={COLOR} onShowModal={() => showModal = true} />
     {/if}
 
