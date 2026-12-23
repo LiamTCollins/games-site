@@ -1,8 +1,10 @@
 <script>
   import GameExtras from '$lib/components/GameExtras.svelte'
-  import { getDailyIndex, getDailyNumber, getTodayKey } from '$lib/utils/daily.js'
+  import { indexForDay } from '$lib/utils/daily.js'
+  import { getPlay } from '$lib/utils/play.js'
   import { loadGameState, saveGameState, loadStreak, updateStreak } from '$lib/utils/storage.js'
   import { people } from '$lib/data/whodunit.js'
+  import PlayInfo from '$lib/components/PlayInfo.svelte'
   import ResultModal from '$lib/components/ResultModal.svelte'
   import ResultBar from '$lib/components/ResultBar.svelte'
   import AutocompleteInput from '$lib/components/AutocompleteInput.svelte'
@@ -11,9 +13,9 @@
 
   const GAME_ID = 'whodunit'
   const COLOR = '#285b7a'
-  const todayKey = getTodayKey()
-  const gameNumber = getDailyNumber()
-  const puzzle = people[getDailyIndex(people.length, 'whodunit')]
+  const play = getPlay(GAME_ID)
+  const gameNumber = play.number
+  const puzzle = people[indexForDay(play.day, people.length, 'whodunit')]
   const MAX_CLUES = puzzle.clues.length
 
   let guesses = []
@@ -23,11 +25,11 @@
   let showModal = false
   let streak = loadStreak(GAME_ID)
 
-  const saved = loadGameState(GAME_ID)
-  if (saved?.date === todayKey) {
+  const saved = loadGameState(play.store)
+  if (saved?.date === play.key) {
     guesses = saved.guesses
     cluesRevealed = saved.cluesRevealed
-    gameOver = true
+    gameOver = saved.done !== false
     won = saved.won
   }
 
@@ -43,16 +45,17 @@
       gameOver = true
       won = true
       showModal = true
-      streak = updateStreak(GAME_ID, true)
-      saveGameState(GAME_ID, { date: todayKey, guesses, cluesRevealed, won: true })
+      streak = updateStreak(GAME_ID, true, play)
+      saveGameState(play.store, { date: play.key, guesses, cluesRevealed, won: true })
     } else if (cluesRevealed < MAX_CLUES) {
       cluesRevealed++
+      saveGameState(play.store, { date: play.key, guesses, cluesRevealed, won: false, done: false })
     } else {
       gameOver = true
       won = false
       showModal = true
-      streak = updateStreak(GAME_ID, false)
-      saveGameState(GAME_ID, { date: todayKey, guesses, cluesRevealed, won: false })
+      streak = updateStreak(GAME_ID, false, play)
+      saveGameState(play.store, { date: play.key, guesses, cluesRevealed, won: false })
     }
   }
 
@@ -81,10 +84,12 @@
     <div class="page-header justify-between">
       <a href="/" class="back-btn">← Hub</a>
       <div class="flex items-center gap-3">
-        {#if streak.current > 0}<span class="text-xs text-accent">Streak: {streak.current}</span>{/if}
+        {#if streak.current > 0 && !play.past}<span class="text-xs text-accent">Streak: {streak.current}</span>{/if}
         <span class="text-xs text-slate-500">Day #{gameNumber}</span>
       </div>
     </div>
+
+    <PlayInfo {play} route="/whodunit" />
 
     <div class="text-center mb-6">
       <h1 class="text-2xl font-bold text-white mb-1">Whodunit</h1>
@@ -127,7 +132,7 @@
     {/if}
 
     {#if gameOver}
-      <ResultBar {won} answer={puzzle.answer} shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
+      <ResultBar gameId={GAME_ID} past={play.past} {won} answer={puzzle.answer} shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
     {/if}
 
   </div>
@@ -136,6 +141,7 @@
 
 {#if showModal}
   <ResultModal
+    past={play.past}
     {won}
     answer={puzzle.answer}
     shareText={getShareText()}

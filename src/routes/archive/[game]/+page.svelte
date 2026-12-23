@@ -1,5 +1,20 @@
 <script>
+  import { onMount } from 'svelte'
+  import { loadGameState, isFinished } from '$lib/utils/storage.js'
+  import { storeId } from '$lib/utils/play.js'
+
   export let data
+
+  // Which past puzzles are finished in this browser: number -> won
+  let done = {}
+  onMount(() => {
+    const d = {}
+    for (const p of data.puzzles) {
+      const s = loadGameState(storeId(data.id, p.number))
+      if (isFinished(s, 'past')) d[p.number] = s.won
+    }
+    done = d
+  })
   $: g = data.game
 </script>
 
@@ -19,8 +34,23 @@
     <h1 class="text-3xl font-bold text-white mb-2">{g.name} Archive</h1>
     <p class="text-slate-400 mb-2">{data.tagline}</p>
     <p class="text-slate-400 mb-8">
-      Missed a day? Here is every {g.name} answer from the last 30 days, newest first, with
-      the clues that led to it. Today's puzzle is never listed here, so
+      Missed a day? Pick any of the last 30 puzzles and play it now. The answers are further down the page.
+    </p>
+
+    <h2 class="text-xl font-semibold text-white mb-3">Play a past puzzle</h2>
+    <div class="days">
+      {#each data.puzzles as p}
+        <a href="{g.route}?puzzle={p.number}" class="card card-hover day">
+          <span>{p.date.replace(/, \d+$/, '')}</span>
+          <span class="mark">{#if p.number in done}{done[p.number] ? 'Solved' : 'Missed'}{:else}#{p.number}{/if}</span>
+        </a>
+      {/each}
+    </div>
+
+    <h2 class="text-xl font-semibold text-white mt-10 mb-2">Answers and clues</h2>
+    <p class="text-slate-400 mb-6">
+      Spoilers from here on. Every {g.name} answer from the last 30 days, newest first, with
+      the clues that led to it. Today's puzzle is never listed, so
       <a href={g.route} class="underline">play today's {g.name}</a> first.
     </p>
 
@@ -28,7 +58,7 @@
       {#each data.puzzles as p}
         <li class="card p-5">
           <p class="text-xs uppercase tracking-wider text-slate-500 mb-1">#{p.number} · {p.date}</p>
-          <h2 class="text-xl font-semibold text-white">{p.title}</h2>
+          <h3 class="text-xl font-semibold text-white">{p.title}</h3>
           {#if p.subtitle}<p class="text-slate-400 text-sm mt-0.5">{p.subtitle}</p>{/if}
           {#if p.snippet}<p class="text-slate-400 italic text-sm mt-2">"{p.snippet}"</p>{/if}
           {#if p.explain}<p class="text-slate-300 leading-relaxed mt-3">{p.explain}</p>{/if}
@@ -46,3 +76,9 @@
     </div>
   </div>
 </main>
+
+<style>
+  .days { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.5rem; }
+  .day { display: flex; flex-direction: column; padding: 0.6rem 0.8rem; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.92rem; }
+  .mark { font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+</style>

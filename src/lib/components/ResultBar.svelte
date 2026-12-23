@@ -1,5 +1,9 @@
 <script>
+  import WhatNext from './WhatNext.svelte'
+
   export let won
+  export let gameId
+  export let past = false
   export let answer
   export let shareText
   export let color = '#285b7a'
@@ -22,7 +26,7 @@
 <div class="card result-bar" style="border-top: 3px solid {won ? '#2f6b46' : '#9c3b28'}">
   <div class="rb-inner">
     <div>
-      <p class="rb-status" style="color: {won ? '#2f6b46' : '#9c3b28'}">{won ? 'Solved' : 'Better luck tomorrow'}</p>
+      <p class="rb-status" style="color: {won ? '#2f6b46' : '#9c3b28'}">{won ? 'Solved' : past ? 'Not this time' : 'Better luck tomorrow'}</p>
       {#if !won}
         <p class="rb-answer">Answer: <strong>{answer}</strong></p>
       {/if}
@@ -38,6 +42,8 @@
     </div>
   </div>
 </div>
+
+<WhatNext {gameId} {past} />
 
 <style>
   .result-bar { margin-top: 1rem; padding: 1rem; }

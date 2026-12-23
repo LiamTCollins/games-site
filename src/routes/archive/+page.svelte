@@ -18,7 +18,7 @@
 
     <h1 class="text-3xl font-bold text-white mb-2">Puzzle Archive</h1>
     <p class="text-slate-400 mb-8">
-      Yesterday's answer for every daily-le game, with a link to the last 30 days of each.
+      Yesterday's answer for every daily-le game, with the last 30 days of each to look up or play.
       The timing games, Reactionle and Blindtap, have no answers to look up, so they are not listed.
     </p>
 
