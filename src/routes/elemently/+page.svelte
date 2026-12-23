@@ -1,17 +1,19 @@
 <script>
   import GameExtras from '$lib/components/GameExtras.svelte'
-  import { getDailyIndex, getDailyNumber, getTodayKey } from '$lib/utils/daily.js'
+  import { indexForDay } from '$lib/utils/daily.js'
+  import { getPlay } from '$lib/utils/play.js'
   import { loadGameState, saveGameState, loadStreak, updateStreak } from '$lib/utils/storage.js'
   import { elements } from '$lib/data/elemently.js'
+  import PlayInfo from '$lib/components/PlayInfo.svelte'
   import ResultModal from '$lib/components/ResultModal.svelte'
   import ResultBar from '$lib/components/ResultBar.svelte'
 
   const GAME_ID = 'elemently'
   const COLOR = '#285b7a'
   const MAX_GUESSES = 5
-  const todayKey = getTodayKey()
-  const gameNumber = getDailyNumber()
-  const puzzle = elements[getDailyIndex(elements.length)]
+  const play = getPlay(GAME_ID)
+  const gameNumber = play.number
+  const puzzle = elements[indexForDay(play.day, elements.length)]
 
   let guesses = []   // [{value, diff}]
   let input = ''
@@ -22,10 +24,10 @@
   let hint1Shown = false  // period hint (after 2nd wrong)
   let hint2Shown = false  // group hint (after 3rd wrong)
 
-  const saved = loadGameState(GAME_ID)
-  if (saved?.date === todayKey) {
+  const saved = loadGameState(play.store)
+  if (saved?.date === play.key) {
     guesses = saved.guesses
-    gameOver = true
+    gameOver = saved.done !== false
     won = saved.won
     hint1Shown = guesses.length >= 2
     hint2Shown = guesses.length >= 3
@@ -42,8 +44,8 @@
       gameOver = true
       won = true
       showModal = true
-      streak = updateStreak(GAME_ID, true)
-      saveGameState(GAME_ID, { date: todayKey, guesses, won: true })
+      streak = updateStreak(GAME_ID, true, play)
+      saveGameState(play.store, { date: play.key, guesses, won: true })
     } else {
       hint1Shown = guesses.length >= 2
       hint2Shown = guesses.length >= 3
@@ -51,8 +53,10 @@
         gameOver = true
         won = false
         showModal = true
-        streak = updateStreak(GAME_ID, false)
-        saveGameState(GAME_ID, { date: todayKey, guesses, won: false })
+        streak = updateStreak(GAME_ID, false, play)
+        saveGameState(play.store, { date: play.key, guesses, won: false })
+      } else {
+        saveGameState(play.store, { date: play.key, guesses, won: false, done: false })
       }
     }
     input = ''
@@ -104,10 +108,12 @@
     <div class="page-header justify-between">
       <a href="/" class="back-btn">← Hub</a>
       <div class="flex items-center gap-3">
-        {#if streak.current > 0}<span class="text-xs text-accent">Streak: {streak.current}</span>{/if}
+        {#if streak.current > 0 && !play.past}<span class="text-xs text-accent">Streak: {streak.current}</span>{/if}
         <span class="text-xs text-slate-500">Day #{gameNumber}</span>
       </div>
     </div>
+
+    <PlayInfo {play} route="/elemently" />
 
     <div class="text-center mb-6">
       <h1 class="text-2xl font-bold text-white mb-1">Elemently</h1>
@@ -170,7 +176,7 @@
     {/if}
 
     {#if gameOver}
-      <ResultBar {won} answer="#{puzzle.number}: {puzzle.name}" shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
+      <ResultBar gameId={GAME_ID} past={play.past} {won} answer="#{puzzle.number}: {puzzle.name}" shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
     {/if}
 
   </div>
@@ -179,6 +185,7 @@
 
 {#if showModal}
   <ResultModal
+    past={play.past}
     {won}
     answer="#{puzzle.number}: {puzzle.name}"
     shareText={getShareText()}

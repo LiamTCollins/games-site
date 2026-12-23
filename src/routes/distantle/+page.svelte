@@ -1,8 +1,9 @@
 <script>
   import GameExtras from '$lib/components/GameExtras.svelte'
-  import { getDailyNumber, getTodayKey } from '$lib/utils/daily.js'
+  import { getPlay } from '$lib/utils/play.js'
   import { loadGameState, saveGameState, loadStreak, updateStreak } from '$lib/utils/storage.js'
   import { cities, haversineKm, getDailyPair } from '$lib/data/distantle.js'
+  import PlayInfo from '$lib/components/PlayInfo.svelte'
   import ResultModal from '$lib/components/ResultModal.svelte'
   import ResultBar from '$lib/components/ResultBar.svelte'
 
@@ -10,8 +11,8 @@
   const COLOR = '#285b7a'
   const MAX_GUESSES = 5
   const TOLERANCE_PCT = 5  // within 5% = win
-  const todayKey = getTodayKey()
-  const gameNumber = getDailyNumber()
+  const play = getPlay(GAME_ID)
+  const gameNumber = play.number
 
   // Pull deterministic pair for today
   const [cityA, cityB] = getDailyPair(gameNumber - 1)
@@ -24,10 +25,10 @@
   let showModal = false
   let streak = loadStreak(GAME_ID)
 
-  const saved = loadGameState(GAME_ID)
-  if (saved?.date === todayKey) {
+  const saved = loadGameState(play.store)
+  if (saved?.date === play.key) {
     guesses = saved.guesses
-    gameOver = true
+    gameOver = saved.done !== false
     won = saved.won
   }
 
@@ -41,12 +42,14 @@
 
     if (pct <= TOLERANCE_PCT) {
       gameOver = true; won = true; showModal = true
-      streak = updateStreak(GAME_ID, true)
-      saveGameState(GAME_ID, { date: todayKey, guesses, won: true })
+      streak = updateStreak(GAME_ID, true, play)
+      saveGameState(play.store, { date: play.key, guesses, won: true })
     } else if (guesses.length >= MAX_GUESSES) {
       gameOver = true; won = false; showModal = true
-      streak = updateStreak(GAME_ID, false)
-      saveGameState(GAME_ID, { date: todayKey, guesses, won: false })
+      streak = updateStreak(GAME_ID, false, play)
+      saveGameState(play.store, { date: play.key, guesses, won: false })
+    } else {
+      saveGameState(play.store, { date: play.key, guesses, won: false, done: false })
     }
     input = ''
   }
@@ -99,10 +102,12 @@
     <div class="page-header justify-between">
       <a href="/" class="back-btn">← Hub</a>
       <div class="flex items-center gap-3">
-        {#if streak.current > 0}<span class="text-xs text-accent">Streak: {streak.current}</span>{/if}
+        {#if streak.current > 0 && !play.past}<span class="text-xs text-accent">Streak: {streak.current}</span>{/if}
         <span class="text-xs text-slate-500">Day #{gameNumber}</span>
       </div>
     </div>
+
+    <PlayInfo {play} route="/distantle" />
 
     <div class="text-center mb-6">
       <h1 class="text-2xl font-bold text-white mb-1">Distantle</h1>
@@ -154,7 +159,7 @@
     {/if}
 
     {#if gameOver}
-      <ResultBar {won} answer="{actualKm.toLocaleString()} km" shareText={getShareText()} color={COLOR} onShowModal={() => showModal = true} />
+      <ResultBar gameId={GAME_ID} past={play.past} {won} answer="{actualKm.toLocaleString()} km" shareText={getShareText()} color={COLOR} onShowModal={() => showModal = true} />
     {/if}
 
   </div>
@@ -162,5 +167,5 @@
 </main>
 
 {#if showModal}
-  <ResultModal {won} answer="{actualKm.toLocaleString()} km ({cityA.name} ⟷ {cityB.name})" shareText={getShareText()} color={COLOR} onClose={() => showModal = false} />
+  <ResultModal past={play.past} {won} answer="{actualKm.toLocaleString()} km ({cityA.name} ⟷ {cityB.name})" shareText={getShareText()} color={COLOR} onClose={() => showModal = false} />
 {/if}

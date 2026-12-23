@@ -7,6 +7,8 @@
   under exactly the same name. It feeds `/physics`, the archive, and the game page.
 - Articles live in `src/lib/data/articles.js` and `articles-more.js` (sections can
   have a `table`). The sitemap, homepage, and article index pick them up on their own.
+- Past puzzles are played at `/<game>?puzzle=<number>`. Game pages get the day, number, and save slot from
+  `getPlay()` in `src/lib/utils/play.js`. Save progress after every guess with `done: false`.
 - The text under each game comes from `src/routes/+layout.server.js`. Do not import
   `archive.js`, `guides.js`, or `articles.js` in components: it adds hundreds of KB.
 - The figures in the Elemently and Distantle strategy articles depend on those games'

@@ -1,5 +1,6 @@
 <script>
   export let won
+  export let past = false
   export let answer
   export let shareText
   export let color = '#285b7a'
@@ -20,7 +21,7 @@
   <div class="card sheet" class:won>
     <div class="sheet-head">
       <p class="kicker" style="color: {won ? '#2f6b46' : '#9c3b28'}">{won ? 'Solved' : 'Not quite'}</p>
-      <h2 class="sheet-title">{won ? 'Nice work' : 'Better luck tomorrow'}</h2>
+      <h2 class="sheet-title">{won ? 'Nice work' : past ? 'Not this time' : 'Better luck tomorrow'}</h2>
       {#if !won}
         <p class="sheet-answer">The answer was <strong>{answer}</strong></p>
       {/if}

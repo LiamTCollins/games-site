@@ -1,28 +1,22 @@
 <script>
   import GameExtras from '$lib/components/GameExtras.svelte'
-  import { getDailyIndex, getDailyNumber, getTodayKey } from '$lib/utils/daily.js'
+  import { indexForDay } from '$lib/utils/daily.js'
+  import { getPlay } from '$lib/utils/play.js'
   import { loadGameState, saveGameState, loadStreak, updateStreak } from '$lib/utils/storage.js'
   import { sports } from '$lib/data/sportle.js'
+  import PlayInfo from '$lib/components/PlayInfo.svelte'
   import ResultModal from '$lib/components/ResultModal.svelte'
   import ResultBar from '$lib/components/ResultBar.svelte'
 
   const GAME_ID = 'sportle'
   const COLOR = '#285b7a'
-  const todayKey = getTodayKey()
-  const gameNumber = getDailyNumber()
-  const puzzle = sports[getDailyIndex(sports.length, 'sportle')]
+  const play = getPlay(GAME_ID)
+  const gameNumber = play.number
+  const puzzle = sports[indexForDay(play.day, sports.length, 'sportle')]
   const MAX_CLUES = puzzle.clues.length
 
-  // Build the guess bank: all sport names, shuffled, excluding today's answer last
-  function shuffle(arr) {
-    const a = [...arr]
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]]
-    }
-    return a
-  }
-  const allSports = shuffle(sports.map(s => s.answer))
+  // Guess bank, in alphabetical order so a sport is easy to find
+  const allSports = [...new Set(sports.map(s => s.answer))].sort((a, b) => a.localeCompare(b, 'en'))
 
   let cluesRevealed = 1
   let selected = null       // currently highlighted tile
@@ -31,16 +25,18 @@
   let showModal = false
   let streak = loadStreak(GAME_ID)
 
-  const saved = loadGameState(GAME_ID)
-  if (saved?.date === todayKey) {
+  const saved = loadGameState(play.store)
+  if (saved?.date === play.key) {
     cluesRevealed = saved.cluesRevealed
     selected = saved.selected
-    gameOver = true
+    gameOver = saved.done !== false
     won = saved.won
   }
 
   function revealNextClue() {
-    if (cluesRevealed < MAX_CLUES) cluesRevealed++
+    if (cluesRevealed >= MAX_CLUES) return
+    cluesRevealed++
+    saveGameState(play.store, { date: play.key, cluesRevealed, selected: null, won: false, done: false })
   }
 
   function selectSport(name) {
@@ -54,8 +50,8 @@
     won = selected === puzzle.answer
     gameOver = true
     showModal = true
-    streak = updateStreak(GAME_ID, won)
-    saveGameState(GAME_ID, { date: todayKey, cluesRevealed, selected, won })
+    streak = updateStreak(GAME_ID, won, play)
+    saveGameState(play.store, { date: play.key, cluesRevealed, selected, won })
   }
 
   function getEmojiGrid() {
@@ -80,10 +76,12 @@
     <div class="page-header justify-between">
       <a href="/" class="back-btn">← Hub</a>
       <div class="flex items-center gap-3">
-        {#if streak.current > 0}<span class="text-xs text-accent">Streak: {streak.current}</span>{/if}
+        {#if streak.current > 0 && !play.past}<span class="text-xs text-accent">Streak: {streak.current}</span>{/if}
         <span class="text-xs text-slate-500">Day #{gameNumber}</span>
       </div>
     </div>
+
+    <PlayInfo {play} route="/sportle" />
 
     <div class="text-center mb-6">
       <h1 class="text-2xl font-bold text-white mb-1">Sportle</h1>
@@ -160,7 +158,7 @@
     {/if}
 
     {#if gameOver}
-      <ResultBar {won} answer={puzzle.answer} shareText={getShareText()} color={COLOR} onShowModal={() => showModal = true} />
+      <ResultBar gameId={GAME_ID} past={play.past} {won} answer={puzzle.answer} shareText={getShareText()} color={COLOR} onShowModal={() => showModal = true} />
     {/if}
 
   </div>
@@ -169,6 +167,7 @@
 
 {#if showModal}
   <ResultModal
+    past={play.past}
     {won}
     answer={puzzle.answer}
     shareText={getShareText()}

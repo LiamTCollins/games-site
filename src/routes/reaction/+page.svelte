@@ -132,7 +132,7 @@
     {/if}
 
     {#if phase === 'done'}
-      <ResultBar won={score < 500} answer="5.000s" shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
+      <ResultBar gameId={GAME_ID} won={score < 500} answer="5.000s" shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
     {/if}
 
   </div>

@@ -1,17 +1,19 @@
 <script>
   import GameExtras from '$lib/components/GameExtras.svelte'
-  import { getDailyIndex, getDailyNumber, getTodayKey } from '$lib/utils/daily.js'
+  import { indexForDay } from '$lib/utils/daily.js'
+  import { getPlay } from '$lib/utils/play.js'
   import { loadGameState, saveGameState, loadStreak, updateStreak } from '$lib/utils/storage.js'
   import { events } from '$lib/data/datele.js'
+  import PlayInfo from '$lib/components/PlayInfo.svelte'
   import ResultModal from '$lib/components/ResultModal.svelte'
   import ResultBar from '$lib/components/ResultBar.svelte'
 
   const GAME_ID = 'datele'
   const COLOR = '#285b7a'
   const MAX_GUESSES = 6
-  const todayKey = getTodayKey()
-  const gameNumber = getDailyNumber()
-  const puzzle = events[getDailyIndex(events.length, 'datele')]
+  const play = getPlay(GAME_ID)
+  const gameNumber = play.number
+  const puzzle = events[indexForDay(play.day, events.length, 'datele')]
 
   const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 
@@ -37,10 +39,10 @@
     return n + (s[(v - 20) % 10] || s[v] || s[0])
   }
 
-  const saved = loadGameState(GAME_ID)
-  if (saved?.date === todayKey) {
+  const saved = loadGameState(play.store)
+  if (saved?.date === play.key) {
     guesses = saved.guesses
-    gameOver = true
+    gameOver = saved.done !== false
     won = saved.won
     bonusWon = saved.bonusWon ?? null
     bonusActive = won && !puzzle.dayUnknown
@@ -61,14 +63,16 @@
       // Some events have no recorded exact day, so they skip the bonus round.
       bonusActive = !puzzle.dayUnknown
       if (puzzle.dayUnknown) showModal = true
-      streak = updateStreak(GAME_ID, true)
-      saveGameState(GAME_ID, { date: todayKey, guesses, won: true, bonusWon: null })
+      streak = updateStreak(GAME_ID, true, play)
+      saveGameState(play.store, { date: play.key, guesses, won: true, bonusWon: null })
     } else if (guesses.length >= MAX_GUESSES) {
       gameOver = true
       won = false
       showModal = true
-      streak = updateStreak(GAME_ID, false)
-      saveGameState(GAME_ID, { date: todayKey, guesses, won: false, bonusWon: null })
+      streak = updateStreak(GAME_ID, false, play)
+      saveGameState(play.store, { date: play.key, guesses, won: false, bonusWon: null })
+    } else {
+      saveGameState(play.store, { date: play.key, guesses, won: false, done: false })
     }
 
     month = ''
@@ -93,7 +97,7 @@
     const d = parseInt(dayGuess)
     if (!d || d < 1 || d > 31) return
     bonusWon = d === puzzle.day
-    saveGameState(GAME_ID, { date: todayKey, guesses, won: true, bonusWon })
+    saveGameState(play.store, { date: play.key, guesses, won: true, bonusWon })
     showModal = true
   }
 
@@ -131,10 +135,12 @@
     <div class="page-header justify-between">
       <a href="/" class="back-btn">← Hub</a>
       <div class="flex items-center gap-3">
-        {#if streak.current > 0}<span class="text-xs text-accent">Streak: {streak.current}</span>{/if}
+        {#if streak.current > 0 && !play.past}<span class="text-xs text-accent">Streak: {streak.current}</span>{/if}
         <span class="text-xs text-slate-500">Day #{gameNumber}</span>
       </div>
     </div>
+
+    <PlayInfo {play} route="/datele" />
 
     <div class="text-center mb-6">
       <h1 class="text-2xl font-bold text-white mb-1">Datele</h1>
@@ -222,12 +228,12 @@
 
     {#if won && puzzle.dayUnknown}
       <div class="card mt-4 p-5" style="border-color:var(--rule)">
-        <p class="text-slate-300 text-sm">No exact day is recorded for this event, so there is no bonus round today.</p>
+        <p class="text-slate-300 text-sm">No exact day is recorded for this event, so there is no bonus round.</p>
       </div>
     {/if}
 
     {#if gameOver}
-      <ResultBar {won} answer={dateLabel} shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
+      <ResultBar gameId={GAME_ID} past={play.past} {won} answer={dateLabel} shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
     {/if}
 
   </div>
@@ -236,6 +242,7 @@
 
 {#if showModal}
   <ResultModal
+    past={play.past}
     {won}
     answer={dateLabel}
     shareText={getShareText()}

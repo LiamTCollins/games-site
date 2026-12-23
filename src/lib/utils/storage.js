@@ -1,42 +1,51 @@
-export function loadGameState(gameId) {
+import { getDailyNumber } from './daily.js'
+
+const DAY_MS = 86400000
+const EPOCH = Date.UTC(2025, 0, 1)
+
+function read(key) {
   try {
-    const raw = localStorage.getItem(`dailyle_${gameId}`)
-    return raw ? JSON.parse(raw) : null
+    return JSON.parse(localStorage.getItem(key))
   } catch {
     return null
   }
 }
 
-export function saveGameState(gameId, state) {
+function write(key, value) {
   try {
-    localStorage.setItem(`dailyle_${gameId}`, JSON.stringify(state))
+    localStorage.setItem(key, JSON.stringify(value))
   } catch {}
 }
 
-export function loadStreak(gameId) {
-  try {
-    const raw = localStorage.getItem(`dailyle_streak_${gameId}`)
-    return raw ? JSON.parse(raw) : { current: 0, best: 0 }
-  } catch {
-    return { current: 0, best: 0 }
+export const loadGameState = id => read(`dailyle_${id}`)
+
+export const saveGameState = (id, state) => write(`dailyle_${id}`, state)
+
+// A saved game is finished unless it says `done: false`. Saves from before
+// December 2026 were only written at the end and have no `done` field.
+export const isFinished = (state, key) => state?.date === key && state.done !== false
+
+// Streak = days in a row won. `last` is the day (since Jan 1, 2025) of the last finished game.
+export function loadStreak(gameId, day = getDailyNumber() - 1) {
+  const s = { current: 0, best: 0, ...read(`dailyle_streak_${gameId}`) }
+  if (s.last === undefined && s.current > 0) {
+    // Older streaks did not record the day, so take it from the last saved game.
+    const m = /^(\d+)-(\d+)-(\d+)$/.exec(loadGameState(gameId)?.date ?? '')
+    if (m) {
+      s.last = Math.round((Date.UTC(+m[1], m[2] - 1, +m[3]) - EPOCH) / DAY_MS)
+      write(`dailyle_streak_${gameId}`, s)
+    }
   }
+  if (s.last !== undefined && s.last < day - 1) s.current = 0
+  return s
 }
 
-export function updateStreak(gameId, won) {
-  const streak = loadStreak(gameId)
-  if (won) {
-    streak.current++
-    streak.best = Math.max(streak.best, streak.current)
-  } else {
-    streak.current = 0
-  }
-  try {
-    localStorage.setItem(`dailyle_streak_${gameId}`, JSON.stringify(streak))
-  } catch {}
-  return streak
-}
-
-export function hasPlayedToday(gameId, todayKey) {
-  const state = loadGameState(gameId)
-  return state?.date === todayKey
+export function updateStreak(gameId, won, play) {
+  const s = loadStreak(gameId, play.day)
+  if (play.past || s.last === play.day) return s
+  s.current = won ? s.current + 1 : 0
+  s.best = Math.max(s.best, s.current)
+  s.last = play.day
+  write(`dailyle_streak_${gameId}`, s)
+  return s
 }
