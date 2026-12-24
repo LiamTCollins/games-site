@@ -17,9 +17,14 @@
       <p>This Privacy Policy explains how daily-le.com ("we", "us", or "the site") handles information when you visit the site and play its games.</p>
 
       <h2 class="text-lg font-semibold text-white pt-3">Information we collect</h2>
-      <p>You do not need an account to play, and we never ask for your name, email address, or any other personal details.</p>
+      <p>You do not need an account to play, and we never ask for your real name, email address, or any other contact details.</p>
       <p>Your game progress, results, and streaks are stored locally in your own browser using local storage. You can erase it at any time by clearing this site's data in your browser settings.</p>
       <p>When you finish a daily puzzle, the site sends us one anonymous result: which game it was, the puzzle number, and how many guesses you used (or how close you were, in the timing games). We add it to a running count so that we can show how players did overall. The result is not linked to you: we do not store a name, an identifier, an IP address, or a time with it. Because of that, we cannot look up or delete a single player's result.</p>
+
+      <h2 class="text-lg font-semibold text-white pt-3">Friend groups</h2>
+      <p>Groups are optional. If you start or join one, we store the group's name, the nickname you pick, when you joined, and your results in the daily games: the game, the puzzle number, and how many guesses you used or how close you were. Anyone who has the group's link can see its name, the nicknames, and those results, so please do not use your full name.</p>
+      <p>Your browser keeps a random private key that proves which nickname is yours. We store only a scrambled (hashed) form of it. We do not store your IP address or any contact details with a group.</p>
+      <p>Results in groups are kept for about 30 days. When you leave a group, your nickname is deleted from it, and when you are in no group, your results are deleted too. You can leave from the group's page. If you cleared your browser and can no longer do that, ask the person who started the group to remove you, or email us with the group's link.</p>
 
       <h2 class="text-lg font-semibold text-white pt-3">Advertising and cookies</h2>
       <p>We use Google AdSense to show ads. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.</p>
@@ -33,7 +38,7 @@
       <p>We use Cloudflare Web Analytics to understand aggregate traffic, such as how many people visit each game. It does not use cookies and does not track you across other websites.</p>
 
       <h2 class="text-lg font-semibold text-white pt-3">Your rights</h2>
-      <p>Depending on where you live, you may have the right to access, correct, or delete personal data, and to object to or restrict certain processing. Because we do not hold personal data about players ourselves, most requests are best handled through the advertising choices above. You can still contact us with any privacy question.</p>
+      <p>Depending on where you live, you may have the right to access, correct, or delete personal data, and to object to or restrict certain processing. Outside of friend groups, we do not hold personal data about players ourselves, so most other requests are best handled through the advertising choices above. You can still contact us with any privacy question.</p>
 
       <h2 class="text-lg font-semibold text-white pt-3">Children's privacy</h2>
       <p>The site is intended for a general audience. It is not directed at children under 13, and we do not knowingly collect personal information from children.</p>
