@@ -1,14 +1,13 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   export let data
   $: a = data.article
   $: published = new Date(a.published + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
 </script>
 
-<svelte:head>
-  <title>{a.title} | daily-le.com</title>
-  <meta name="description" content={a.description} />
-  <link rel="canonical" href={`https://daily-le.com/articles/${data.slug}`} />
-</svelte:head>
+<Seo path="/articles/{data.slug}" title="{a.title} | daily-le.com" description={a.description} type="article" image={a.game.route.slice(1)}
+  crumbs={[['Articles', '/articles'], [a.title, `/articles/${data.slug}`]]}
+  ld={{ '@type': 'Article', headline: a.title, description: a.description, datePublished: a.published, image: `https://daily-le.com/og/${a.game.route.slice(1)}.png`, mainEntityOfPage: `https://daily-le.com/articles/${data.slug}`, author: { '@type': 'Person', name: 'Liam Collins' }, publisher: { '@type': 'Organization', name: 'daily-le', url: 'https://daily-le.com/' } }} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-2xl mx-auto">

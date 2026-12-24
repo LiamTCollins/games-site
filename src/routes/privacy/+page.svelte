@@ -1,8 +1,8 @@
-<svelte:head>
-  <title>Privacy Policy | daily-le.com</title>
-  <meta name="description" content="How daily-le.com handles your data, cookies, and advertising, including Google AdSense and consent choices." />
-  <link rel="canonical" href="https://daily-le.com/privacy" />
-</svelte:head>
+<script>
+  import Seo from '$lib/components/Seo.svelte'
+</script>
+
+<Seo path="/privacy" title="Privacy Policy | daily-le.com" description="How daily-le.com handles your data, cookies, and advertising, including Google AdSense and consent choices." crumbs={[['Privacy', '/privacy']]} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-2xl mx-auto">

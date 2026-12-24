@@ -1,4 +1,5 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   // A reference page: groups of short entries with a topic menu on top.
   export let groups
   export let title
@@ -10,11 +11,7 @@
   const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-')
 </script>
 
-<svelte:head>
-  <title>{metaTitle} | daily-le.com</title>
-  <meta name="description" content={description} />
-  <link rel="canonical" href="https://daily-le.com{path}" />
-</svelte:head>
+<Seo {path} title="{metaTitle} | daily-le.com" {description} image={game.route.slice(1)} crumbs={[['Articles', '/articles'], [title, path]]} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-2xl mx-auto">

@@ -1,4 +1,5 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   import GameExtras from '$lib/components/GameExtras.svelte'
   import { indexForDay } from '$lib/utils/daily.js'
   import { getPlay } from '$lib/utils/play.js'
@@ -105,14 +106,10 @@
     showModal = true
   }
 
-  function getShareText() {
-    const rows = guesses.map(g => {
-      const t = g.feedback.type
-      const em = t === 'correct' ? '🟨' : t === 'close' ? '🟧' : t === 'warm' ? '🟥' : '⬛'
-      return `${em} ${MONTHS[g.month - 1]} ${g.year}`
-    }).join('\n')
-    const bonus = bonusWon === true ? '\n🎯 Bonus day correct!' : bonusWon === false ? '\n❌ Bonus day wrong' : ''
-    return `Datele #${gameNumber} ${won ? guesses.length : 'X'}/${MAX_GUESSES}${bonus}\n${rows}\ndaily-le.com/datele`
+  // One square per guess. The guessed dates stay out of it, so that nobody is spoiled.
+  function getShare() {
+    const row = guesses.map(g => ({ correct: '🟩', close: '🟨', warm: '🟧' })[g.feedback.type] ?? '⬛').join('')
+    return { head: `Datele #${gameNumber} ${won ? guesses.length : 'X'}/${MAX_GUESSES}`, grid: row + (bonusWon ? ' 🎯' : ''), score: won ? guesses.length : MISS }
   }
 
   function feedbackClass(type) {
@@ -127,11 +124,8 @@
   }
 </script>
 
-<svelte:head>
-  <title>Guess the Date in History: Daily History Game | Datele</title>
-  <meta name="description" content="Datele is a free daily history game. Guess the month and year of a famous historical event, then the exact day for a bonus point." />
-  <link rel="canonical" href="https://daily-le.com/datele" />
-</svelte:head>
+<Seo path="/datele" title="Datele: Guess the Date in History, a Daily History Game" description="Datele is a free daily history game. Guess the month and year of a famous historical event, then the exact day for a bonus point." image="datele" crumbs={[['Datele', '/datele']]}
+  ld={{ '@type': 'VideoGame', name: 'Datele', url: 'https://daily-le.com/datele', genre: 'History', gamePlatform: 'Web browser', playMode: 'SinglePlayer', inLanguage: 'en', isAccessibleForFree: true, image: 'https://daily-le.com/og/datele.png' }} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-lg mx-auto">
@@ -144,7 +138,7 @@
       </div>
     </div>
 
-    <PlayInfo {play} route="/datele" />
+    <PlayInfo {play} gameId={GAME_ID} route="/datele" />
     <div class="mb-5"><Scene id={GAME_ID} p={gameOver ? 1 : guesses.length / (MAX_GUESSES)} state={gameOver ? (won ? 'won' : 'lost') : ''} /></div>
 
     <div class="text-center mb-6">
@@ -238,7 +232,7 @@
     {/if}
 
     {#if gameOver}
-      <ResultBar gameId={GAME_ID} past={play.past} {won} answer={dateLabel} shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
+      <ResultBar gameId={GAME_ID} past={play.past} {won} answer={dateLabel} share={getShare()} {play} color="#285b7a" onShowModal={() => showModal = true} />
     {/if}
 
   </div>
@@ -254,7 +248,7 @@
     max={MAX_GUESSES}
     unit="Guesses used"
     answer={dateLabel}
-    shareText={getShareText()}
+    share={getShare()}
     onClose={() => showModal = false}
   />
 {/if}

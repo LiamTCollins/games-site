@@ -1,12 +1,9 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   import { guideList } from '$lib/data/guides.js'
 </script>
 
-<svelte:head>
-  <title>How to Play: Game Guides | daily-le.com</title>
-  <meta name="description" content="How-to-play guides and strategy tips for every daily game on daily-le.com, including Whodunit, Sportle, Capitdle, Datele, and more." />
-  <link rel="canonical" href="https://daily-le.com/how-to-play" />
-</svelte:head>
+<Seo path="/how-to-play" title="How to Play: Game Guides | daily-le.com" description="How-to-play guides and strategy tips for every daily game on daily-le.com, including Whodunit, Sportle, Capitdle, Datele, and more." crumbs={[['How to play', '/how-to-play']]} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-2xl mx-auto">

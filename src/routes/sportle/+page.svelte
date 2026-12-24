@@ -1,4 +1,5 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   import Explain from '$lib/components/Explain.svelte'
   import GameExtras from '$lib/components/GameExtras.svelte'
   import { indexForDay } from '$lib/utils/daily.js'
@@ -17,12 +18,14 @@
   const gameNumber = play.number
   const puzzle = sports[indexForDay(play.day, sports.length, 'sportle')]
   const MAX_CLUES = puzzle.clues.length
+  const MAX_GUESSES = 3
 
   // Guess bank, in alphabetical order so a sport is easy to find
   const allSports = [...new Set(sports.map(s => s.answer))].sort((a, b) => a.localeCompare(b, 'en'))
 
   let cluesRevealed = 1
   let selected = null       // currently highlighted tile
+  let wrong = []            // wrong picks: { name, clue } with the clue on show at the time
   let gameOver = false
   let won = false
   let showModal = false
@@ -34,16 +37,22 @@
     selected = saved.selected
     gameOver = saved.done !== false
     won = saved.won
+    // Saves from when there was a single guess have no list.
+    wrong = saved.wrong ?? (gameOver && !won ? [{ name: saved.selected, clue: cluesRevealed }] : [])
   }
 
   function revealNextClue() {
     if (cluesRevealed >= MAX_CLUES) return
     cluesRevealed++
-    saveGameState(play.store, { date: play.key, cluesRevealed, selected: null, won: false, done: false })
+    saveProgress()
+  }
+
+  function saveProgress() {
+    saveGameState(play.store, { date: play.key, cluesRevealed, selected: null, wrong, won: false, done: false })
   }
 
   function selectSport(name) {
-    if (gameOver) return
+    if (gameOver || isWrong[name]) return
     selected = name
   }
 
@@ -51,27 +60,37 @@
     if (!selected || gameOver) return
 
     won = selected === puzzle.answer
+    if (!won) {
+      wrong = [...wrong, { name: selected, clue: cluesRevealed }]
+      if (wrong.length < MAX_GUESSES) {
+        // A wrong pick costs a clue.
+        selected = null
+        if (cluesRevealed < MAX_CLUES) cluesRevealed++
+        saveProgress()
+        return
+      }
+    }
     gameOver = true
     showModal = true
     streak = updateStreak(GAME_ID, won, play)
-    saveGameState(play.store, { date: play.key, cluesRevealed, selected, won })
+    saveGameState(play.store, { date: play.key, cluesRevealed, selected, wrong, won })
   }
+
+  $: isWrong = Object.fromEntries(wrong.map(w => [w.name, true]))
+  $: left = MAX_GUESSES - wrong.length
 
   function getEmojiGrid() {
     const used = cluesRevealed
-    return Array.from({ length: MAX_CLUES }, (_, i) => i < used ? '🟧' : '⬜').join('')
+    return Array.from({ length: MAX_CLUES }, (_, i) => i >= used ? '⬜' : won && i === used - 1 ? '🟩' : wrong.some(w => w.clue === i + 1) ? '🟥' : '🟧').join('')
   }
 
-  function getShareText() {
-    return `Sportle #${gameNumber} ${won ? '✓' : '✗'}: ${cluesRevealed}/${MAX_CLUES} clues\n${getEmojiGrid()}\ndaily-le.com/sportle`
+  function getShare() {
+    return { head: `Sportle #${gameNumber} ${won ? cluesRevealed : 'X'}/${MAX_CLUES} clues`, grid: getEmojiGrid(), score: won ? cluesRevealed : MISS }
   }
 </script>
 
-<svelte:head>
-  <title>Guess the Sport: Daily Sports Guessing Game | Sportle</title>
-  <meta name="description" content="Sportle is a free daily sports guessing game. Name the sport from its description, from soccer to kabaddi. A new sport every day." />
-  <link rel="canonical" href="https://daily-le.com/sportle" />
-</svelte:head>
+<Seo path="/sportle" title="Sportle: Guess the Sport, a Daily Sports Guessing Game" description="Sportle is a free daily sports guessing game. Name the sport from its description, from soccer to kabaddi. A new sport every day." image="sportle" crumbs={[['Sportle', '/sportle']]}
+  ld={{ '@type': 'VideoGame', name: 'Sportle', url: 'https://daily-le.com/sportle', genre: 'Sports', gamePlatform: 'Web browser', playMode: 'SinglePlayer', inLanguage: 'en', isAccessibleForFree: true, image: 'https://daily-le.com/og/sportle.png' }} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-lg mx-auto">
@@ -84,12 +103,12 @@
       </div>
     </div>
 
-    <PlayInfo {play} route="/sportle" />
+    <PlayInfo {play} gameId={GAME_ID} route="/sportle" />
     <div class="mb-5"><Scene id={GAME_ID} p={gameOver ? 1 : (cluesRevealed - 1) / (MAX_CLUES)} state={gameOver ? (won ? 'won' : 'lost') : ''} /></div>
 
     <div class="text-center mb-6">
       <h1 class="text-2xl font-bold text-white mb-1">Sportle</h1>
-      <p class="text-sm text-slate-400">Reveal clues, then pick the sport from the bank. <span class="text-accent font-semibold">One guess.</span></p>
+      <p class="text-sm text-slate-400">Reveal clues, then pick the sport from the bank. <span class="text-accent font-semibold">Three guesses.</span> A wrong one reveals the next clue.</p>
     </div>
 
     <!-- Clues -->
@@ -119,12 +138,17 @@
 
     <!-- Guess bank -->
     {#if !gameOver}
-      <p class="text-xs text-slate-500 mb-3 text-center">Select a sport from the bank, then confirm</p>
+      <p class="text-xs text-slate-500 mb-3 text-center" aria-live="polite">
+        {#if wrong.length}Not {wrong[wrong.length - 1].name}. {left} {left === 1 ? 'guess' : 'guesses'} left.{:else}Select a sport from the bank, then confirm{/if}
+      </p>
       <div class="flex flex-wrap gap-2 mb-4">
         {#each allSports as sport}
           <button
             class="px-3 py-1.5 rounded text-sm font-medium border transition-all"
-            style={selected === sport
+            disabled={isWrong[sport]}
+            style={isWrong[sport]
+              ? 'background:#f5e8e3; border-color:#e2c7bb; color:#9c3b28; text-decoration:line-through;'
+              : selected === sport
               ? `background:${COLOR}; border-color:${COLOR}; color:var(--paper);`
               : 'background:var(--paper-raised); border-color:var(--rule); color:var(--ink-soft);'}
             on:click={() => selectSport(sport)}
@@ -151,7 +175,7 @@
             class="px-3 py-1.5 rounded text-sm font-medium border"
             style={sport === puzzle.answer
               ? 'background:#e9f1ea; border-color:#c2d9c6; color:#2f6b46;'
-              : sport === selected && !won
+              : isWrong[sport]
               ? 'background:#f5e8e3; border-color:#e2c7bb; color:#9c3b28;'
               : 'background:transparent; border-color:var(--rule); color:var(--muted);'}
           >
@@ -163,7 +187,7 @@
 
     {#if gameOver}
       <Explain title={puzzle.answer} />
-      <ResultBar gameId={GAME_ID} past={play.past} {won} answer={puzzle.answer} shareText={getShareText()} color={COLOR} onShowModal={() => showModal = true} />
+      <ResultBar gameId={GAME_ID} past={play.past} {won} answer={puzzle.answer} share={getShare()} {play} color={COLOR} onShowModal={() => showModal = true} />
     {/if}
 
   </div>
@@ -179,7 +203,7 @@
     max={MAX_CLUES}
     unit="Clues seen"
     answer={puzzle.answer}
-    shareText={getShareText()}
+    share={getShare()}
     onClose={() => showModal = false}
   />
 {/if}

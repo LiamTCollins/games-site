@@ -1,8 +1,13 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   import GameExtras from '$lib/components/GameExtras.svelte'
   import { onDestroy } from 'svelte'
   import { getDailyNumber, getTodayKey } from '$lib/utils/daily.js'
   import { loadGameState, saveGameState } from '$lib/utils/storage.js'
+  import { get } from 'svelte/store'
+  import { page } from '$app/stores'
+  import { challengeOf } from '$lib/utils/play.js'
+  import PlayInfo from '$lib/components/PlayInfo.svelte'
   import Scene from '$lib/components/Scene.svelte'
   import { timingBucket } from '$lib/shared/panel.js'
   import ResultModal from '$lib/components/ResultModal.svelte'
@@ -12,7 +17,7 @@
   const TARGET = 5000
   const todayKey = getTodayKey()
   const gameNumber = getDailyNumber()
-  const play = { past: false, number: gameNumber }
+  const play = { past: false, number: gameNumber, vs: challengeOf(GAME_ID, get(page).url) }
 
   let phase = 'ready' // ready | countdown | running | done
   let countdownValue = 3
@@ -80,18 +85,15 @@
   $: elapsedSec = (elapsed / 1000).toFixed(3)
   $: scoreLabel = score === null ? '' : score === 0 ? 'Perfect!' : score < 50 ? 'Excellent' : score < 200 ? 'Good' : score < 500 ? 'Close' : 'Keep practicing'
 
-  function getShareText() {
-    return `Reactionle #${gameNumber}\n⏱️ ${(firstElapsed / 1000).toFixed(3)}s (${counted}ms off target)\ndaily-le.com/reaction`
+  function getShare() {
+    return { head: `Reactionle #${gameNumber}`, grid: `⏱️ ${(firstElapsed / 1000).toFixed(3)}s, ${counted} ms off`, score: counted }
   }
 </script>
 
 <svelte:window on:keydown={handleKey} />
 
-<svelte:head>
-  <title>Reaction Time Game: Stop the Timer at 5.000s | Reactionle</title>
-  <meta name="description" content="Reactionle is a free daily reaction time game. Stop the timer as close to five seconds as you can, with no second chances. A new challenge every day." />
-  <link rel="canonical" href="https://daily-le.com/reaction" />
-</svelte:head>
+<Seo path="/reaction" title="Reactionle: Stop the Timer at 5 Seconds, a Daily Reaction Game" description="Reactionle is a free daily reaction time game. Stop the timer as close to five seconds as you can, with no second chances. A new challenge every day." image="reaction" crumbs={[['Reactionle', '/reaction']]}
+  ld={{ '@type': 'VideoGame', name: 'Reactionle', url: 'https://daily-le.com/reaction', genre: 'Reflex', gamePlatform: 'Web browser', playMode: 'SinglePlayer', inLanguage: 'en', isAccessibleForFree: true, image: 'https://daily-le.com/og/reaction.png' }} />
 
 <main class="min-h-screen flex flex-col items-center px-4 py-10">
   <div class="w-full max-w-sm">
@@ -101,6 +103,7 @@
       <span class="text-xs text-slate-500">Day #{gameNumber}</span>
     </div>
 
+    <PlayInfo {play} gameId={GAME_ID} route="/reaction" />
     <div class="mb-5"><Scene id={GAME_ID} state={phase === 'done' ? (score <= 400 ? 'won' : 'lost') : phase === 'running' ? 'run' : ''} /></div>
 
     <div class="text-center mb-8">
@@ -144,7 +147,7 @@
     {/if}
 
     {#if phase === 'done'}
-      <ResultBar gameId={GAME_ID} won={counted <= 400} answer="{(firstElapsed / 1000).toFixed(3)}s" shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
+      <ResultBar gameId={GAME_ID} won={counted <= 400} answer="{(firstElapsed / 1000).toFixed(3)}s" share={getShare()} {play} color="#285b7a" onShowModal={() => showModal = true} />
     {/if}
 
   </div>
@@ -159,7 +162,7 @@
     bucket={timingBucket(counted)}
     unit="Milliseconds off"
     answer="{(firstElapsed / 1000).toFixed(3)} seconds, {counted} ms off"
-    shareText={getShareText()}
+    share={getShare()}
     onClose={() => showModal = false}
   />
 {/if}

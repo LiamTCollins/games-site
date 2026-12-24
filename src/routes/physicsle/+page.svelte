@@ -1,4 +1,5 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   import Explain from '$lib/components/Explain.svelte'
   import GameExtras from '$lib/components/GameExtras.svelte'
   import { indexForDay } from '$lib/utils/daily.js'
@@ -65,16 +66,13 @@
     ).join('')
   }
 
-  function getShareText() {
-    return `Physicsle #${gameNumber} ${won ? guesses.length : 'X'}/${MAX_CLUES}\n${getEmojiGrid()}\ndaily-le.com/physicsle`
+  function getShare() {
+    return { head: `Physicsle #${gameNumber} ${won ? guesses.length : 'X'}/${MAX_CLUES}`, grid: getEmojiGrid(), score: won ? guesses.length : MISS }
   }
 </script>
 
-<svelte:head>
-  <title>Guess the Physics Phenomenon: Daily Science Game | Physicsle</title>
-  <meta name="description" content="Physicsle is a free daily science game. Identify the physics phenomenon from progressive clues. A new concept every day." />
-  <link rel="canonical" href="https://daily-le.com/physicsle" />
-</svelte:head>
+<Seo path="/physicsle" title="Physicsle: the Daily Physics Game (Guess the Phenomenon)" description="Physicsle is a free daily science game. Identify the physics phenomenon from progressive clues. A new concept every day." image="physicsle" crumbs={[['Physicsle', '/physicsle']]}
+  ld={{ '@type': 'VideoGame', name: 'Physicsle', url: 'https://daily-le.com/physicsle', genre: 'Science', gamePlatform: 'Web browser', playMode: 'SinglePlayer', inLanguage: 'en', isAccessibleForFree: true, image: 'https://daily-le.com/og/physicsle.png' }} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-lg mx-auto">
@@ -87,7 +85,7 @@
       </div>
     </div>
 
-    <PlayInfo {play} route="/physicsle" />
+    <PlayInfo {play} gameId={GAME_ID} route="/physicsle" />
     <div class="mb-5"><Scene id={GAME_ID} p={gameOver ? 1 : guesses.length / (MAX_CLUES)} state={gameOver ? (won ? 'won' : 'lost') : ''} /></div>
 
     <div class="text-center mb-6">
@@ -129,7 +127,7 @@
 
     {#if gameOver}
       <Explain title={puzzle.answer} />
-      <ResultBar gameId={GAME_ID} past={play.past} {won} answer={puzzle.answer} shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
+      <ResultBar gameId={GAME_ID} past={play.past} {won} answer={puzzle.answer} share={getShare()} {play} color="#285b7a" onShowModal={() => showModal = true} />
     {/if}
 
   </div>
@@ -145,7 +143,7 @@
     max={MAX_CLUES}
     unit="Clues seen"
     answer={puzzle.answer}
-    shareText={getShareText()}
+    share={getShare()}
     onClose={() => showModal = false}
   />
 {/if}

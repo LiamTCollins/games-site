@@ -1,4 +1,5 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   import GameExtras from '$lib/components/GameExtras.svelte'
   import { getPlay } from '$lib/utils/play.js'
   import { loadGameState, saveGameState, loadStreak, updateStreak } from '$lib/utils/storage.js'
@@ -87,16 +88,13 @@
     return r + pad
   }
 
-  function getShareText() {
-    return `Distantle #${gameNumber} ${won ? guesses.length : 'X'}/${MAX_GUESSES}\n${getEmojiGrid()}\ndaily-le.com/distantle`
+  function getShare() {
+    return { head: `Distantle #${gameNumber} ${won ? guesses.length : 'X'}/${MAX_GUESSES}`, grid: getEmojiGrid(), score: won ? guesses.length : MISS }
   }
 </script>
 
-<svelte:head>
-  <title>Guess the Distance Between Cities: Daily Geo Game | Distantle</title>
-  <meta name="description" content="Distantle is a free daily geography game. Estimate the distance in kilometres between two world cities. A new pair every day." />
-  <link rel="canonical" href="https://daily-le.com/distantle" />
-</svelte:head>
+<Seo path="/distantle" title="Distantle: Guess the Distance Between Two Cities, Daily" description="Distantle is a free daily geography game. Estimate the distance in kilometres between two world cities. A new pair every day." image="distantle" crumbs={[['Distantle', '/distantle']]}
+  ld={{ '@type': 'VideoGame', name: 'Distantle', url: 'https://daily-le.com/distantle', genre: 'Geography', gamePlatform: 'Web browser', playMode: 'SinglePlayer', inLanguage: 'en', isAccessibleForFree: true, image: 'https://daily-le.com/og/distantle.png' }} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-lg mx-auto">
@@ -109,7 +107,7 @@
       </div>
     </div>
 
-    <PlayInfo {play} route="/distantle" />
+    <PlayInfo {play} gameId={GAME_ID} route="/distantle" />
     <div class="mb-5"><Scene id={GAME_ID} p={gameOver ? 1 : guesses.length / (MAX_GUESSES)} state={gameOver ? (won ? 'won' : 'lost') : ''} /></div>
 
     <div class="text-center mb-6">
@@ -162,7 +160,7 @@
     {/if}
 
     {#if gameOver}
-      <ResultBar gameId={GAME_ID} past={play.past} {won} answer="{actualKm.toLocaleString()} km" shareText={getShareText()} color={COLOR} onShowModal={() => showModal = true} />
+      <ResultBar gameId={GAME_ID} past={play.past} {won} answer="{actualKm.toLocaleString()} km" share={getShare()} {play} color={COLOR} onShowModal={() => showModal = true} />
     {/if}
 
   </div>
@@ -178,7 +176,7 @@
     max={MAX_GUESSES}
     unit="Guesses used"
     answer="{actualKm.toLocaleString()} km ({cityA.name} ⟷ {cityB.name})"
-    shareText={getShareText()}
+    share={getShare()}
     onClose={() => showModal = false}
   />
 {/if}

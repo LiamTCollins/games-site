@@ -1,26 +1,25 @@
 <script>
   import WhatNext from './WhatNext.svelte'
+  import { sendText } from '$lib/shared/share.js'
+  import { standing, textFor } from '$lib/utils/results.js'
 
   export let won
   export let gameId
   export let past = false
   export let answer
-  export let shareText
+  export let share   // { head, grid, score }
+  export let play
   export let color = '#285b7a'
   export let onShowModal = () => {}
 
   let copied = false
 
   async function copyShare() {
-    try {
-      await navigator.clipboard.writeText(shareText)
+    if (await sendText(textFor(gameId, play, share, $standing[gameId]?.pct)) === 'copied') {
       copied = true
       setTimeout(() => (copied = false), 2000)
-    } catch {}
+    }
   }
-
-  // Extract just the emoji grid line from shareText
-  $: emojiLine = shareText.split('\n').find(l => /[\u{1F000}-\u{1FFFF}⬛⬜]/u.test(l)) ?? ''
 </script>
 
 <div class="card result-bar" style="border-top: 3px solid {won ? '#2f6b46' : '#9c3b28'}">
@@ -30,8 +29,8 @@
       {#if !won}
         <p class="rb-answer">Answer: <strong>{answer}</strong></p>
       {/if}
-      {#if emojiLine}
-        <p class="rb-emoji">{emojiLine}</p>
+      {#if share.grid}
+        <p class="rb-emoji">{share.grid}</p>
       {/if}
     </div>
     <div class="rb-actions">

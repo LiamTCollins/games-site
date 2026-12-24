@@ -30,3 +30,6 @@
 @keyframes rp-grow { from { transform: scaleY(0); } }
 @keyframes rp-fall { to { transform: translate(var(--x), 105vh) rotate(var(--r)); opacity: 0.6; } }
 @media (prefers-reduced-motion: reduce) { .rp-confetti { display: none; } .rp-col i { animation: none; } }
+
+/* A friend's challenge: above the game, and again with the results. */
+.rp-vs, .rp p.rp-vs { background: #285b7a; color: #fffdf9; border-radius: 8px; padding: 0.65rem 0.9rem; margin: 0 0 1rem; font-weight: 600; font-size: 0.95rem; text-align: center; }

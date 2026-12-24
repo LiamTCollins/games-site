@@ -1,4 +1,5 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   const faqs = [
     { q: 'What is daily-le.com?', a: 'daily-le.com is a free collection of daily puzzle games covering reflexes, history, geography, science, sports, and language. Each game refreshes once per day with a brand-new challenge.' },
     { q: 'How often do the puzzles change?', a: 'Every game resets at midnight UTC. A new puzzle appears each day, and everyone in the world gets the same puzzle on the same day, so you can compare results fairly with friends.' },
@@ -9,12 +10,11 @@
     { q: 'How do streaks work?', a: 'Each game tracks a streak: the number of consecutive days you have played and won. Miss a day, or fail a puzzle, and the streak resets. Streaks are a fun way to build a daily habit.' },
     { q: 'Why can I only enter certain answers?', a: 'Games with a text box use an autocomplete list of valid answers. If what you type does not appear in the list, it is not a recognised answer. This prevents typos and spelling from costing you a guess.' },
     { q: 'Is daily-le.com free?', a: 'Yes, completely free. The site may display advertising to cover hosting costs, but all games are free to play with no paywalls.' },
-    { q: 'How can I share my results?', a: 'After finishing a game, use the Share button to copy an emoji result grid to your clipboard. You can paste it into messages or social media without spoiling the answer for others.' },
+    { q: 'How can I share my results?', a: 'After finishing a game, press Challenge a friend. It shares a row of colored squares that does not give the answer away, plus a link to the same puzzle that shows your friend the score to beat. You can also save your result as a picture.' },
     { q: 'How do I suggest a new game or report a bug?', a: 'We welcome feedback and ideas. You can reach us at contact@daily-le.com.' }
   ]
 
   const jsonLd = {
-    '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: faqs.map(f => ({
       '@type': 'Question',
@@ -22,15 +22,9 @@
       acceptedAnswer: { '@type': 'Answer', text: f.a }
     }))
   }
-  const jsonLdScript = `<script type="application/ld+json">${JSON.stringify(jsonLd)}<\/script>`
 </script>
 
-<svelte:head>
-  <title>FAQ: Frequently Asked Questions | daily-le.com</title>
-  <meta name="description" content="Frequently asked questions about daily-le.com: how the daily puzzles work, where progress is saved, how streaks work, and more." />
-  <link rel="canonical" href="https://daily-le.com/faq" />
-  {@html jsonLdScript}
-</svelte:head>
+<Seo path="/faq" title="FAQ: Frequently Asked Questions | daily-le.com" description="How the daily puzzles on daily-le.com work: when they reset, where progress is saved, how streaks and comparisons are worked out, and more." crumbs={[['FAQ', '/faq']]} ld={jsonLd} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-2xl mx-auto">

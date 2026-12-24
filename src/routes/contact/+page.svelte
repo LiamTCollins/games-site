@@ -1,8 +1,8 @@
-<svelte:head>
-  <title>Contact | daily-le.com</title>
-  <meta name="description" content="Get in touch with daily-le.com about a puzzle, a bug, a game idea, or a privacy question." />
-  <link rel="canonical" href="https://daily-le.com/contact" />
-</svelte:head>
+<script>
+  import Seo from '$lib/components/Seo.svelte'
+</script>
+
+<Seo path="/contact" title="Contact | daily-le.com" description="Get in touch with daily-le.com about a puzzle, a bug, a game idea, or a privacy question." crumbs={[['Contact', '/contact']]} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-2xl mx-auto">

@@ -20,6 +20,13 @@ export function rank(counts, bucket) {
   return { total, better: total ? Math.round(100 * sum(counts.slice(bucket)) / total) : 0, same: total ? Math.round(100 * counts[bucket - 1] / total) : 0 }
 }
 
+// { pct, day } for the share text: how many players this result beats, and whether that is
+// that day's crowd or everyone so far. Null for a miss or when too few people have played.
+export function standing(r, bucket) {
+  const counts = [r?.today, r?.all].find(c => c && sum(c) >= ENOUGH)
+  return counts && bucket !== MISS ? { pct: rank(counts, bucket).better, day: counts === r.today } : null
+}
+
 // history: { [day]: bucket } for this browser. Timing games count as won under 400 ms.
 export function record(game, history, today) {
   const won = b => b !== undefined && (game === 'reaction' || game === 'blindtap' ? b <= 5 : b !== MISS)
