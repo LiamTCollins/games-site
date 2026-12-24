@@ -1,4 +1,5 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   import { onMount } from 'svelte'
   import { loadGameState, isFinished } from '$lib/utils/storage.js'
   import { storeId } from '$lib/utils/play.js'
@@ -18,11 +19,8 @@
   $: g = data.game
 </script>
 
-<svelte:head>
-  <title>{g.name} Archive: Past Answers and Clues | daily-le.com</title>
-  <meta name="description" content="Every {g.name} answer from the last 30 days, with the full set of clues for each {g.noun}. Catch up on puzzles you missed." />
-  <link rel="canonical" href="https://daily-le.com/archive/{data.id}" />
-</svelte:head>
+<Seo path="/archive/{data.id}" title="{g.name} Archive: Past Answers and Clues | daily-le.com" description="Every {g.name} answer from the last 30 days, with the full set of clues for each {g.noun}. Catch up on puzzles you missed." image={data.id}
+  crumbs={[['Archive', '/archive'], [g.name, `/archive/${data.id}`]]} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-2xl mx-auto">

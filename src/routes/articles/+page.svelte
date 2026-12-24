@@ -1,13 +1,10 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   import { REFERENCES } from '$lib/data/references.js'
   import { articleList } from '$lib/data/articles.js'
 </script>
 
-<svelte:head>
-  <title>Articles: The Stories Behind the Puzzles | daily-le.com</title>
-  <meta name="description" content="Longer reads connected to the daily games on daily-le.com: the history, science, and geography behind the puzzles." />
-  <link rel="canonical" href="https://daily-le.com/articles" />
-</svelte:head>
+<Seo path="/articles" title="Articles: The Stories Behind the Puzzles | daily-le.com" description="Longer reads connected to the daily games on daily-le.com: the history, science, and geography behind the puzzles." crumbs={[['Articles', '/articles']]} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-2xl mx-auto">

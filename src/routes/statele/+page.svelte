@@ -1,4 +1,5 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   import GameExtras from '$lib/components/GameExtras.svelte'
   import { indexForDay } from '$lib/utils/daily.js'
   import { getPlay } from '$lib/utils/play.js'
@@ -71,20 +72,17 @@
   function getEmojiGrid() {
     const total = MAX_CLUES + 1
     return Array.from({ length: total }, (_, i) =>
-      i < guesses.length ? (i === guesses.length - 1 && won ? '🟥' : '⬛') : '⬜'
+      i < guesses.length ? (i === guesses.length - 1 && won ? '🟩' : '⬛') : '⬜'
     ).join('')
   }
 
-  function getShareText() {
-    return `Statele #${gameNumber} ${won ? guesses.length : 'X'}/${MAX_CLUES + 1}\n${getEmojiGrid()}\ndaily-le.com/statele`
+  function getShare() {
+    return { head: `Statele #${gameNumber} ${won ? guesses.length : 'X'}/${MAX_CLUES + 1}`, grid: getEmojiGrid(), score: won ? guesses.length : MISS }
   }
 </script>
 
-<svelte:head>
-  <title>Guess the US State from a City: Daily Geography Game | Statele</title>
-  <meta name="description" content="Statele is a free daily US geography game. Name the state or territory a city belongs to. A new city every day." />
-  <link rel="canonical" href="https://daily-le.com/statele" />
-</svelte:head>
+<Seo path="/statele" title="Statele: Guess the US State From a City, a Daily Game" description="Statele is a free daily US geography game. Name the state or territory a city belongs to. A new city every day." image="statele" crumbs={[['Statele', '/statele']]}
+  ld={{ '@type': 'VideoGame', name: 'Statele', url: 'https://daily-le.com/statele', genre: 'Geography', gamePlatform: 'Web browser', playMode: 'SinglePlayer', inLanguage: 'en', isAccessibleForFree: true, image: 'https://daily-le.com/og/statele.png' }} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-lg mx-auto">
@@ -97,7 +95,7 @@
       </div>
     </div>
 
-    <PlayInfo {play} route="/statele" />
+    <PlayInfo {play} gameId={GAME_ID} route="/statele" />
     <div class="mb-5"><Scene id={GAME_ID} p={gameOver ? 1 : guesses.length / (MAX_CLUES + 1)} state={gameOver ? (won ? 'won' : 'lost') : ''} /></div>
 
     <div class="text-center mb-6">
@@ -149,7 +147,7 @@
     {/if}
 
     {#if gameOver}
-      <ResultBar gameId={GAME_ID} past={play.past} {won} answer={puzzle.state} shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
+      <ResultBar gameId={GAME_ID} past={play.past} {won} answer={puzzle.state} share={getShare()} {play} color="#285b7a" onShowModal={() => showModal = true} />
     {/if}
 
   </div>
@@ -165,7 +163,7 @@
     max={MAX_CLUES + 1}
     unit="Guesses used"
     answer={puzzle.state}
-    shareText={getShareText()}
+    share={getShare()}
     onClose={() => showModal = false}
   />
 {/if}

@@ -1,6 +1,8 @@
 // Remembers how each day went in this browser, and swaps results with the server
 // so the panel can show how everyone else did.
-import { fetchResults, record } from '$lib/shared/panel.js'
+import { writable } from 'svelte/store'
+import { fetchResults, record, standing as standingOf } from '$lib/shared/panel.js'
+import { shareText } from '$lib/shared/share.js'
 import { getDailyNumber } from './daily.js'
 import { loadStreak } from './storage.js'
 
@@ -39,4 +41,20 @@ export async function syncResults(id, play, bucket) {
   const got = await fetchResults('', id, play.number, first ? bucket : undefined)
   if (!got && first) { h.sent = 0; save(id, h) } // try again next time
   return got
+}
+
+// Share of players beaten and whether that is today's crowd or everyone, by game.
+// Filled in when the results open, so that both share buttons can mention it.
+export const standing = writable({})
+
+export function noteStanding(id, r, bucket) {
+  const now = standingOf(r, bucket)
+  if (now) standing.update(s => ({ ...s, [id]: now }))
+}
+
+export const challengeUrl = (id, play, score) => `https://daily-le.com/${id}?puzzle=${play.number}&vs=${score}`
+
+// share: { head, grid, score } from the game page
+export function textFor(id, play, share, pct) {
+  return shareText({ ...share, pct, streak: play.past ? 0 : myRecord(id).streak, url: challengeUrl(id, play, share.score) })
 }

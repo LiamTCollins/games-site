@@ -1,10 +1,12 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   import { onMount } from 'svelte'
   import { games } from '$lib/data/games.js'
   import GameCard from '$lib/components/GameCard.svelte'
   import { getTodayKey, getDailyNumber } from '$lib/utils/daily.js'
   import { loadGameState, loadStreak, isFinished } from '$lib/utils/storage.js'
   import { myRecord } from '$lib/utils/results.js'
+  import { shareText, sendText } from '$lib/shared/share.js'
   import Scene from '$lib/components/Scene.svelte'
 
   export let data
@@ -32,20 +34,19 @@
   $: solvedCount = games.filter(g => results[g.id] === 'won').length
 
   async function shareDay() {
-    const text = `daily-le Day ${dayNumber}: ${solvedCount} solved, ${playedCount} of ${games.length} played\n${games.map(g => results[g.id] === 'won' ? '🟩' : results[g.id] ? '🟥' : '⬜').join('')}\ndaily-le.com`
-    try {
-      await navigator.clipboard.writeText(text)
+    const row = games.map(g => results[g.id] === 'won' ? '🟩' : results[g.id] ? '🟥' : '⬜').join('')
+    const text = shareText({ head: `daily-le Day ${dayNumber}: ${solvedCount} solved, ${playedCount} of ${games.length} played`, grid: row, url: 'https://daily-le.com' })
+    if (await sendText(text) === 'copied') {
       copied = true
       setTimeout(() => (copied = false), 2000)
-    } catch {}
+    }
   }
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
+  const jsonLd = [
       {
         '@type': 'WebSite',
-        name: 'daily-le.com',
+        name: 'daily-le',
+        alternateName: ['daily-le.com', 'dailyle', 'daily le'],
         url: 'https://daily-le.com/',
         description: 'Eleven free daily puzzle games covering geography, history, science, sports, and language.'
       },
@@ -60,17 +61,10 @@
           description: g.description
         }))
       }
-    ]
-  }
-  const jsonLdScript = `<script type="application/ld+json">${JSON.stringify(jsonLd)}<\/script>`
+  ]
 </script>
 
-<svelte:head>
-  <title>daily-le: 11 Free Daily Puzzle Games, New Every Day</title>
-  <meta name="description" content="Play 11 free daily puzzle games in one place: guess the famous person, sport, capital city, language, US state, chemical element, and more. A new challenge every day." />
-  <link rel="canonical" href="https://daily-le.com/" />
-  {@html jsonLdScript}
-</svelte:head>
+<Seo path="/" title="Daily Le Games: 11 Free Puzzles, New Every Day | daily-le" description="Play 11 free -le games in one place. Guess the date, physics idea, capital, language, famous person, sport, element and more. New puzzles every day." ld={jsonLd} />
 
 <main class="min-h-screen py-12 px-5">
   <div class="max-w-4xl mx-auto">
@@ -100,7 +94,8 @@
     <section class="intro">
       <h2>What is daily-le?</h2>
       <p>
-        daily-le is a free collection of eleven short daily puzzles. Every game resets at midnight UTC,
+        daily-le is a free collection of eleven daily -le games: short puzzles in the spirit of Wordle, each
+        about a different subject. Every game resets at midnight UTC,
         and every player in the world gets the same puzzle on the same day, so you can compare results
         with friends without spoiling anything. Most games take one to three minutes. There are no
         accounts and nothing to install: your streaks are saved in your own browser.

@@ -1,4 +1,5 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   import GameExtras from '$lib/components/GameExtras.svelte'
   import { indexForDay } from '$lib/utils/daily.js'
   import { getPlay } from '$lib/utils/play.js'
@@ -91,18 +92,15 @@
     ).join('')
   }
 
-  function getShareText() {
-    return `Elemently #${gameNumber}: ${puzzle.name}\n${won ? guesses.length : 'X'}/${MAX_GUESSES} ${getEmojiGrid()}\ndaily-le.com/elemently`
+  function getShare() {
+    return { head: `Elemently #${gameNumber} ${won ? guesses.length : 'X'}/${MAX_GUESSES}`, grid: getEmojiGrid(), score: won ? guesses.length : MISS }
   }
 
   $: groupLabel = puzzle.group ? `Group ${puzzle.group}` : 'Lanthanide/Actinide series'
 </script>
 
-<svelte:head>
-  <title>Guess the Element: Daily Periodic Table Game | Elemently</title>
-  <meta name="description" content="Elemently is a free daily periodic table game. Guess a chemical element's atomic number with hot and cold hints. A new element every day." />
-  <link rel="canonical" href="https://daily-le.com/elemently" />
-</svelte:head>
+<Seo path="/elemently" title="Elemently: Guess the Element, a Daily Periodic Table Game" description="Elemently is a free daily periodic table game. Guess a chemical element's atomic number with hot and cold hints. A new element every day." image="elemently" crumbs={[['Elemently', '/elemently']]}
+  ld={{ '@type': 'VideoGame', name: 'Elemently', url: 'https://daily-le.com/elemently', genre: 'Chemistry', gamePlatform: 'Web browser', playMode: 'SinglePlayer', inLanguage: 'en', isAccessibleForFree: true, image: 'https://daily-le.com/og/elemently.png' }} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-lg mx-auto">
@@ -115,7 +113,7 @@
       </div>
     </div>
 
-    <PlayInfo {play} route="/elemently" />
+    <PlayInfo {play} gameId={GAME_ID} route="/elemently" />
     <div class="mb-5"><Scene id={GAME_ID} p={gameOver ? 1 : guesses.length / (MAX_GUESSES)} state={gameOver ? (won ? 'won' : 'lost') : ''} /></div>
 
     <div class="text-center mb-6">
@@ -179,7 +177,7 @@
     {/if}
 
     {#if gameOver}
-      <ResultBar gameId={GAME_ID} past={play.past} {won} answer="#{puzzle.number}: {puzzle.name}" shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
+      <ResultBar gameId={GAME_ID} past={play.past} {won} answer="#{puzzle.number}: {puzzle.name}" share={getShare()} {play} color="#285b7a" onShowModal={() => showModal = true} />
     {/if}
 
   </div>
@@ -195,7 +193,7 @@
     max={MAX_GUESSES}
     unit="Guesses used"
     answer="#{puzzle.number}: {puzzle.name}"
-    shareText={getShareText()}
+    share={getShare()}
     onClose={() => showModal = false}
   />
 {/if}

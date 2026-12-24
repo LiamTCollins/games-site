@@ -1,10 +1,16 @@
 <script>
-  // Notice at the top of a past puzzle.
+  import '$lib/shared/panel.css'
+  // Notices above a game: a friend's challenge, and that this is a past puzzle.
   import { dateOfPuzzle } from '$lib/utils/play.js'
+  import { challengeLine } from '$lib/shared/share.js'
+  export let gameId
   export let play
   export let route
 </script>
 
+{#if play.vs != null}
+  <p class="rp-vs">{challengeLine(gameId, play.vs)}</p>
+{/if}
 {#if play.past}
   <p class="past">
     Past puzzle from {dateOfPuzzle(play.number)}. It does not count toward your streak.

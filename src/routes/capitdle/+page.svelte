@@ -1,4 +1,5 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   import GameExtras from '$lib/components/GameExtras.svelte'
   import { indexForDay } from '$lib/utils/daily.js'
   import { getPlay } from '$lib/utils/play.js'
@@ -56,16 +57,13 @@
     return r + pad
   }
 
-  function getShareText() {
-    return `Capitdle #${gameNumber} ${won ? guesses.length : 'X'}/${MAX_GUESSES}\n${getEmojiGrid()}\ndaily-le.com/capitdle`
+  function getShare() {
+    return { head: `Capitdle #${gameNumber} ${won ? guesses.length : 'X'}/${MAX_GUESSES}`, grid: getEmojiGrid(), score: won ? guesses.length : MISS }
   }
 </script>
 
-<svelte:head>
-  <title>Guess the Capital City: Daily Geography Game | Capitdle</title>
-  <meta name="description" content="Capitdle is a free daily geography game. Name the capital city of a country in four guesses. A new country every day." />
-  <link rel="canonical" href="https://daily-le.com/capitdle" />
-</svelte:head>
+<Seo path="/capitdle" title="Capitdle: Guess the Capital City, a Daily Geography Game" description="Capitdle is a free daily geography game. Name the capital city of a country in four guesses. A new country every day." image="capitdle" crumbs={[['Capitdle', '/capitdle']]}
+  ld={{ '@type': 'VideoGame', name: 'Capitdle', url: 'https://daily-le.com/capitdle', genre: 'Geography', gamePlatform: 'Web browser', playMode: 'SinglePlayer', inLanguage: 'en', isAccessibleForFree: true, image: 'https://daily-le.com/og/capitdle.png' }} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-lg mx-auto">
@@ -78,7 +76,7 @@
       </div>
     </div>
 
-    <PlayInfo {play} route="/capitdle" />
+    <PlayInfo {play} gameId={GAME_ID} route="/capitdle" />
     <div class="mb-5"><Scene id={GAME_ID} p={gameOver ? 1 : guesses.length / (MAX_GUESSES)} state={gameOver ? (won ? 'won' : 'lost') : ''} /></div>
 
     <div class="text-center mb-6">
@@ -109,7 +107,7 @@
     {/if}
 
     {#if gameOver}
-      <ResultBar gameId={GAME_ID} past={play.past} {won} answer={puzzle.answer} shareText={getShareText()} color={COLOR} onShowModal={() => showModal = true} />
+      <ResultBar gameId={GAME_ID} past={play.past} {won} answer={puzzle.answer} share={getShare()} {play} color={COLOR} onShowModal={() => showModal = true} />
     {/if}
 
   </div>
@@ -125,7 +123,7 @@
     max={MAX_GUESSES}
     unit="Guesses used"
     answer={puzzle.answer}
-    shareText={getShareText()}
+    share={getShare()}
     onClose={() => showModal = false}
   />
 {/if}

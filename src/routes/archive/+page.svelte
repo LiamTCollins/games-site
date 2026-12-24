@@ -1,14 +1,11 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   import { archiveGames, yesterdayPuzzle } from '$lib/data/archive.js'
 
   const rows = Object.entries(archiveGames).map(([id, g]) => ({ id, ...g, y: yesterdayPuzzle(id) }))
 </script>
 
-<svelte:head>
-  <title>Puzzle Archive: Yesterday's Answers for Every Game | daily-le.com</title>
-  <meta name="description" content="Yesterday's answers for Whodunit, Sportle, Physicsle, Datele, Languagle, Statele, Elemently, Capitdle, and Distantle, plus a 30-day archive for each game." />
-  <link rel="canonical" href="https://daily-le.com/archive" />
-</svelte:head>
+<Seo path="/archive" title="Puzzle Archive: Yesterday's Answers for Every Game | daily-le.com" description="Yesterday's answers for Whodunit, Sportle, Physicsle, Datele, Languagle, Statele, Elemently, Capitdle, and Distantle, plus a 30-day archive for each game." crumbs={[['Archive', '/archive']]} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-2xl mx-auto">

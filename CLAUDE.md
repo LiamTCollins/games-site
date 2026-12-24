@@ -21,3 +21,7 @@
 - `/api/results` counts how players did. It needs the D1 database `daily-results` bound to the Pages project as `DB`.
   Never show made-up numbers: below 20 players the panel says so.
 - If what we send or store changes, update the privacy pages of all three sites.
+- Page titles, descriptions, link previews and structured data go through `src/lib/components/Seo.svelte`. Every page needs it, once.
+  Preview pictures are in `static/og`, drawn by `scripts/og_images.py`. Run it for a new game or a changed scene.
+- Share text must never contain the answer or the guesses. It is built in `src/lib/shared/share.js`. Shared links look like
+  `/<game>?puzzle=<number>&vs=<score>` and show the friend what to beat. Old links must keep working.

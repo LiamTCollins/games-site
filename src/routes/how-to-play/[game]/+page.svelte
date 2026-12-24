@@ -1,14 +1,12 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   export let data
   $: guide = data.guide
   $: kw = guide.tagline.replace(/\.$/, '')
 </script>
 
-<svelte:head>
-  <title>How to Play {guide.name}: {kw} | daily-le.com</title>
-  <meta name="description" content={guide.description} />
-  <link rel="canonical" href={`https://daily-le.com/how-to-play/${data.slug}`} />
-</svelte:head>
+<Seo path="/how-to-play/{data.slug}" title="How to Play {guide.name}: {kw} | daily-le.com" description={guide.description} image={data.slug}
+  crumbs={[['How to play', '/how-to-play'], [guide.name, `/how-to-play/${data.slug}`]]} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-2xl mx-auto">

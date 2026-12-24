@@ -1,4 +1,5 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   import Explain from '$lib/components/Explain.svelte'
   import GameExtras from '$lib/components/GameExtras.svelte'
   import { indexForDay } from '$lib/utils/daily.js'
@@ -59,19 +60,16 @@
 
   function getEmojiGrid() {
     const used = cluesRevealed
-    return Array.from({ length: MAX_CLUES }, (_, i) => i < used ? '🟧' : '⬜').join('')
+    return Array.from({ length: MAX_CLUES }, (_, i) => i >= used ? '⬜' : won && i === used - 1 ? '🟩' : '🟧').join('')
   }
 
-  function getShareText() {
-    return `Sportle #${gameNumber} ${won ? '✓' : '✗'}: ${cluesRevealed}/${MAX_CLUES} clues\n${getEmojiGrid()}\ndaily-le.com/sportle`
+  function getShare() {
+    return { head: `Sportle #${gameNumber} ${won ? cluesRevealed : 'X'}/${MAX_CLUES} clues`, grid: getEmojiGrid(), score: won ? cluesRevealed : MISS }
   }
 </script>
 
-<svelte:head>
-  <title>Guess the Sport: Daily Sports Guessing Game | Sportle</title>
-  <meta name="description" content="Sportle is a free daily sports guessing game. Name the sport from its description, from soccer to kabaddi. A new sport every day." />
-  <link rel="canonical" href="https://daily-le.com/sportle" />
-</svelte:head>
+<Seo path="/sportle" title="Sportle: Guess the Sport, a Daily Sports Guessing Game" description="Sportle is a free daily sports guessing game. Name the sport from its description, from soccer to kabaddi. A new sport every day." image="sportle" crumbs={[['Sportle', '/sportle']]}
+  ld={{ '@type': 'VideoGame', name: 'Sportle', url: 'https://daily-le.com/sportle', genre: 'Sports', gamePlatform: 'Web browser', playMode: 'SinglePlayer', inLanguage: 'en', isAccessibleForFree: true, image: 'https://daily-le.com/og/sportle.png' }} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-lg mx-auto">
@@ -84,7 +82,7 @@
       </div>
     </div>
 
-    <PlayInfo {play} route="/sportle" />
+    <PlayInfo {play} gameId={GAME_ID} route="/sportle" />
     <div class="mb-5"><Scene id={GAME_ID} p={gameOver ? 1 : (cluesRevealed - 1) / (MAX_CLUES)} state={gameOver ? (won ? 'won' : 'lost') : ''} /></div>
 
     <div class="text-center mb-6">
@@ -163,7 +161,7 @@
 
     {#if gameOver}
       <Explain title={puzzle.answer} />
-      <ResultBar gameId={GAME_ID} past={play.past} {won} answer={puzzle.answer} shareText={getShareText()} color={COLOR} onShowModal={() => showModal = true} />
+      <ResultBar gameId={GAME_ID} past={play.past} {won} answer={puzzle.answer} share={getShare()} {play} color={COLOR} onShowModal={() => showModal = true} />
     {/if}
 
   </div>
@@ -179,7 +177,7 @@
     max={MAX_CLUES}
     unit="Clues seen"
     answer={puzzle.answer}
-    shareText={getShareText()}
+    share={getShare()}
     onClose={() => showModal = false}
   />
 {/if}

@@ -4,7 +4,11 @@
   import { onMount, tick } from 'svelte'
   import Scene from './Scene.svelte'
   import { panelHTML, confettiHTML, animateCount } from '$lib/shared/panel.js'
-  import { myRecord, syncResults } from '$lib/utils/results.js'
+  import { myRecord, syncResults, noteStanding, standing, textFor } from '$lib/utils/results.js'
+  import { outcomeLine, sendText, sendCard, drawCard } from '$lib/shared/share.js'
+  import { sceneSVG } from '$lib/shared/scenes.js'
+  import sceneCss from '$lib/shared/scenes.css?raw'
+  import { dateOfPuzzle } from '$lib/utils/play.js'
 
   export let won
   export let gameId
@@ -13,10 +17,11 @@
   export let max = 6       // most guesses or clues possible
   export let unit = 'Guesses used'
   export let answer
-  export let shareText
+  export let share         // { head, grid, score }
   export let onClose = () => {}
 
   let copied = false
+  let drawing = false
   let root
   let html = ''
   let party = false
@@ -30,18 +35,31 @@
     const draw = r => panelHTML({ game: gameId, max, bucket, unit, dayName, day: play.number, past: play.past, today: r?.today, all: r?.all, stats: play.past ? null : myRecord(gameId) })
     html = draw(null)
     const r = await wait
+    noteStanding(gameId, r, bucket)
     if (r) { html = draw(r); await tick(); animateCount(root) }
   })
 
-  async function share() {
-    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-      try { await navigator.share({ text: shareText }); return } catch (e) { if (e.name === 'AbortError') return }
-    }
-    try {
-      await navigator.clipboard.writeText(shareText)
+  $: rank = $standing[gameId]
+  const text = () => textFor(gameId, play, share, rank?.pct)
+
+  async function send() {
+    if (await sendText(text()) === 'copied') {
       copied = true
       setTimeout(() => (copied = false), 2000)
-    } catch {}
+    }
+  }
+
+  async function picture() {
+    drawing = true
+    try {
+      const [name, number, big] = share.head.split(' ')
+      const blob = await drawCard({
+        svg: sceneSVG(gameId), css: sceneCss, won, name, date: dateOfPuzzle(play.number), headline: number, big, grid: share.grid,
+        pct: rank?.pct, who: rank?.day ? (play.past ? 'of players that day' : 'of players today') : 'of all players so far',
+        streak: play.past ? 0 : myRecord(gameId).streak, site: `daily-le.com/${gameId}`
+      })
+      await sendCard(blob, `${name.toLowerCase()}-${play.number}`, text())
+    } finally { drawing = false }
   }
 </script>
 
@@ -57,9 +75,11 @@
     <div class="body">
       <h2 class="title">{won ? (unit.startsWith('Milli') ? 'Right on time' : 'Solved') : play.past ? 'Not this time' : 'Not today'}</h2>
       <p class="answer"><slot>{answer}</slot></p>
+      {#if play.vs != null}<p class="rp-vs">{outcomeLine(gameId, play.vs, share.score)}</p>{/if}
       <div class="rp" bind:this={root}>{@html html}</div>
       <div class="actions">
-        <button class="btn go" on:click={share}>{copied ? 'Copied' : 'Share result'}</button>
+        <button class="btn go" on:click={send}>{copied ? 'Copied' : 'Challenge a friend'}</button>
+        <button class="btn pic" on:click={picture} disabled={drawing}>Picture</button>
       </div>
     </div>
   </div>
@@ -73,8 +93,9 @@
   .title { font-size: 1.7rem; color: var(--ink); margin: 0; }
   .answer { color: var(--ink-soft); font-weight: 600; margin: 0.1rem 0 1rem; }
   .close { position: sticky; float: right; top: 8px; margin: 8px 8px -40px 0; z-index: 2; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255, 253, 249, 0.92); color: var(--ink); font-size: 1.3rem; line-height: 1; cursor: pointer; }
-  .actions { position: sticky; bottom: 0; margin: 1rem -1.25rem -1.25rem; padding: 0.75rem 1.25rem 1.1rem; background: linear-gradient(transparent, var(--paper-raised) 25%); }
-  .go { width: 100%; background: var(--accent); color: var(--paper); padding: 0.8rem; border-radius: 8px; font-size: 1rem; }
+  .actions { display: flex; gap: 0.5rem; position: sticky; bottom: 0; margin: 1rem -1.25rem -1.25rem; padding: 0.75rem 1.25rem 1.1rem; background: linear-gradient(transparent, var(--paper-raised) 25%); }
+  .pic { background: none; border: 1px solid var(--accent); color: var(--accent); padding: 0.8rem 1rem; border-radius: 8px; font-size: 1rem; }
+  .go { flex: 1; background: var(--accent); color: var(--paper); padding: 0.8rem; border-radius: 8px; font-size: 1rem; }
   .go:hover { background: var(--accent-deep); }
   @keyframes rise { from { transform: translateY(24px); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }

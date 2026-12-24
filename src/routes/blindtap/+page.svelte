@@ -1,8 +1,13 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   import GameExtras from '$lib/components/GameExtras.svelte'
   import { onDestroy } from 'svelte'
   import { getDailyNumber, getTodayKey } from '$lib/utils/daily.js'
   import { loadGameState, saveGameState } from '$lib/utils/storage.js'
+  import { get } from 'svelte/store'
+  import { page } from '$app/stores'
+  import { challengeOf } from '$lib/utils/play.js'
+  import PlayInfo from '$lib/components/PlayInfo.svelte'
   import Scene from '$lib/components/Scene.svelte'
   import { timingBucket } from '$lib/shared/panel.js'
   import ResultModal from '$lib/components/ResultModal.svelte'
@@ -12,7 +17,7 @@
   const TARGET = 5000
   const todayKey = getTodayKey()
   const gameNumber = getDailyNumber()
-  const play = { past: false, number: gameNumber }
+  const play = { past: false, number: gameNumber, vs: challengeOf(GAME_ID, get(page).url) }
 
   let phase = 'ready' // ready | running | done
   let elapsed = 0
@@ -65,17 +70,14 @@
   $: elapsedSec = (elapsed / 1000).toFixed(3)
   $: scoreLabel = score === null ? '' : score < 50 ? 'Uncanny' : score < 200 ? 'Excellent' : score < 500 ? 'Good' : score < 1000 ? 'Close' : 'Keep practicing'
 
-  function getShareText() {
-    return `Blindtap #${gameNumber}\n👆 Tapped at ${(firstElapsed / 1000).toFixed(3)}s (${counted}ms off)\ndaily-le.com/blindtap`
+  function getShare() {
+    return { head: `Blindtap #${gameNumber}`, grid: `👆 ${(firstElapsed / 1000).toFixed(3)}s, ${counted} ms off`, score: counted }
   }
 </script>
 
 <svelte:window on:keydown={handleKey} />
-<svelte:head>
-  <title>5-Second Timer Challenge, No Clock | Blindtap</title>
-  <meta name="description" content="Blindtap is a free daily time-perception game. Tap after exactly five seconds with no visible timer to guide you. A new challenge every day." />
-  <link rel="canonical" href="https://daily-le.com/blindtap" />
-</svelte:head>
+<Seo path="/blindtap" title="Blindtap: the 5-Second Timer Challenge With No Clock" description="Blindtap is a free daily time-perception game. Tap after exactly five seconds with no visible timer to guide you. A new challenge every day." image="blindtap" crumbs={[['Blindtap', '/blindtap']]}
+  ld={{ '@type': 'VideoGame', name: 'Blindtap', url: 'https://daily-le.com/blindtap', genre: 'Reflex', gamePlatform: 'Web browser', playMode: 'SinglePlayer', inLanguage: 'en', isAccessibleForFree: true, image: 'https://daily-le.com/og/blindtap.png' }} />
 
 <main class="min-h-screen flex flex-col items-center px-4 py-10">
   <div class="w-full max-w-sm">
@@ -85,6 +87,7 @@
       <span class="text-xs text-slate-500">Day #{gameNumber}</span>
     </div>
 
+    <PlayInfo {play} gameId={GAME_ID} route="/blindtap" />
     <div class="mb-5"><Scene id={GAME_ID} state={phase === 'done' ? (score <= 400 ? 'won' : 'lost') : phase === 'running' ? 'run' : ''} /></div>
 
     <div class="text-center mb-8">
@@ -125,7 +128,7 @@
     {/if}
 
     {#if phase === 'done'}
-      <ResultBar gameId={GAME_ID} won={counted <= 400} answer="{(firstElapsed / 1000).toFixed(3)}s" shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
+      <ResultBar gameId={GAME_ID} won={counted <= 400} answer="{(firstElapsed / 1000).toFixed(3)}s" share={getShare()} {play} color="#285b7a" onShowModal={() => showModal = true} />
     {/if}
 
   </div>
@@ -140,7 +143,7 @@
     bucket={timingBucket(counted)}
     unit="Milliseconds off"
     answer="{(firstElapsed / 1000).toFixed(3)} seconds, {counted} ms off"
-    shareText={getShareText()}
+    share={getShare()}
     onClose={() => showModal = false}
   />
 {/if}

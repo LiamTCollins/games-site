@@ -1,4 +1,5 @@
 <script>
+  import Seo from '$lib/components/Seo.svelte'
   import GameExtras from '$lib/components/GameExtras.svelte'
   import { indexForDay } from '$lib/utils/daily.js'
   import { getPlay } from '$lib/utils/play.js'
@@ -64,21 +65,17 @@
   function getEmojiGrid() {
     const used = guesses.length
     return Array.from({ length: MAX_CLUES }, (_, i) =>
-      i < used ? (i === used - 1 && won ? '🟪' : '⬛') : '⬜'
+      i < used ? (i === used - 1 && won ? '🟩' : '⬛') : '⬜'
     ).join('')
   }
 
-  function getShareText() {
-    const grid = getEmojiGrid()
-    return `Whodunit #${gameNumber} ${won ? guesses.length : 'X'}/${MAX_CLUES}\n${grid}\ndaily-le.com/whodunit`
+  function getShare() {
+    return { head: `Whodunit #${gameNumber} ${won ? guesses.length : 'X'}/${MAX_CLUES}`, grid: getEmojiGrid(), score: won ? guesses.length : MISS }
   }
 </script>
 
-<svelte:head>
-  <title>Guess the Famous Person: Daily Clue Game | Whodunit</title>
-  <meta name="description" content="Whodunit is a free daily game where you guess a famous person from clues. Identify the historical figure or celebrity in as few clues as possible." />
-  <link rel="canonical" href="https://daily-le.com/whodunit" />
-</svelte:head>
+<Seo path="/whodunit" title="Whodunit: Guess the Famous Person, a Daily Clue Game" description="Whodunit is a free daily game where you guess a famous person from clues. Identify the historical figure or celebrity in as few clues as possible." image="whodunit" crumbs={[['Whodunit', '/whodunit']]}
+  ld={{ '@type': 'VideoGame', name: 'Whodunit', url: 'https://daily-le.com/whodunit', genre: 'History', gamePlatform: 'Web browser', playMode: 'SinglePlayer', inLanguage: 'en', isAccessibleForFree: true, image: 'https://daily-le.com/og/whodunit.png' }} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-lg mx-auto">
@@ -91,7 +88,7 @@
       </div>
     </div>
 
-    <PlayInfo {play} route="/whodunit" />
+    <PlayInfo {play} gameId={GAME_ID} route="/whodunit" />
     <div class="mb-5"><Scene id={GAME_ID} p={gameOver ? 1 : guesses.length / (MAX_CLUES)} state={gameOver ? (won ? 'won' : 'lost') : ''} /></div>
 
     <div class="text-center mb-6">
@@ -135,7 +132,7 @@
     {/if}
 
     {#if gameOver}
-      <ResultBar gameId={GAME_ID} past={play.past} {won} answer={puzzle.answer} shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
+      <ResultBar gameId={GAME_ID} past={play.past} {won} answer={puzzle.answer} share={getShare()} {play} color="#285b7a" onShowModal={() => showModal = true} />
     {/if}
 
   </div>
@@ -151,7 +148,7 @@
     max={MAX_CLUES}
     unit="Clues seen"
     answer={puzzle.answer}
-    shareText={getShareText()}
+    share={getShare()}
     onClose={() => showModal = false}
   />
 {/if}

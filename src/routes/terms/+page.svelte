@@ -1,8 +1,8 @@
-<svelte:head>
-  <title>Terms of Use | daily-le.com</title>
-  <meta name="description" content="Terms of use for daily-le.com and its free daily puzzle games." />
-  <link rel="canonical" href="https://daily-le.com/terms" />
-</svelte:head>
+<script>
+  import Seo from '$lib/components/Seo.svelte'
+</script>
+
+<Seo path="/terms" title="Terms of Use | daily-le.com" description="Terms of use for daily-le.com and its free daily puzzle games." crumbs={[['Terms', '/terms']]} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-2xl mx-auto">
