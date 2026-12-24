@@ -1,0 +1,54 @@
+/* Movement for scenes.js. --p goes from 0 to 1 as guesses are used. */
+.scene { --p: 0; position: relative; aspect-ratio: 3 / 1; overflow: hidden; border: 1px solid #e4ddcd; border-radius: 10px; background: #cfe3ea; }
+.scene svg { display: block; width: 100%; height: 100%; }
+.scene svg text { font-family: 'Hanken Grotesk', system-ui, sans-serif; }
+.scene .fog, .scene .liquid, .scene .car, .scene .sun, .scene .candle, .scene .plane, .scene .lit, .scene .crowd { transition: all 0.9s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.scene .fog { opacity: calc(1 - var(--p)); }
+.scene .mark { transition: opacity 0.6s; }
+.scene .liquid { transform: translateY(calc(var(--p) * -42px)); }
+.scene .car { transform: translateX(calc(var(--p) * 226px)); }
+.scene .sun { transform: translate(calc(var(--p) * 290px), calc((var(--p) - 0.5) * (var(--p) - 0.5) * 220px - 55px)); }
+.scene .candle { transform: translateY(calc(var(--p) * 26px)); }
+.scene .plane { offset-path: path('M52 80Q180 -34 308 76'); offset-distance: calc(6% + var(--p) * 88%); }
+.scene .lit { opacity: clamp(0.1, calc((var(--p) - var(--t)) * 12 + 0.1), 1); }
+.scene .crowd { opacity: clamp(0, calc((var(--p) - var(--t) + 0.25) * 12), 1); transform-box: fill-box; }
+.scene .eye-open { opacity: 0; transform-origin: 180px 62px; transform: scaleY(0.1); transition: all 0.4s; }
+.scene .eye-shut { transition: opacity 0.2s; }
+.scene.won .eye-open, .scene.lost .eye-open { opacity: 1; transform: none; }
+.scene.won .eye-shut, .scene.lost .eye-shut { opacity: 0; }
+.scene.won .mark { opacity: 0; }
+.scene .hand { transform-origin: 180px 62px; }
+.scene.run .hand { animation: sc-turn 12s linear infinite; }
+.scene.won .hand, .scene.lost .hand { transform: rotate(150deg); }
+.scene .hour, .scene .minute { transform-origin: 180px 52px; }
+.scene .hour { transition: transform 0.9s; transform: rotate(calc(var(--p) * 300deg + 40deg)); }
+
+@keyframes sc-turn { to { transform: rotate(360deg); } }
+@keyframes sc-drift { 50% { transform: translateX(14px); } }
+@keyframes sc-float { 50% { transform: translateY(-5px); } }
+@keyframes sc-twinkle { 50% { opacity: 0.25; } }
+@keyframes sc-bounce { from { transform: translateY(-52px); } to { transform: none; } }
+@keyframes sc-cheer { 50% { transform: translateY(-3px); } }
+@keyframes sc-rush { from { transform: translateX(-160px); } to { transform: translateX(420px); } }
+@keyframes sc-bubble { from { transform: none; opacity: 0.8; } to { transform: translateY(-16px); opacity: 0; } }
+@keyframes sc-left { 0%, 50%, 100% { transform: none; } 25% { transform: rotate(38deg); } }
+@keyframes sc-right { 0%, 50%, 100% { transform: none; } 75% { transform: rotate(-38deg); } }
+@keyframes sc-moon { 0% { transform: translate(42px, 0); } 25% { transform: translate(0, 13px); } 50% { transform: translate(-42px, 0); } 75% { transform: translate(0, -13px); } 100% { transform: translate(42px, 0); } }
+@keyframes sc-flame { 50% { transform: scale(0.9, 1.12); } }
+@keyframes sc-glow { 50% { opacity: 0.34; } }
+@media (prefers-reduced-motion: no-preference) {
+  .scene.live .drift { animation: sc-drift 14s ease-in-out infinite; }
+  .scene.live .float { animation: sc-float 4.5s ease-in-out infinite; }
+  .scene.live .twinkle { animation: sc-twinkle 4s ease-in-out infinite; }
+  .scene.live .bounce { animation: sc-bounce 0.62s cubic-bezier(0.6, 0, 1, 0.6) infinite alternate; }
+  .scene.live .cheer { animation: sc-cheer 0.7s ease-in-out infinite; }
+  .scene.live .rush { animation: sc-rush 2.2s linear infinite; }
+  .scene.live .bubble { animation: sc-bubble 2.4s ease-out infinite; }
+  .scene.live .swing-l { animation: sc-left 1.8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+  .scene.live .swing-r { animation: sc-right 1.8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+  .scene.live .moon { animation: sc-moon 7s linear infinite; }
+  .scene.live .flame { animation: sc-flame 0.5s ease-in-out infinite; transform-origin: 258px 56px; }
+  .scene.live .glow { animation: sc-glow 3s ease-in-out infinite; }
+  .scene.live .minute { animation: sc-turn 10s linear infinite; }
+  .scene.live .flag { animation: sc-flame 1.4s ease-in-out infinite; transform-origin: 181px 17px; }
+}

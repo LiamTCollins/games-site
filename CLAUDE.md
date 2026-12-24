@@ -16,3 +16,8 @@
   rules and city list. If either changes, the figures have to be computed again.
 - No em dashes in published text. Plain, specific writing. Check facts against a source.
 - Before a PR: `npm run build`, then look at the changed pages at phone width.
+- `src/lib/shared` holds the scenes and the results panel, also used by Popdle and Quotedle. After changing it,
+  run `scripts/share-results.mjs` for both repos.
+- `/api/results` counts how players did. It needs the D1 database `daily-results` bound to the Pages project as `DB`.
+  Never show made-up numbers: below 20 players the panel says so.
+- If what we send or store changes, update the privacy pages of all three sites.

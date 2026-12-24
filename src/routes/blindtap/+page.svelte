@@ -3,6 +3,8 @@
   import { onDestroy } from 'svelte'
   import { getDailyNumber, getTodayKey } from '$lib/utils/daily.js'
   import { loadGameState, saveGameState } from '$lib/utils/storage.js'
+  import Scene from '$lib/components/Scene.svelte'
+  import { timingBucket } from '$lib/shared/panel.js'
   import ResultModal from '$lib/components/ResultModal.svelte'
   import ResultBar from '$lib/components/ResultBar.svelte'
 
@@ -10,6 +12,7 @@
   const TARGET = 5000
   const todayKey = getTodayKey()
   const gameNumber = getDailyNumber()
+  const play = { past: false, number: gameNumber }
 
   let phase = 'ready' // ready | running | done
   let elapsed = 0
@@ -17,12 +20,16 @@
   let timer = null
   let startTime = null
   let showModal = false
+  let firstElapsed = 0
+  let counted = null   // the first attempt of the day, in ms off: the one that counts
 
   const saved = loadGameState(GAME_ID)
   if (saved?.date === todayKey) {
     phase = 'done'
     elapsed = saved.elapsed
     score = saved.score
+    counted = saved.score
+    firstElapsed = saved.elapsed
   }
 
   function startRun() {
@@ -37,8 +44,12 @@
     elapsed = performance.now() - startTime
     score = Math.round(Math.abs(elapsed - TARGET))
     phase = 'done'
-    showModal = true
-    saveGameState(GAME_ID, { date: todayKey, elapsed, score })
+    if (counted === null) {
+      counted = score
+      firstElapsed = elapsed
+      showModal = true
+      saveGameState(GAME_ID, { date: todayKey, elapsed, score })
+    }
   }
 
   function handleKey(e) {
@@ -55,7 +66,7 @@
   $: scoreLabel = score === null ? '' : score < 50 ? 'Uncanny' : score < 200 ? 'Excellent' : score < 500 ? 'Good' : score < 1000 ? 'Close' : 'Keep practicing'
 
   function getShareText() {
-    return `Blindtap #${gameNumber}\n👆 Tapped at ${elapsedSec}s (${score}ms off)\ndaily-le.com/blindtap`
+    return `Blindtap #${gameNumber}\n👆 Tapped at ${(firstElapsed / 1000).toFixed(3)}s (${counted}ms off)\ndaily-le.com/blindtap`
   }
 </script>
 
@@ -66,13 +77,15 @@
   <link rel="canonical" href="https://daily-le.com/blindtap" />
 </svelte:head>
 
-<main class="min-h-screen flex flex-col items-center justify-center px-4 py-10">
+<main class="min-h-screen flex flex-col items-center px-4 py-10">
   <div class="w-full max-w-sm">
 
     <div class="page-header justify-between">
       <a href="/" class="back-btn">← Hub</a>
       <span class="text-xs text-slate-500">Day #{gameNumber}</span>
     </div>
+
+    <div class="mb-5"><Scene id={GAME_ID} state={phase === 'done' ? (score <= 400 ? 'won' : 'lost') : phase === 'running' ? 'run' : ''} /></div>
 
     <div class="text-center mb-8">
       <h1 class="text-2xl font-bold text-white mb-1">Blindtap</h1>
@@ -112,7 +125,7 @@
     {/if}
 
     {#if phase === 'done'}
-      <ResultBar gameId={GAME_ID} won={score < 500} answer="5.000s" shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
+      <ResultBar gameId={GAME_ID} won={counted <= 400} answer="{(firstElapsed / 1000).toFixed(3)}s" shareText={getShareText()} color="#285b7a" onShowModal={() => showModal = true} />
     {/if}
 
   </div>
@@ -121,10 +134,13 @@
 
 {#if showModal}
   <ResultModal
-    won={score < 500}
-    answer="5.000s"
+    won={counted <= 400}
+    {play}
+    gameId={GAME_ID}
+    bucket={timingBucket(counted)}
+    unit="Milliseconds off"
+    answer="{(firstElapsed / 1000).toFixed(3)} seconds, {counted} ms off"
     shareText={getShareText()}
-    color="#285b7a"
     onClose={() => showModal = false}
   />
 {/if}

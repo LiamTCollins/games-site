@@ -5,6 +5,9 @@
   import { loadGameState, saveGameState, loadStreak, updateStreak } from '$lib/utils/storage.js'
   import { events } from '$lib/data/datele.js'
   import PlayInfo from '$lib/components/PlayInfo.svelte'
+  import Scene from '$lib/components/Scene.svelte'
+  import { syncResults } from '$lib/utils/results.js'
+  import { MISS } from '$lib/shared/panel.js'
   import ResultModal from '$lib/components/ResultModal.svelte'
   import ResultBar from '$lib/components/ResultBar.svelte'
 
@@ -63,6 +66,7 @@
       // Some events have no recorded exact day, so they skip the bonus round.
       bonusActive = !puzzle.dayUnknown
       if (puzzle.dayUnknown) showModal = true
+      else syncResults(GAME_ID, play, guesses.length) // the results open after the bonus round
       streak = updateStreak(GAME_ID, true, play)
       saveGameState(play.store, { date: play.key, guesses, won: true, bonusWon: null })
     } else if (guesses.length >= MAX_GUESSES) {
@@ -141,6 +145,7 @@
     </div>
 
     <PlayInfo {play} route="/datele" />
+    <div class="mb-5"><Scene id={GAME_ID} p={gameOver ? 1 : guesses.length / (MAX_GUESSES)} state={gameOver ? (won ? 'won' : 'lost') : ''} /></div>
 
     <div class="text-center mb-6">
       <h1 class="text-2xl font-bold text-white mb-1">Datele</h1>
@@ -242,11 +247,14 @@
 
 {#if showModal}
   <ResultModal
-    past={play.past}
     {won}
+    {play}
+    gameId={GAME_ID}
+    bucket={won ? guesses.length : MISS}
+    max={MAX_GUESSES}
+    unit="Guesses used"
     answer={dateLabel}
     shareText={getShareText()}
-    color={COLOR}
     onClose={() => showModal = false}
   />
 {/if}
