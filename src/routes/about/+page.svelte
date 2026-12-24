@@ -33,7 +33,7 @@
       </ul>
 
       <h2 class="text-xl font-semibold text-white pt-4">How it works</h2>
-      <p>There are no accounts and no logins. Your daily progress and your streaks are stored privately in your own browser using local storage. The only thing sent to us is an anonymous count of how many guesses each finished puzzle took, so that you can see how everyone did. Clear your browser data and your history resets.</p>
+      <p>There are no accounts and no logins. Your daily progress and your streaks are stored privately in your own browser using local storage. Unless you join a friend group, the only thing sent to us is an anonymous count of how many guesses each finished puzzle took, so that you can see how everyone did. If you join a <a href="/groups" class="text-indigo-400 hover:underline">friend group</a>, your nickname and results are stored with it as well. Clear your browser data and your history resets.</p>
 
       <p>Have feedback or an idea for a new game? We'd love to hear it at <a href="mailto:contact@daily-le.com" class="text-indigo-400 hover:underline">contact@daily-le.com</a>.</p>
     </div>

@@ -7,6 +7,7 @@
   export let image = 'home'     // a file in static/og, without .png
   export let type = 'website'
   export let ld = null          // extra structured data: an object or a list
+  export let noindex = false
   export let crumbs = []        // [[name, path], ...] below the homepage
 
   const site = 'https://daily-le.com'
@@ -21,7 +22,7 @@
 <svelte:head>
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={url} />
+  {#if noindex}<meta name="robots" content="noindex" />{:else}<link rel="canonical" href={url} />{/if}
   <meta property="og:site_name" content="daily-le" />
   <meta property="og:type" content={type} />
   <meta property="og:title" content={title.replace(/ \| daily-le\.com$/, '')} />

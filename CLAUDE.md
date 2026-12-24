@@ -25,3 +25,6 @@
   Preview pictures are in `static/og`, drawn by `scripts/og_images.py`. Run it for a new game or a changed scene.
 - Share text must never contain the answer or the guesses. It is built in `src/lib/shared/share.js`. Shared links look like
   `/<game>?puzzle=<number>&vs=<score>` and show the friend what to beat. Old links must keep working.
+- Friend groups: `/groups`, `/api/groups`, `src/lib/server/groups.js`, tables in `scripts/groups.sql` (same D1 database). No accounts: the browser's
+  random key is only stored hashed. Never show or log it. A new game also has to be allowed in `src/lib/server/results.js` to count in groups.
+  Group results are deleted after 30 days, as the privacy page promises.

@@ -3,6 +3,7 @@
   import '$lib/shared/panel.css'
   import { onMount, tick } from 'svelte'
   import Scene from './Scene.svelte'
+  import GroupNote from './GroupNote.svelte'
   import { panelHTML, confettiHTML, animateCount } from '$lib/shared/panel.js'
   import { myRecord, syncResults, noteStanding, standing, textFor } from '$lib/utils/results.js'
   import { outcomeLine, sendText, sendCard, drawCard } from '$lib/shared/share.js'
@@ -77,6 +78,7 @@
       <p class="answer"><slot>{answer}</slot></p>
       {#if play.vs != null}<p class="rp-vs">{outcomeLine(gameId, play.vs, share.score)}</p>{/if}
       <div class="rp" bind:this={root}>{@html html}</div>
+      {#if !play.past}<GroupNote {gameId} {play} {bucket} />{/if}
       <div class="actions">
         <button class="btn go" on:click={send}>{copied ? 'Copied' : 'Challenge a friend'}</button>
         <button class="btn pic" on:click={picture} disabled={drawing}>Picture</button>

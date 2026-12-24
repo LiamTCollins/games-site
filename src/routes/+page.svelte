@@ -7,6 +7,7 @@
   import { loadGameState, loadStreak, isFinished } from '$lib/utils/storage.js'
   import { myRecord } from '$lib/utils/results.js'
   import { shareText, sendText } from '$lib/shared/share.js'
+  import { myToken, syncGroups, standingLine } from '$lib/utils/groups.js'
   import Scene from '$lib/components/Scene.svelte'
 
   export let data
@@ -14,6 +15,7 @@
   let results = {}    // game id -> '', 'won' or 'lost'
   let gameStreaks = {}
   let copied = false
+  let groups = []
   const todayKey = getTodayKey()
   const dayNumber = getDailyNumber()
   const timing = id => id === 'reaction' || id === 'blindtap'
@@ -28,6 +30,7 @@
     }
     results = r
     gameStreaks = st
+    if (myToken()) syncGroups().then(g => (groups = g ?? []))
   })
 
   $: playedCount = games.filter(g => results[g.id]).length
@@ -80,6 +83,13 @@
           {#each games as g}<i class={results[g.id] ?? ''}></i>{/each}
         </div>
         <button class="share-day" class:off={playedCount === 0} on:click={shareDay} disabled={playedCount === 0}>{copied ? 'Copied' : 'Share your day'}</button>
+      </div>
+      <div class="friends">
+        {#each groups.slice(0, 3) as g}
+          <a href="/groups/{g.id}"><strong>{g.name}</strong> {standingLine(g)} →</a>
+        {:else}
+          <a href="/groups"><strong>Play with friends</strong> See who wins each day →</a>
+        {/each}
       </div>
     </header>
 
@@ -195,6 +205,10 @@
   .track .lost { background: #d98f78; }
   .share-day { color: var(--accent); font-weight: 600; font-size: 0.88rem; background: none; border: 0; cursor: pointer; padding: 0.3rem 0.6rem; }
   .share-day.off { visibility: hidden; }
+
+  .friends { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; margin-top: 0.4rem; }
+  .friends a { max-width: 100%; padding: 0.55rem 1.1rem; border-radius: 99px; background: var(--accent-tint); color: var(--accent-deep); font-size: 0.9rem; overflow-wrap: anywhere; }
+  .friends a:hover { background: #dbe6ec; }
 
   .sisters {
     margin-top: 3rem;
