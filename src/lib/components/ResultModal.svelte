@@ -6,10 +6,7 @@
   import GroupNote from './GroupNote.svelte'
   import { panelHTML, confettiHTML, animateCount } from '$lib/shared/panel.js'
   import { myRecord, syncResults, noteStanding, standing, textFor } from '$lib/utils/results.js'
-  import { outcomeLine, sendText, sendCard, drawCard } from '$lib/shared/share.js'
-  import { sceneSVG } from '$lib/shared/scenes.js'
-  import sceneCss from '$lib/shared/scenes.css?raw'
-  import { dateOfPuzzle } from '$lib/utils/play.js'
+  import { outcomeLine, sendText } from '$lib/shared/share.js'
 
   export let won
   export let gameId
@@ -22,7 +19,6 @@
   export let onClose = () => {}
 
   let copied = false
-  let drawing = false
   let root
   let html = ''
   let party = false
@@ -49,19 +45,6 @@
       setTimeout(() => (copied = false), 2000)
     }
   }
-
-  async function picture() {
-    drawing = true
-    try {
-      const [name, number, big] = share.head.split(' ')
-      const blob = await drawCard({
-        svg: sceneSVG(gameId), css: sceneCss, won, name, date: dateOfPuzzle(play.number), headline: number, big, grid: share.grid,
-        pct: rank?.pct, who: rank?.day ? (play.past ? 'of players that day' : 'of players today') : 'of all players so far',
-        streak: play.past ? 0 : myRecord(gameId).streak, site: `daily-le.com/${gameId}`
-      })
-      await sendCard(blob, `${name.toLowerCase()}-${play.number}`, text())
-    } finally { drawing = false }
-  }
 </script>
 
 <svelte:window on:keydown={e => e.key === 'Escape' && onClose()} />
@@ -81,7 +64,6 @@
       {#if !play.past}<GroupNote {gameId} {play} {bucket} />{/if}
       <div class="actions">
         <button class="btn go" on:click={send}>{copied ? 'Copied' : 'Challenge a friend'}</button>
-        <button class="btn pic" on:click={picture} disabled={drawing}>Picture</button>
       </div>
     </div>
   </div>
@@ -96,7 +78,6 @@
   .answer { color: var(--ink-soft); font-weight: 600; margin: 0.1rem 0 1rem; }
   .close { position: sticky; float: right; top: 8px; margin: 8px 8px -40px 0; z-index: 2; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255, 253, 249, 0.92); color: var(--ink); font-size: 1.3rem; line-height: 1; cursor: pointer; }
   .actions { display: flex; gap: 0.5rem; position: sticky; bottom: 0; margin: 1rem -1.25rem -1.25rem; padding: 0.75rem 1.25rem 1.1rem; background: linear-gradient(transparent, var(--paper-raised) 25%); }
-  .pic { background: none; border: 1px solid var(--accent); color: var(--accent); padding: 0.8rem 1rem; border-radius: 8px; font-size: 1rem; }
   .go { flex: 1; background: var(--accent); color: var(--paper); padding: 0.8rem; border-radius: 8px; font-size: 1rem; }
   .go:hover { background: var(--accent-deep); }
   @keyframes rise { from { transform: translateY(24px); opacity: 0; } }

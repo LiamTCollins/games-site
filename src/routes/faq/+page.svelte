@@ -10,7 +10,7 @@
     { q: 'How do streaks work?', a: 'Each game tracks a streak: the number of consecutive days you have played and won. Miss a day, or fail a puzzle, and the streak resets. Streaks are a fun way to build a daily habit.' },
     { q: 'Why can I only enter certain answers?', a: 'Games with a text box use an autocomplete list of valid answers. If what you type does not appear in the list, it is not a recognised answer. This prevents typos and spelling from costing you a guess.' },
     { q: 'Is daily-le.com free?', a: 'Yes, completely free. The site may display advertising to cover hosting costs, but all games are free to play with no paywalls.' },
-    { q: 'How can I share my results?', a: 'After finishing a game, press Challenge a friend. It shares a row of colored squares that does not give the answer away, plus a link to the same puzzle that shows your friend the score to beat. You can also save your result as a picture.' },
+    { q: 'How can I share my results?', a: 'After finishing a game, press Challenge a friend. It shares a row of colored squares that does not give the answer away, plus a link to the same puzzle that shows your friend the score to beat.' },
     { q: 'Can I play against my friends?', a: 'Yes. Start a group on the Groups page and send the link to your friends. Everyone picks a nickname, and the group shows who is ahead today and this week. You do not need an account.' },
     { q: 'How do I suggest a new game or report a bug?', a: 'We welcome feedback and ideas. You can reach us at contact@daily-le.com.' }
   ]
