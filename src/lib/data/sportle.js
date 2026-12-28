@@ -75,25 +75,25 @@ export const sports = [
       "The court consists of an inflatable platform with a trampoline on each side of a net.",
       "Teams score by landing the ball on the opponent's side; players bounce on the trampoline to spike.",
       "It blends volleyball, football, and gymnastics.",
-      "A samba DJ performs live music during matches, making it the only sport with a permanent in-game DJ.",
+      "The referee, called the samba referee, also plays music and percussion during the match.",
       "It was invented by Belgian Filip Eyckmans around 2004 and is popular in Brazil, Spain, and the Netherlands."
     ]
   },
   {
     answer: "Underwater Hockey",
     clues: [
-      "Twelve players per team compete at the bottom of a swimming pool.",
+      "Each team has ten players, and six from each side are in the water at once, playing on the bottom of a swimming pool.",
       "They use short sticks and a heavy lead puck, pushing it along the pool floor toward a goal trough.",
       "Players are not allowed to obstruct opponents from the puck: interference fouls are strictly enforced.",
-      "It was invented in 1954 in Portsmouth, England, by the British Navy as a fitness exercise.",
-      "It is also called Octopush, its original British nickname."
+      "It was invented in 1954 in Portsmouth, England, by Alan Blake of the Southsea Sub-Aqua Club, to keep divers fit through the winter.",
+      "It is also called Octopush, its original British name."
     ]
   },
   {
     answer: "Chess Boxing",
     clues: [
       "Competitors alternate between rounds of chess and rounds of boxing.",
-      "A match begins with four minutes of chess, then three minutes of boxing, and so on for eleven rounds.",
+      "A match has up to eleven rounds, switching between the chessboard and the ring, with a short break between rounds.",
       "Victory can be achieved by checkmate, knockout, technical knockout, or on points.",
       "A player who runs out of time on their chess clock also loses.",
       "It was invented in 2003 by Dutch performance artist Iepe Rubingh, inspired by a comic by Enki Bilal."
@@ -326,7 +326,7 @@ export const sports = [
       "The ball is hollow, dotted for speed identification, and notoriously low-bouncing.",
       "Players use stringed rackets shorter than tennis rackets.",
       "It was developed at Harrow School in England in the 19th century.",
-      "It is repeatedly proposed for the Olympics but has not yet been included."
+      "After several failed bids, it was added to the Olympic program for the first time for Los Angeles 2028."
     ]
   },
   {
