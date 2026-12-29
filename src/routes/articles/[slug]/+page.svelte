@@ -7,7 +7,7 @@
 
 <Seo path="/articles/{data.slug}" title="{a.title} | daily-le.com" description={a.description} type="article" image={a.game.route.slice(1)}
   crumbs={[['Articles', '/articles'], [a.title, `/articles/${data.slug}`]]}
-  ld={{ '@type': 'Article', headline: a.title, description: a.description, datePublished: a.published, image: `https://daily-le.com/og/${a.game.route.slice(1)}.png`, mainEntityOfPage: `https://daily-le.com/articles/${data.slug}`, author: { '@type': 'Person', name: 'Liam Collins' }, publisher: { '@type': 'Organization', name: 'daily-le', url: 'https://daily-le.com/' } }} />
+  ld={{ '@type': 'Article', headline: a.title, description: a.description, datePublished: a.published, image: `https://daily-le.com/og/${a.game.route.slice(1)}.png`, mainEntityOfPage: `https://daily-le.com/articles/${data.slug}`, author: { '@type': 'Organization', name: 'daily-le' }, publisher: { '@type': 'Organization', name: 'daily-le', url: 'https://daily-le.com/' } }} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-2xl mx-auto">

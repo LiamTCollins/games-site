@@ -28,3 +28,4 @@
 - Friend groups: `/groups`, `/api/groups`, `src/lib/server/groups.js`, tables in `scripts/groups.sql` (same D1 database). No accounts: the browser's
   random key is only stored hashed. Never show or log it. A new game also has to be allowed in `src/lib/server/results.js` to count in groups.
   Group results are deleted after 30 days, as the privacy page promises.
+- Do not put the owner's name or personal details anywhere on the site, including structured data. Use the site's name.
