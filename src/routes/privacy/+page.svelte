@@ -11,7 +11,7 @@
     </div>
 
     <h1 class="text-3xl font-bold text-white mb-2">Privacy Policy</h1>
-    <p class="text-sm text-slate-500 mb-6">Last updated: December 23, 2026</p>
+    <p class="text-sm text-slate-500 mb-6">Last updated: December 31, 2026</p>
 
     <div class="space-y-4 text-slate-300 leading-relaxed text-sm">
       <p>This Privacy Policy explains how daily-le.com ("we", "us", or "the site") handles information when you visit the site and play its games.</p>
@@ -25,6 +25,9 @@
       <p>Groups are optional. If you start or join one, we store the group's name, the nickname you pick, when you joined, and your results in the daily games: the game, the puzzle number, and how many guesses you used or how close you were. Anyone who has the group's link can see its name, the nicknames, and those results, so please do not use your full name.</p>
       <p>Your browser keeps a random private key that proves which nickname is yours. We store only a scrambled (hashed) form of it. We do not store your IP address or any contact details with a group.</p>
       <p>Results in groups are kept for about 30 days. When you leave a group, your nickname is deleted from it, and when you are in no group, your results are deleted too. You can leave from the group's page. If you cleared your browser and can no longer do that, ask the person who started the group to remove you, or email us with the group's link.</p>
+
+      <h2 class="text-lg font-semibold text-white pt-3">Suggestions</h2>
+      <p>If you send something through the suggestion box, we store what you wrote, which game you were on, and when. We do not store who sent it, so please leave out names, email addresses, and other personal details. Suggestions are deleted after a year at the latest.</p>
 
       <h2 class="text-lg font-semibold text-white pt-3">Advertising and cookies</h2>
       <p>We use Google AdSense to show ads. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.</p>

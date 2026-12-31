@@ -1,6 +1,7 @@
 import { guides } from '$lib/data/guides.js'
 import { archiveGames } from '$lib/data/archive.js'
 import { articles } from '$lib/data/articles.js'
+import { topics } from '$lib/data/physics-topics.js'
 
 const SITE = 'https://daily-le.com'
 
@@ -9,13 +10,13 @@ const gameRoutes = [
   '/datele', '/languagle', '/statele', '/elemently', '/capitdle', '/distantle'
 ]
 
-const staticRoutes = ['/', '/about', '/privacy', '/terms', '/contact', '/faq', '/groups', '/how-to-play', '/archive', '/articles', '/physics', '/sports', '/languages']
+const staticRoutes = ['/', '/about', '/privacy', '/terms', '/contact', '/faq', '/groups', '/how-to-play', '/archive', '/articles', '/physics', '/physicsle/practice', '/sports', '/languages']
 
 export function GET() {
   const guideRoutes = Object.keys(guides).map(slug => `/how-to-play/${slug}`)
   const archiveRoutes = Object.keys(archiveGames).map(slug => `/archive/${slug}`)
   const articleRoutes = Object.keys(articles).map(slug => `/articles/${slug}`)
-  const urls = [...staticRoutes, ...gameRoutes, ...guideRoutes, ...archiveRoutes, ...articleRoutes]
+  const urls = [...staticRoutes, ...gameRoutes, ...guideRoutes, ...archiveRoutes, ...articleRoutes, ...topics.map(t => `/physics/${t.id}`)]
 
   // Games and the archive change every day (yesterday's answer moves in). Articles have a
   // date. Everything else has no lastmod: search engines stop trusting dates that are guesses.

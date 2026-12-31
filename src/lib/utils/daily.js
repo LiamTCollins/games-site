@@ -10,6 +10,14 @@ export const LEGACY_COUNTS = {
 }
 export const GROWTH_DAY = Math.floor((Date.UTC(2026, 11, 22) - EPOCH) / 86400000) // Dec 22, 2026 UTC
 
+// Later additions, one step per batch: from `day` on, the puzzles after the first
+// `count` are played first, and then the older order carries on where it was. To add
+// more to a game that has been extended before, add a step dated a few days after the
+// release, with the number of puzzles before the addition. Never change an old step.
+const LATER_STEPS = {
+  physicsle: [{ day: Math.floor((Date.UTC(2027, 0, 4) - EPOCH) / 86400000), count: 111 }]
+}
+
 function utcDaysSinceEpoch() {
   const now = new Date()
   const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
@@ -17,7 +25,14 @@ function utcDaysSinceEpoch() {
 }
 
 // Index of the puzzle for a given day number (days since EPOCH).
-export function indexForDay(day, total, game) {
+export function indexForDay(day, total, game, steps = LATER_STEPS[game] ?? []) {
+  const step = steps.at(-1)
+  if (step && total > step.count) {
+    const older = d => indexForDay(d, step.count, game, steps.slice(0, -1))
+    if (day < step.day) return older(day)
+    const t = (day - step.day) % total, added = total - step.count
+    return t < added ? step.count + t : older(step.day + t - added)
+  }
   const legacy = game ? LEGACY_COUNTS[game] : undefined
   if (!legacy || day < GROWTH_DAY || total <= legacy) {
     const n = legacy && day < GROWTH_DAY ? legacy : total
