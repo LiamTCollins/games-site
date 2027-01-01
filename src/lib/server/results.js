@@ -1,7 +1,7 @@
 // Counts of how players did, per game and per day. Nothing about the player is
 // stored: a row says "this many people solved Capitdle #722 in 2 guesses".
 // Day 0 holds the all-time total for a game.
-export const GAMES = new Set(['reaction', 'blindtap', 'whodunit', 'sportle', 'physicsle', 'datele', 'languagle', 'statele', 'elemently', 'capitdle', 'distantle', 'popdle', 'quotedle'])
+export const GAMES = new Set(['reaction', 'blindtap', 'whodunit', 'sportle', 'physicsle', 'datele', 'languagle', 'statele', 'elemently', 'capitdle', 'distantle', 'more-or-less', 'popdle', 'quotedle'])
 const EPOCH = Date.UTC(2025, 0, 1)
 
 export const puzzleNumber = (now = Date.now()) => Math.floor((now - EPOCH) / 86400000) + 1

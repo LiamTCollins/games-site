@@ -9,6 +9,7 @@ import { languages } from './languagle.js'
 import { cities as stateCities } from './statele.js'
 import { elements } from './elemently.js'
 import { capitals } from './capitdle.js'
+import { days as comparisons } from './more-or-less.js'
 import { physicsNotes } from './physics-notes.js'
 import { sportNotes } from './sport-notes.js'
 import { languageNotes } from './language-notes.js'
@@ -29,12 +30,19 @@ export function formatDay(day) {
   return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`
 }
 
-import { indexForDay } from '../utils/daily.js'
+import { indexForDay, FIRST_PUZZLE } from '../utils/daily.js'
 
 const pick = (arr, day, game) => arr[indexForDay(day, arr.length, game)]
 
 // Each entry(day) returns { title, subtitle?, snippet?, details: string[], explain? }
 export const archiveGames = {
+  'more-or-less': {
+    name: 'More or Less', route: '/more-or-less', noun: 'set of ten questions',
+    entry: day => {
+      const qs = pick(comparisons, day, 'more-or-less')
+      return { title: 'Ten comparisons', details: qs.map(([q, a, fact]) => `${q} ${a === 'more' ? 'More' : 'Less'}. ${fact}`) }
+    }
+  },
   whodunit: {
     name: 'Whodunit', route: '/whodunit', noun: 'famous person',
     entry: day => { const p = pick(people, day, 'whodunit'); return { title: p.answer, details: p.clues } }
@@ -110,7 +118,7 @@ export function recentPuzzles(gameId, count = ARCHIVE_DAYS, now = new Date()) {
   if (!game) return []
   const today = daysSinceEpoch(now)
   const out = []
-  for (let day = today - 1; day >= Math.max(0, today - count); day--) {
+  for (let day = today - 1; day >= Math.max((FIRST_PUZZLE[gameId] ?? 1) - 1, today - count); day--) {
     out.push({ day, number: day + 1, date: formatDay(day), ...game.entry(day) })
   }
   return out

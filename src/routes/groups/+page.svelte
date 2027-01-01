@@ -63,9 +63,9 @@
 
     <h2>How it works</h2>
     <ul>
-      <li>Play any of the <a href="/">eleven daily games</a> as usual. Your results show up in your groups by themselves.</li>
+      <li>Play any of the <a href="/">twelve daily games</a> as usual. Your results show up in your groups by themselves.</li>
       <li>Solving on the first guess or clue is worth 10 points, and each extra one takes a point off. A miss still gets 1 point for playing.</li>
-      <li>In the two timing games, you get 10 points for being within 25 milliseconds, and fewer the further off you are.</li>
+      <li>In the two timing games, you get 10 points for being within 25 milliseconds, and fewer the further off you are. In More or Less, each right answer is a point.</li>
       <li>There is a board for today and one for the week. The week starts on Monday, and last week's winner stays on show.</li>
       <li>On every day that at least two of you play, the group's streak grows.</li>
       <li>Boards never show answers, so it is safe to look before you play.</li>

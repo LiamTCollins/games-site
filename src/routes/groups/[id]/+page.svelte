@@ -62,7 +62,7 @@
   // Equal points share a place.
   $: score = p => view === 'today' ? p.today : p.week
   $: rows = board ? [...board.people].sort((a, b) => score(b) - score(a) || a.nick.localeCompare(b.nick)).map((p, _, all) => ({ ...p, rank: score(p) ? 1 + all.filter(o => score(o) > score(p)).length : null })) : []
-  const gameLine = (id, b) => timing(id) ? (b === 8 ? 'over 1 s off' : `within ${[25, 50, 100, 200, 400, 700, 1000][b - 1]} ms`) : b === 9 ? 'missed' : `in ${b}`
+  const gameLine = (id, b) => id === 'more-or-less' ? (b === 9 ? '2 or fewer right' : `${11 - b} right`) : timing(id) ? (b === 8 ? 'over 1 s off' : `within ${[25, 50, 100, 200, 400, 700, 1000][b - 1]} ms`) : b === 9 ? 'missed' : `in ${b}`
   const cell = (id, b) => b === undefined ? '' : b === 9 || (timing(id) && b > 5) ? 'lost' : 'won'
 </script>
 

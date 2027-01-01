@@ -3,7 +3,7 @@
   // play today, and past puzzles.
   import { onMount } from 'svelte'
   import { games } from '$lib/data/games.js'
-  import { getDailyNumber, getTodayKey } from '$lib/utils/daily.js'
+  import { getDailyNumber, getTodayKey, FIRST_PUZZLE } from '$lib/utils/daily.js'
   import { storeId } from '$lib/utils/play.js'
   import { loadGameState, isFinished } from '$lib/utils/storage.js'
 
@@ -11,8 +11,9 @@
   export let past = false
 
   const route = `/${gameId}`
-  const hasPast = gameId !== 'reaction' && gameId !== 'blindtap'
   const today = getDailyNumber()
+  const first = FIRST_PUZZLE[gameId] ?? 1
+  const hasPast = gameId !== 'reaction' && gameId !== 'blindtap' && today - first > 2
 
   let left = ''
   let next = null
@@ -35,9 +36,9 @@
   // A past puzzle that has not been finished in this browser. Skips yesterday,
   // because its answer is shown under the game.
   function randomPast() {
-    let n = 1
+    let n = first
     for (let i = 0; i < 40; i++) {
-      n = 1 + Math.floor(Math.random() * (today - 2))
+      n = first + Math.floor(Math.random() * (today - first - 1))
       if (!isFinished(loadGameState(storeId(gameId, n)), 'past')) break
     }
     location.href = `${route}?puzzle=${n}`

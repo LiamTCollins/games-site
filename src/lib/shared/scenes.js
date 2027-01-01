@@ -33,6 +33,12 @@ const SCENES = {
     `<g class="suspect"><path d="M196 110V74q0-14 16-14t16 14v36z" fill="#0c1b24"/><circle cx="212" cy="50" r="10" fill="#0c1b24"/><path d="M194 45h36M202 44v-9q10-6 20 0v9z" fill="#0c1b24" stroke="#0c1b24" stroke-width="4" stroke-linecap="round"/><text class="mark" x="212" y="94" text-anchor="middle" font-size="26" font-weight="700" fill="${C.gold}">?</text></g>` +
     `<g class="fog">${many(5, i => `<ellipse class="drift" style="animation-delay:-${i * 5}s" cx="${40 + i * 75}" cy="${88 + (i % 2) * 12}" rx="80" ry="20" fill="#9db8c2" opacity=".55"/>`)}</g>`,
 
+  'more-or-less': () => r(0, 0, 360, 120, C.sky2) + p('M0 96q90-22 180-8t180-6v38H0z', C.green) + r(0, 108, 360, 12, C.green2) +
+    p('M172 108l5-72h6l5 72z', C.ink) + r(150, 104, 60, 6, C.ink, 'rx="3"') +
+    `<g class="beam">${r(78, 33, 204, 5, C.ink, 'rx="2.5"')}` +
+    `<g class="pan">${line('M80 36L54 72M80 36l26 36', C.ink, 1.4)}${p('M48 72h64q-8 12-32 12t-32-12z', C.red)}${c(66, 62, 10, C.white)}${c(81, 56, 15, C.white)}${c(96, 63, 9, C.white)}${r(58, 62, 46, 10, C.white, 'rx="5"')}</g>` +
+    `<g class="pan pan-r">${line('M280 36l-26 36M280 36l26 36', C.ink, 1.4)}${p('M248 72h64q-8 12-32 12t-32-12z', C.gold)}${p('M262 72V58q0-12 14-12h10q5-6 12-4 9 2 9 12v10q0 4 4 4v3q-8 1-8-7v-5h-3v13h-7v-9h-15v9z', '#7f8f98')}${c(300, 50, 1.3, C.ink)}${p('M287 47q-7 6-1 14 7-3 7-12z', '#6b7b84')}</g></g>` + c(180, 35, 5, C.gold),
+
   sportle: () => r(0, 0, 360, 120, C.sky) + cloud(40, 8, 1) + cloud(255, 4, 0.8) + p('M0 34q180 34 360 0v48H0z', C.blue) +
     many(150, i => c(((i % 50) * 7.4 + (i % 2) * 3).toFixed(1), (42 + Math.floor(i / 50) * 10 + 10.8 * Math.sin((i % 50) / 49 * Math.PI)).toFixed(1), 2.4, [C.cream, C.gold, C.red, C.pink][Math.floor(rnd(i) * 4)], i % 7 ? '' : `class="cheer" style="animation-delay:-${rnd(i).toFixed(2)}s"`)) +
     r(0, 82, 360, 38, C.green) + many(6, i => r(i * 60, 82, 30, 38, C.green2, 'opacity=".45"')) + line('M0 86h360', C.white, 2) + `<ellipse cx="180" cy="110" rx="56" ry="9" fill="none" stroke="${C.white}" stroke-width="2"/>` +
@@ -87,7 +93,7 @@ const SCENES = {
     many(5, i => r(24 + (i % 2) * 5, 94 - i * 11, 48, 10, [C.blue, C.red, C.gold, C.green, C.sand][i], 'rx="1.5"')) + p('M306 104l5-34h22l5 34z', C.blue) + line('M318 70q10-40 28-52-4 28-24 52', C.cream, 5),
 }
 
-export const SCENE_LABELS = { reaction: 'A stopwatch', blindtap: 'A closed eye at night', whodunit: 'A stranger under a street lamp', sportle: 'A ball in a full stadium', physicsle: 'A row of swinging steel balls', datele: 'A clock tower with the sun moving across the sky', languagle: 'Speech bubbles in different scripts', statele: 'A car on a desert road', elemently: 'A flask filling up in a lab', capitdle: 'A capital city at dusk', distantle: 'A plane flying between two pins', popdle: 'A crowd in front of a globe', quotedle: 'An open book by candlelight' }
+export const SCENE_LABELS = { 'more-or-less': 'A scale with a cloud on one side and an elephant on the other', reaction: 'A stopwatch', blindtap: 'A closed eye at night', whodunit: 'A stranger under a street lamp', sportle: 'A ball in a full stadium', physicsle: 'A row of swinging steel balls', datele: 'A clock tower with the sun moving across the sky', languagle: 'Speech bubbles in different scripts', statele: 'A car on a desert road', elemently: 'A flask filling up in a lab', capitdle: 'A capital city at dusk', distantle: 'A plane flying between two pins', popdle: 'A crowd in front of a globe', quotedle: 'An open book by candlelight' }
 
 export function sceneSVG(id) {
   return `<svg viewBox="0 0 360 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${SCENE_LABELS[id]}">${SCENES[id]()}</svg>`

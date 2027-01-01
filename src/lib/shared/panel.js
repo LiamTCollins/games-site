@@ -4,6 +4,7 @@
 //
 // Results are counted in buckets 1 to 9. In guessing games the bucket is the number
 // of guesses (or clues) used, and MISS means not solved. The timing games use TIMING.
+import { COUNTED } from './share.js'
 export const MISS = 9
 export const TIMING = [25, 50, 100, 200, 400, 700, 1000] // ms off; bucket 8 is anything above
 export const timingBucket = ms => { const i = TIMING.findIndex(t => ms <= t); return i < 0 ? 8 : i + 1 }
@@ -12,6 +13,7 @@ export const ENOUGH = 20 // players needed before a comparison means anything
 const sum = a => a.reduce((x, y) => x + y, 0)
 export const labelsFor = (game, max) => game === 'reaction' || game === 'blindtap'
   ? [...TIMING.map(t => t + ''), '1s+'].map((l, i) => [i + 1, l])
+  : COUNTED.has(game) ? [[MISS, '0-2'], ...[8, 7, 6, 5, 4, 3, 2, 1].map(b => [b, 11 - b + ''])]
   : [...Array.from({ length: max }, (_, i) => [i + 1, i + 1 + '']), [MISS, '✗']]
 
 // Share of players who did strictly worse, and share with the same result.
@@ -27,9 +29,10 @@ export function standing(r, bucket) {
   return counts && bucket !== MISS ? { pct: rank(counts, bucket).better, day: counts === r.today } : null
 }
 
-// history: { [day]: bucket } for this browser. Timing games count as won under 400 ms.
+// history: { [day]: bucket } for this browser. Timing games count as won under 400 ms,
+// and the ten-question game from six right.
 export function record(game, history, today) {
-  const won = b => b !== undefined && (game === 'reaction' || game === 'blindtap' ? b <= 5 : b !== MISS)
+  const won = b => b !== undefined && (game === 'reaction' || game === 'blindtap' || COUNTED.has(game) ? b <= 5 : b !== MISS)
   const days = Object.keys(history).map(Number).sort((a, b) => a - b)
   let streak = 0, best = 0, run = 0
   days.forEach((d, i) => { run = won(history[d]) ? (days[i - 1] === d - 1 ? run + 1 : 1) : 0; best = Math.max(best, run) })
@@ -38,9 +41,10 @@ export function record(game, history, today) {
 }
 
 const GOALS = [3, 7, 14, 30, 50, 100, 200, 365]
-function streakLine(n) {
+function streakLine(n, counted) {
   if (GOALS.includes(n)) return `${n} days in a row. That is a milestone.`
   const next = GOALS.find(g => g > n)
+  if (!n && counted) return 'Get six or more right tomorrow to start a streak.'
   if (!n) return 'Solve tomorrow\'s to start a streak.'
   return next ? `${next - n} more ${next - n === 1 ? 'day' : 'days'} to a ${next}-day streak.` : `${n} days in a row!`
 }
@@ -50,7 +54,7 @@ function streakLine(n) {
 //   past: true for an old puzzle
 //   stats: { played, wins, streak, best, week }; dayName(day) gives a weekday letter
 export function panelHTML(o) {
-  const won = o.bucket !== MISS
+  const counted = COUNTED.has(o.game), won = counted || o.bucket !== MISS
   const src = o.today && sum(o.today) >= ENOUGH ? 'today' : o.all && sum(o.all) >= ENOUGH ? 'all' : null
   let top = ''
   if (src) {
@@ -59,7 +63,7 @@ export function panelHTML(o) {
     const line = !won ? `You are not alone: ${k.same}% missed ${src === 'today' ? 'this one' : 'theirs'}` : k.better > 0 ? 'You did better than' : 'Everyone matched you or did better'
     top = `<div class="rp-top">
       ${won && k.better > 0 ? `<p class="rp-lead">${line}</p><p class="rp-big"><span data-count="${k.better}">${k.better}</span>%</p><p class="rp-lead">${who}</p>` : `<p class="rp-lead rp-solo">${line}</p>`}
-      <div class="rp-bars" role="img" aria-label="How players did. ${labelsFor(o.game, o.max).map(([b, l]) => `${b === MISS ? 'Missed' : l}: ${Math.round(100 * counts[b - 1] / k.total)}%`).join(', ')}">
+      <div class="rp-bars" role="img" aria-label="How players did. ${labelsFor(o.game, o.max).map(([b, l]) => `${b === MISS && !counted ? 'Missed' : l}: ${Math.round(100 * counts[b - 1] / k.total)}%`).join(', ')}">
         ${labelsFor(o.game, o.max).map(([b, l], i) => { const pct = Math.round(100 * counts[b - 1] / k.total); return `<div class="rp-col${b === o.bucket ? ' me' : ''}"><span class="rp-pct">${pct}%</span><i style="--h:${(100 * counts[b - 1] / peak).toFixed(1)}%;--d:${i * 60}ms"></i><b>${l}</b></div>` }).join('')}
       </div>
       <p class="rp-note">${o.unit} · ${k.total.toLocaleString('en-US')} ${src === 'today' ? `players ${when}` : 'games played'} · yours is highlighted</p>
@@ -70,10 +74,10 @@ export function panelHTML(o) {
   }
   const s = o.stats
   const mine = s ? `<dl class="rp-stats">
-      ${[[s.played, 'Played'], [s.played ? Math.round(100 * s.wins / s.played) + '%' : '0%', 'Solved'], [s.streak, 'Streak'], [s.best, 'Best']].map(([v, l]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}
+      ${[[s.played, 'Played'], [s.played ? Math.round(100 * s.wins / s.played) + '%' : '0%', counted ? '6 or more' : 'Solved'], [s.streak, 'Streak'], [s.best, 'Best']].map(([v, l]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}
     </dl>
     <div class="rp-week" aria-label="Your last seven days">${s.week.map(d => `<span class="${d.state}${d.day === o.day ? ' now' : ''}"><i>${d.state === 'won' ? '✓' : d.state === 'lost' ? '✗' : ''}</i>${o.dayName(d.day)}</span>`).join('')}</div>
-    <p class="rp-streak">${streakLine(s.streak)}</p>` : ''
+    <p class="rp-streak">${streakLine(s.streak, counted)}</p>` : ''
   return top + mine
 }
 

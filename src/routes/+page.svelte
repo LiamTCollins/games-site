@@ -51,7 +51,7 @@
         name: 'daily-le',
         alternateName: ['daily-le.com', 'dailyle', 'daily le'],
         url: 'https://daily-le.com/',
-        description: 'Eleven free daily puzzle games covering geography, history, science, sports, and language.'
+        description: 'Twelve free daily puzzle games covering geography, history, science, sports, and language.'
       },
       {
         '@type': 'ItemList',
@@ -67,7 +67,7 @@
   ]
 </script>
 
-<Seo path="/" title="Daily Le Games: 11 Free Puzzles, New Every Day | daily-le" description="Play 11 free -le games in one place. Guess the date, physics idea, capital, language, famous person, sport, element and more. New puzzles every day." ld={jsonLd} />
+<Seo path="/" title="Daily Le Games: 12 Free Puzzles, New Every Day | daily-le" description="Play 12 free -le games in one place. Guess the date, physics idea, capital, language, famous person, sport, element and more. New puzzles every day." ld={jsonLd} />
 
 <main class="min-h-screen py-12 px-5">
   <div class="max-w-4xl mx-auto">
@@ -76,7 +76,7 @@
     <header class="masthead">
       <p class="eyebrow">Daily Puzzles</p>
       <h1 class="wordmark">daily<span class="wordmark-accent">-le</span></h1>
-      <p class="lede">Eleven free puzzles. A new one every day.</p>
+      <p class="lede">Twelve free puzzles. A new one every day.</p>
       <div class="today">
         <p><strong>Day {dayNumber}</strong> · {playedCount === games.length ? `All ${games.length} played. See you tomorrow!` : `${playedCount} of ${games.length} played today`}</p>
         <div class="track" aria-hidden="true">
@@ -104,14 +104,15 @@
     <section class="intro">
       <h2>What is daily-le?</h2>
       <p>
-        daily-le is a free collection of eleven daily -le games: short puzzles in the spirit of Wordle, each
+        daily-le is a free collection of twelve daily -le games: short puzzles in the spirit of Wordle, each
         about a different subject. Every game resets at midnight UTC,
         and every player in the world gets the same puzzle on the same day, so you can compare results
         with friends without spoiling anything. Most games take one to three minutes. There are no
         accounts and nothing to install: your streaks are saved in your own browser.
       </p>
       <p>
-        The games cover a deliberately wide range. <a href="/whodunit">Whodunit</a> asks you to name a
+        The games cover a deliberately wide range. <a href="/more-or-less">More or Less</a> asks ten strange
+        questions, such as whether a cloud outweighs a jumbo jet. <a href="/whodunit">Whodunit</a> asks you to name a
         famous person from first-person clues about their life. <a href="/physicsle">Physicsle</a> describes a
         physics phenomenon, from the Doppler effect to precession, one clue at a time.
         <a href="/datele">Datele</a> gives you a historical event and asks for the month and year.

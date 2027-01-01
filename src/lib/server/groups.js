@@ -98,7 +98,7 @@ export async function removeMember(db, player, id, member) {
 // Saves finished games. The first result for a puzzle counts, so sending twice is harmless.
 export async function addScores(db, player, list, now = Date.now()) {
   const today = puzzleNumber(now)
-  const good = (Array.isArray(list) ? list.slice(0, 22) : []).filter(r => r && r.game !== 'popdle' && r.game !== 'quotedle' && validGameDay(r.game, r.day, now) && r.day <= today && validBucket(r.bucket))
+  const good = (Array.isArray(list) ? list.slice(0, 24) : []).filter(r => r && r.game !== 'popdle' && r.game !== 'quotedle' && validGameDay(r.game, r.day, now) && r.day <= today && validBucket(r.bucket))
   if (!good.length) return
   const add = db.prepare('INSERT OR IGNORE INTO group_scores (player, day, game, bucket) SELECT ?1, ?2, ?3, ?4 WHERE EXISTS (SELECT 1 FROM group_members WHERE player = ?1)')
   // A group's streak grows on each day that at least two of its people play.
