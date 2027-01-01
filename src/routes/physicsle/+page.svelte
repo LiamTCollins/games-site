@@ -71,8 +71,8 @@
   }
 </script>
 
-<Seo path="/physicsle" title="Physicsle: the Daily Physics Game (Guess the Phenomenon)" description="Physicsle is a free daily science game. Identify the physics phenomenon from progressive clues. A new concept every day." image="physicsle" crumbs={[['Physicsle', '/physicsle']]}
-  ld={{ '@type': 'VideoGame', name: 'Physicsle', url: 'https://daily-le.com/physicsle', genre: 'Science', gamePlatform: 'Web browser', playMode: 'SinglePlayer', inLanguage: 'en', isAccessibleForFree: true, image: 'https://daily-le.com/og/physicsle.png' }} />
+<Seo path="/physicsle" title="Physicsle: the Daily Physics Game, Like Wordle for Physics" description="Physicsle is a free daily physics game. Guess the physics idea from five clues, like Wordle for physics, then practice as much as you like by topic." image="physicsle" crumbs={[['Physicsle', '/physicsle']]}
+  ld={{ '@type': 'VideoGame', name: 'Physicsle', alternateName: ['Physicsdle', 'Physicdle'], url: 'https://daily-le.com/physicsle', genre: 'Science', gamePlatform: 'Web browser', playMode: 'SinglePlayer', inLanguage: 'en', isAccessibleForFree: true, image: 'https://daily-le.com/og/physicsle.png' }} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-lg mx-auto">
@@ -91,6 +91,7 @@
     <div class="text-center mb-6">
       <h1 class="text-2xl font-bold text-white mb-1">Physicsle</h1>
       <p class="text-sm text-slate-400">Name the physics phenomenon. Fewer clues = better score.</p>
+      <p class="text-sm mt-1"><a class="text-accent font-semibold" href="/physicsle/practice">Practice by topic →</a></p>
     </div>
 
     <div class="space-y-2 mb-6">
@@ -128,6 +129,7 @@
     {#if gameOver}
       <Explain title={puzzle.answer} />
       <ResultBar gameId={GAME_ID} past={play.past} {won} answer={puzzle.answer} share={getShare()} {play} color="#285b7a" onShowModal={() => showModal = true} />
+      <a class="btn btn-ghost w-full mt-4 block text-center" href="/physicsle/practice">Keep going: unlimited practice by topic →</a>
     {/if}
 
   </div>

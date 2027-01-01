@@ -7,7 +7,7 @@ import { sceneSVG } from '../src/lib/shared/scenes.js'
 const [game, target] = process.argv.slice(2)
 const read = f => readFileSync(new URL('../src/lib/shared/' + f, import.meta.url), 'utf8')
 const note = 'Made by scripts/share-results.mjs in the games-site repo. Edit it there.'
-const js = read('panel.js') + '\n' + read('share.js')
+const js = read('panel.js') + '\n' + read('share.js') + '\n' + read('suggest.js')
 const names = [...js.matchAll(/^export (?:async )?(?:const|function) (\w+)/gm)].map(m => m[1])
 writeFileSync(target + '.js', `// ${note}\nwindow.ResultsPanel = (() => {\n${js.replace(/^export /gm, '')}\nreturn { ${names.join(', ')}, sceneSVG: () => ${JSON.stringify(sceneSVG(game))} }\n})()\n`)
 writeFileSync(target + '.css', `/* ${note} */\n${read('scenes.css')}\n${read('panel.css')}`)

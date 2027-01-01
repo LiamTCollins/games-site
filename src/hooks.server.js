@@ -10,5 +10,7 @@ export async function handle({ event, resolve }) {
   for (const [name, value] of Object.entries(securityHeaders)) {
     response.headers.set(name, value)
   }
+  // Cloudflare also serves the site at its own address. Only daily-le.com belongs in search.
+  if (event.url.hostname.endsWith('.pages.dev')) response.headers.set('X-Robots-Tag', 'noindex')
   return response
 }

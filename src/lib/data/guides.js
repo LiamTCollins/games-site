@@ -59,9 +59,10 @@ export const guides = {
     tagline: 'Name the physics phenomenon.',
     description: 'Learn how to play Physicsle, the daily science game where you identify a physics phenomenon from progressive clues.',
     sections: [
-      { h: 'What is Physicsle?', p: 'Physicsle is a daily game for the scientifically curious. Each puzzle describes a physics phenomenon, from everyday effects like friction and buoyancy to mind-bending concepts like quantum tunneling, Hawking radiation, and wave-particle duality, and asks you to name it.' },
+      { h: 'What is Physicsle?', p: 'Physicsle is a daily physics game in the spirit of Wordle. Each puzzle describes a physics phenomenon, from everyday effects like friction and buoyancy to mind-bending concepts like quantum tunneling, Hawking radiation, and wave-particle duality, and asks you to name it.' },
       { h: 'How to play', p: 'You begin with one clue. Type your answer into the autocomplete field, which only accepts recognised phenomena. A wrong guess reveals the next clue, so you are rewarded for identifying the concept early. The clues progress from a plain-language description toward the precise scientific name and historical context.' },
       { h: 'Strategy and tips', p: 'The first clue usually describes the observable effect in everyday terms. Ask yourself which branch of physics it belongs to: mechanics, thermodynamics, electromagnetism, optics, or quantum theory. Later clues often name the scientist associated with the discovery, which can be a decisive hint if you know your physics history.' },
+      { h: 'Practice by topic', p: 'One puzzle a day not enough? Physicsle Practice has unlimited puzzles in eight topics: motion, fluids, heat, waves, electricity, quantum, nuclear, and space. Practice does not count toward your streak, and it leaves out puzzles that are coming up in the daily game.' },
       { h: 'Learn as you play', p: 'Physicsle is designed to teach. Whether you are a student, a teacher, or simply someone who enjoys science, each daily puzzle reinforces a key concept and the story behind it.' }
     ]
   },

@@ -3,6 +3,7 @@
   // and links to the guide and the archive. Rendered on the server so it is
   // part of the page's real content, not just the interactive puzzle.
   import { page } from '$app/stores'
+  import Suggest from './Suggest.svelte'
 
   export let id
 
@@ -44,6 +45,7 @@
       {/each}
     </div>
   {/if}
+  <Suggest game={id} />
 </section>
 
 <style>

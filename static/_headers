@@ -4,3 +4,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Keep the copy at Cloudflare's own address out of search engines
+https://games-site-5ww.pages.dev/*
+  X-Robots-Tag: noindex
