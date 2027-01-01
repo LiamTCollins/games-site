@@ -10,6 +10,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 fonts = pathlib.Path(sys.argv[1]).resolve()
 LINES = {
+    'more-or-less': ('More or Less', 'Does a cloud outweigh a 747?'),
     'reaction': ('Reactionle', 'Stop the clock at exactly 5 seconds'), 'blindtap': ('Blindtap', 'Tap at 5 seconds. No clock.'),
     'whodunit': ('Whodunit', 'Guess the famous person from the clues'), 'sportle': ('Sportle', 'Can you name the sport?'),
     'physicsle': ('Physicsle', 'Guess the physics behind the clues'), 'datele': ('Datele', 'When did it happen?'),
@@ -47,5 +48,5 @@ with sync_playwright() as p:
     for g, (name, line) in LINES.items():
         if g in SITE and g not in extra: continue
         shoot(page, scene(g) + foot(name, line, 'Play today'), extra.get(g, out / f'{g}.png'))
-    shoot(page, '<div class="grid">' + ''.join(scene(g) for g in ['capitdle', 'physicsle', 'datele', 'languagle', 'distantle', 'sportle', 'elemently', 'whodunit', 'statele']) + '</div>' + foot('daily-le', '11 free puzzles, new every day', 'daily-le.com'), out / 'home.png')
+    shoot(page, '<div class="grid">' + ''.join(scene(g) for g in ['capitdle', 'physicsle', 'datele', 'languagle', 'distantle', 'more-or-less', 'elemently', 'whodunit', 'statele']) + '</div>' + foot('daily-le', '12 free puzzles, new every day', 'daily-le.com'), out / 'home.png')
     b.close()

@@ -1,5 +1,6 @@
-// The eleven games, in homepage order.
+// The twelve games, in homepage order.
 export const games = [
+  { id: 'more-or-less', name: 'More or Less', emoji: '⚖️', color: '#285b7a', route: '/more-or-less', description: 'Ten strange comparisons. More or less?' },
   { id: 'reaction',  name: 'Reactionle',  emoji: '⏱️', color: '#22c55e', route: '/reaction',  description: 'Stop the timer at exactly 5 seconds.' },
   { id: 'blindtap',  name: 'Blindtap',    emoji: '👆', color: '#3b82f6', route: '/blindtap',  description: 'No timer. Tap after exactly 5 seconds.' },
   { id: 'whodunit',  name: 'Whodunit',    emoji: '🕵️', color: '#a855f7', route: '/whodunit',  description: 'Identify a famous person from clues.' },

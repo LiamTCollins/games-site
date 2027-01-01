@@ -1,11 +1,12 @@
 import { guides } from '$lib/data/guides.js'
-import { archiveGames } from '$lib/data/archive.js'
+import { archiveGames, yesterdayPuzzle } from '$lib/data/archive.js'
 import { articles } from '$lib/data/articles.js'
 import { topics } from '$lib/data/physics-topics.js'
 
 const SITE = 'https://daily-le.com'
 
 const gameRoutes = [
+  '/more-or-less',
   '/reaction', '/blindtap', '/whodunit', '/sportle', '/physicsle',
   '/datele', '/languagle', '/statele', '/elemently', '/capitdle', '/distantle'
 ]
@@ -14,7 +15,7 @@ const staticRoutes = ['/', '/about', '/privacy', '/terms', '/contact', '/faq', '
 
 export function GET() {
   const guideRoutes = Object.keys(guides).map(slug => `/how-to-play/${slug}`)
-  const archiveRoutes = Object.keys(archiveGames).map(slug => `/archive/${slug}`)
+  const archiveRoutes = Object.keys(archiveGames).filter(id => yesterdayPuzzle(id)).map(slug => `/archive/${slug}`)
   const articleRoutes = Object.keys(articles).map(slug => `/articles/${slug}`)
   const urls = [...staticRoutes, ...gameRoutes, ...guideRoutes, ...archiveRoutes, ...articleRoutes, ...topics.map(t => `/physics/${t.id}`)]
 

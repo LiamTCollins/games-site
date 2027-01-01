@@ -15,6 +15,7 @@
   export let max = 6       // most guesses or clues possible
   export let unit = 'Guesses used'
   export let answer
+  export let title = ''
   export let share         // { head, grid, score }
   export let onClose = () => {}
 
@@ -57,7 +58,7 @@
     <button class="close" aria-label="Close" on:click={onClose}>×</button>
     <div class="art"><Scene id={gameId} p={1} state={won ? 'won' : 'lost'} /></div>
     <div class="body">
-      <h2 class="title">{won ? (unit.startsWith('Milli') ? 'Right on time' : 'Solved') : play.past ? 'Not this time' : 'Not today'}</h2>
+      <h2 class="title">{title ? title : won ? (unit.startsWith('Milli') ? 'Right on time' : 'Solved') : play.past ? 'Not this time' : 'Not today'}</h2>
       <p class="answer"><slot>{answer}</slot></p>
       {#if play.vs != null}<p class="rp-vs">{outcomeLine(gameId, play.vs, share.score)}</p>{/if}
       <div class="rp" bind:this={root}>{@html html}</div>

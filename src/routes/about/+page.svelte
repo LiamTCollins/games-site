@@ -2,7 +2,7 @@
   import Seo from '$lib/components/Seo.svelte'
 </script>
 
-<Seo path="/about" title="About daily-le: Who Makes These Daily Games" description="What daily-le is, how its eleven free daily puzzle games work, what is stored in your browser, and how to get in touch." crumbs={[['About', '/about']]} />
+<Seo path="/about" title="About daily-le: Who Makes These Daily Games" description="What daily-le is, how its twelve free daily puzzle games work, what is stored in your browser, and how to get in touch." crumbs={[['About', '/about']]} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-2xl mx-auto">

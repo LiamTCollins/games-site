@@ -18,6 +18,9 @@ const LATER_STEPS = {
   physicsle: [{ day: Math.floor((Date.UTC(2027, 0, 4) - EPOCH) / 86400000), count: 111 }]
 }
 
+// Games that started later. Their first puzzle number, and no earlier ones can be played.
+export const FIRST_PUZZLE = { 'more-or-less': 732 } // Jan 2, 2027 UTC
+
 function utcDaysSinceEpoch() {
   const now = new Date()
   const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
@@ -36,7 +39,8 @@ export function indexForDay(day, total, game, steps = LATER_STEPS[game] ?? []) {
   const legacy = game ? LEGACY_COUNTS[game] : undefined
   if (!legacy || day < GROWTH_DAY || total <= legacy) {
     const n = legacy && day < GROWTH_DAY ? legacy : total
-    return ((day % n) + n) % n
+    const d = day - ((FIRST_PUZZLE[game] ?? 1) - 1)
+    return ((d % n) + n) % n
   }
   // New order: the added puzzles, then the original ones starting where the old cycle was.
   const added = total - legacy

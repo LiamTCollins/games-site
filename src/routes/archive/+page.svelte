@@ -2,10 +2,10 @@
   import Seo from '$lib/components/Seo.svelte'
   import { archiveGames, yesterdayPuzzle } from '$lib/data/archive.js'
 
-  const rows = Object.entries(archiveGames).map(([id, g]) => ({ id, ...g, y: yesterdayPuzzle(id) }))
+  const rows = Object.entries(archiveGames).map(([id, g]) => ({ id, ...g, y: yesterdayPuzzle(id) })).filter(r => r.y)
 </script>
 
-<Seo path="/archive" title="Puzzle Archive: Yesterday's Answers for Every Game | daily-le.com" description="Yesterday's answers for Whodunit, Sportle, Physicsle, Datele, Languagle, Statele, Elemently, Capitdle, and Distantle, plus a 30-day archive for each game." crumbs={[['Archive', '/archive']]} />
+<Seo path="/archive" title="Puzzle Archive: Yesterday's Answers for Every Game | daily-le.com" description="Yesterday's answers for More or Less, Whodunit, Sportle, Physicsle, Datele, Languagle, Statele, Elemently, Capitdle, and Distantle, plus a 30-day archive for each game." crumbs={[['Archive', '/archive']]} />
 
 <main class="min-h-screen py-10 px-4">
   <div class="max-w-2xl mx-auto">

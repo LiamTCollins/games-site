@@ -17,6 +17,10 @@
 .scene.won .eye-open, .scene.lost .eye-open { opacity: 1; transform: none; }
 .scene.won .eye-shut, .scene.lost .eye-shut { opacity: 0; }
 .scene.won .mark { opacity: 0; }
+.scene .beam, .scene .pan { transition: transform 0.9s cubic-bezier(0.3, 1.4, 0.4, 1); }
+.scene .beam { transform-origin: 180px 35px; transform: rotate(calc(7deg - var(--p) * 14deg)); }
+.scene .pan { transform-origin: 80px 36px; transform: rotate(calc(var(--p) * 14deg - 7deg)); }
+.scene .pan-r { transform-origin: 280px 36px; }
 .scene .hand { transform-origin: 180px 62px; }
 .scene.run .hand { animation: sc-turn 12s linear infinite; }
 .scene.won .hand, .scene.lost .hand { transform: rotate(150deg); }

@@ -5,6 +5,11 @@
 // number of ms off in the timing games. Whoever opens it sees what to beat.
 const TIMED = new Set(['reaction', 'blindtap'])
 
+// Ten questions. Bucket 1 is ten right, bucket 2 nine, and so on to 8. Bucket 9 is two or fewer.
+export const COUNTED = new Set(['more-or-less'])
+export const countBucket = right => Math.min(9, 11 - right)
+const rightText = b => b === 9 ? '2 or fewer' : `${11 - b}`
+
 export function readChallenge(game, params) {
   const raw = params.get('vs') ?? ''
   if (!/^\d{1,5}$/.test(raw)) return null
@@ -14,11 +19,12 @@ export function readChallenge(game, params) {
 
 export function challengeLine(game, vs) {
   if (TIMED.has(game)) return `A friend was ${vs} ms off. Can you get closer?`
+  if (COUNTED.has(game)) return `A friend got ${rightText(vs)} out of 10 right. Can you beat that?`
   return vs === 9 ? 'A friend could not solve this one. Can you?' : `A friend solved this in ${vs}. Can you beat that?`
 }
 
 export function outcomeLine(game, vs, mine) {
-  const say = v => TIMED.has(game) ? `${v} ms off` : v === 9 ? 'not solved' : `in ${v}`
+  const say = v => TIMED.has(game) ? `${v} ms off` : COUNTED.has(game) ? `${rightText(v)} right` : v === 9 ? 'not solved' : `in ${v}`
   const both = `You: ${say(mine)}. Your friend: ${say(vs)}.`
   return `${mine < vs ? 'You beat your friend!' : mine === vs ? 'A tie with your friend.' : 'Your friend wins this one.'} ${both}`
 }

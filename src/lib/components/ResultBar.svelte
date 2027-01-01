@@ -6,7 +6,8 @@
   export let won
   export let gameId
   export let past = false
-  export let answer
+  export let answer = ''
+  export let title = ''   // instead of Solved or Better luck
   export let share   // { head, grid, score }
   export let play
   export let color = '#285b7a'
@@ -25,8 +26,8 @@
 <div class="card result-bar" style="border-top: 3px solid {won ? '#2f6b46' : '#9c3b28'}">
   <div class="rb-inner">
     <div>
-      <p class="rb-status" style="color: {won ? '#2f6b46' : '#9c3b28'}">{won ? 'Solved' : past ? 'Not this time' : 'Better luck tomorrow'}</p>
-      {#if !won}
+      <p class="rb-status" style="color: {won ? '#2f6b46' : '#9c3b28'}">{title ? title : won ? 'Solved' : past ? 'Not this time' : 'Better luck tomorrow'}</p>
+      {#if !won && answer}
         <p class="rb-answer">Answer: <strong>{answer}</strong></p>
       {/if}
       {#if share.grid}

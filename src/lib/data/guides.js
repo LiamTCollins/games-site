@@ -1,5 +1,18 @@
 // How-to-play guides for each game. Substantial original written content for SEO + AdSense.
 export const guides = {
+  'more-or-less': {
+    name: 'More or Less',
+    route: '/more-or-less',
+    color: '#285b7a',
+    tagline: 'Ten strange comparisons a day.',
+    description: 'How to play More or Less, the daily trivia game of strange comparisons. Ten questions, two buttons, and a sourced fact after every answer.',
+    sections: [
+      { h: 'What is More or Less?', p: 'More or Less is a free daily trivia game made of strange comparisons. Does a cloud weigh more or less than a jumbo jet? Did Shakespeare write more or less than a million words? Every day brings ten questions about weight, speed, size, age, space, and numbers, and everyone gets the same ten.' },
+      { h: 'How to play', p: 'Read the question and press More or Less. You see right away whether you were right, along with the real figures and a link to where they come from. There is no clock. Your score is the number you got right out of ten, and six or more keeps your streak going.' },
+      { h: 'Strategy and tips', p: 'Turn a vague feeling into a rough number before you answer. If you know a car weighs about a ton and a half, you can size up a cow, a piano, or a pile of dollar bills. Be careful with anything spread out, such as clouds and forests, because they hold far more than they seem to. And remember that a question may be there because the obvious answer is wrong, or because it is right and you will doubt it.' },
+      { h: 'Where the facts come from', p: 'Each fact links to its source, such as NASA, the US Geological Survey, or a list on Wikipedia. We leave out comparisons that are too close to call. Some figures are estimates, like the number of trees on Earth, and for those we only ask when the gap is wide. If you think one is wrong, tell us in the suggestion box under the game.' }
+    ]
+  },
   reaction: {
     name: 'Reactionle',
     route: '/reaction',
